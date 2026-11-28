@@ -5,7 +5,7 @@ import './BabyShootPackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photography';
+const BRAND = 'Rainbow Photogrraphy';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -74,7 +74,7 @@ const PACKAGE = {
   name: 'Baby Shoot',
   tagline:
     'The first days are fleeting. Keep every tiny finger, yawn and cuddle forever.',
-  price: '\u20B910,000',
+  price: '\u20B930,000',
   priceNote: 'Newborn & baby coverage',
   moments: [
     'Newborn Portraits',

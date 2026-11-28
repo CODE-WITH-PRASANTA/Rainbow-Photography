@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -7,6 +7,9 @@ import {
 } from "react-router-dom";
 
 import "./App.css";
+
+// ---------- Loader ----------
+import Loader from "./Components/Loader/Loader";
 
 // ---------- Common Layout ----------
 import Navbar from "./Components/Navbar/Navbar";
@@ -21,7 +24,7 @@ import Pricing from "./Pages/Pricing/Pricing";
 import Contact from "./Pages/Contact/Contact";
 import MainFaq from "./Pages/MainFaq/MainFaq";
 import FloatingIcons from "./Components/FloatingIcons/FloatingIcons";
- 
+
 import Servicemain from "./Pages/Servicemain/Servicemain";
 import EnquireForm from "./Components/EnquireForm/EnquireForm";
 import MaternityShoot from "./Pages/MaternityShoot/MaternityShoot";
@@ -47,8 +50,25 @@ const ScrollToTop = () => {
 
 // ---------- Main App ----------
 function App() {
+  // true on every fresh page load or refresh.
+  // Not saved anywhere, so moving between pages never shows it again.
+  const [loading, setLoading] = useState(true);
+
+  const handleLoaderComplete = useCallback(() => setLoading(false), []);
+
+  // Stop page scrolling while the loader is visible
+  useEffect(() => {
+    document.body.style.overflow = loading ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [loading]);
+
   return (
     <BrowserRouter>
+      {/* Loader: only on first open / refresh */}
+      {loading && <Loader onComplete={handleLoaderComplete} />}
+
       <ScrollToTop />
 
       {/* Navbar */}
@@ -62,22 +82,22 @@ function App() {
         <Route path="/package" element={<Pricing />} />
         <Route path="/faq" element={<MainFaq />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/servicemain" element={<Servicemain />}/>
-        <Route path="/service/maternity" element={<MaternityShoot/>}/>
-        <Route path="/service/birthday" element={<BirthdaySpecial/>}/>
-        <Route path="/service/baby-shoot" element={<BabyShoot/>}/>
-        <Route path="/service/advertise" element={<AdvertiseShoot/>}/>
-        <Route path="/service/wedding" element={<PreAndPostWeeding/>}/>
+        <Route path="/servicemain" element={<Servicemain />} />
+        <Route path="/service/maternity" element={<MaternityShoot />} />
+        <Route path="/service/birthday" element={<BirthdaySpecial />} />
+        <Route path="/service/baby-shoot" element={<BabyShoot />} />
+        <Route path="/service/advertise" element={<AdvertiseShoot />} />
+        <Route path="/service/wedding" element={<PreAndPostWeeding />} />
       </Routes>
 
       {/* Common Footer Sections */}
       <GetInTouch />
       <Footer />
-      <FloatingIcons/>
-      <EnquireForm />
-      
+
+      {/* Hidden while the loader is showing */}
+      {!loading && <FloatingIcons />}
+      {!loading && <EnquireForm />}
     </BrowserRouter>
-     
   );
 }
 

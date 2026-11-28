@@ -60,7 +60,7 @@ const PackageMemories = () => {
       {/* Central content */}
       <div className="PackageMemories__content">
         <p className="PackageMemories__eyebrow">
-          RAINBOW PHOTOGRAPHY
+          Rainbow Photogrraphy
         </p>
 
         <div className="PackageMemories__camera">

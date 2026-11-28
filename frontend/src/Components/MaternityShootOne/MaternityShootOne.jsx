@@ -9,7 +9,7 @@ import maternity5 from "../../assets/maternity-5.jpg";
 
 const SLIDE_INTERVAL = 4000; // background image changes every 4 seconds
 const SUCCESS_DURATION = 7000; // thank-you panel stays 7 seconds, then the form returns
-const COMPANY = "Rainbow Photography";
+const COMPANY = "Rainbow Photogrraphy";
 const GALLERY_LINK = "#gallery"; // change to your gallery page or section
 const PACKAGES_LINK = "#pricing"; // change to your pricing / packages section
 

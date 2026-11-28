@@ -129,7 +129,7 @@ const HomeTimelessStory = () => {
       {/* Center content */}
       <div className="HomeTimelessStory__content">
         <p className="HomeTimelessStory__eyebrow">
-          RAINBOW PHOTOGRAPHY
+          Rainbow Photogrraphy
         </p>
 
         {/* Camera divider */}

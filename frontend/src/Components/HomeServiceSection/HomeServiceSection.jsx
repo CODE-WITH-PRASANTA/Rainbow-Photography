@@ -64,7 +64,7 @@ const HomeServiceSection = () => {
 
       {/* ===== HEADER ===== */}
       <div className="wServices__header">
-        <p className="wServices__label">SERVICES BY RAINBOW PHOTOGRAPHY</p>
+        <p className="wServices__label">SERVICES BY Rainbow Photogrraphy</p>
 
         <h2 id="services-title" className="wServices__title">
           Framing Every Emotion <br /> Into Timeless Masterpieces
@@ -93,7 +93,7 @@ const HomeServiceSection = () => {
         <div className="wServices__img wServices__img--top">
           <img 
             src={sideImgTop} 
-            alt="Bride getting ready - Rainbow Photography" 
+            alt="Bride getting ready - Rainbow Photogrraphy" 
             loading="lazy" 
           />
         </div>

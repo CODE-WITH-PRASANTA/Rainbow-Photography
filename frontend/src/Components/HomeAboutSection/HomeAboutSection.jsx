@@ -15,7 +15,7 @@ const HomeAboutSection = () => {
         {/* LEFT CONTENT */}
         <div className="aboutWedding__content">
           <span className="aboutWedding__label">
-            WELCOME TO RAINBOW PHOTOGRAPHY
+            WELCOME TO Rainbow Photogrraphy
           </span>
 
           <h2 id="about-title" className="aboutWedding__title">
@@ -23,7 +23,7 @@ const HomeAboutSection = () => {
           </h2>
 
           <p className="aboutWedding__desc">
-            At Rainbow Photography, we believe every love story carries its own spectrum of vibrant emotions. 
+            At Rainbow Photogrraphy, we believe every love story carries its own spectrum of vibrant emotions. 
             From the quiet stolen glances to the energetic celebration on the dance floor, 
             we document genuine, timeless memories that let you relive your most sacred day for generations to come.
           </p>
@@ -68,7 +68,7 @@ const HomeAboutSection = () => {
           <div className="aboutWedding__imgWrap aboutWedding__imgWrap--main">
             <img 
               src={mainImg} 
-              alt="Romantic wedding celebration captured by Rainbow Photography" 
+              alt="Romantic wedding celebration captured by Rainbow Photogrraphy" 
               loading="lazy"
             />
           </div>

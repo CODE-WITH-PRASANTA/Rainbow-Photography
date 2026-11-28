@@ -14,7 +14,7 @@ const faqData = [
   {
     question: "What types of photography services do you offer?",
     answer:
-      "Rainbow Photography offers wedding photography, pre-wedding shoots, engagement sessions, candid photography, portraits, and special event coverage. Contact us to discuss your photography needs.",
+      "Rainbow Photogrraphy offers wedding photography, pre-wedding shoots, engagement sessions, candid photography, portraits, and special event coverage. Contact us to discuss your photography needs.",
   },
   {
     question: "How do I book a photography session?",

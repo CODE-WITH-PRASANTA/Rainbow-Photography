@@ -114,7 +114,7 @@ const BirthdayWhyChoose = () => {
     <section className="BirthdayWhyChoose" id="why-choose-us">
       <div className="BirthdayWhyChooseContainer">
         <div className="BirthdayWhyChooseHeader">
-          <span className="BirthdayWhyChooseEyebrow">Rainbow Photography</span>
+          <span className="BirthdayWhyChooseEyebrow">Rainbow Photogrraphy</span>
           <h2 className="BirthdayWhyChooseHeading">Why Choose Us?</h2>
           <span className="BirthdayWhyChooseDivider" />
           <p className="BirthdayWhyChooseSubheading">

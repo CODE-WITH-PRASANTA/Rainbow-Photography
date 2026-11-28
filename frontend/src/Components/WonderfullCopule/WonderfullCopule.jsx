@@ -48,7 +48,7 @@ const WonderfullCopule = () => {
             <div className={`${base}__imgSmall`}>
               <img
                 src={event1}
-                alt="Romantic portrait of an intimate wedding couple by Rainbow Photography"
+                alt="Romantic portrait of an intimate wedding couple by Rainbow Photogrraphy"
                 loading="lazy"
               />
             </div>
@@ -82,7 +82,7 @@ const WonderfullCopule = () => {
 
               <p className={`${base}__desc`}>
                 From the gentle morning prep jitters to the triumphant sacred vows,
-                Rainbow Photography preserves every subtle nuance with delicate artistic care.
+                Rainbow Photogrraphy preserves every subtle nuance with delicate artistic care.
                 We craft evocative, cinematic visual heirlooms where natural light, genuine
                 unscripted laughter, and timeless romance shine effortlessly.
               </p>
@@ -117,7 +117,7 @@ const WonderfullCopule = () => {
             <div className={`${base}__imgLarge ${base}__animate`}>
               <img
                 src={event2}
-                alt="Cinematic outdoor wedding celebration captured by Rainbow Photography"
+                alt="Cinematic outdoor wedding celebration captured by Rainbow Photogrraphy"
                 loading="lazy"
               />
             </div>

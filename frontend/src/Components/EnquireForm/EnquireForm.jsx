@@ -27,7 +27,7 @@ import "./EnquireForm.css";
 import API from "../../api/axios";
 import enquireImage from "../../assets/images.webp";
 
-const BRAND_NAME = "Rainbow Photography";
+const BRAND_NAME = "Rainbow Photogrraphy";
 const CALL_NUMBER = "+917375971966";
 const PHONE_DISPLAY = "+91 73759 71966";
 

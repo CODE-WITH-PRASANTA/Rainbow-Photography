@@ -49,7 +49,7 @@ const GetInTouch = () => {
 
           <div className="git-info-item">
             <FiMail className="git-icon" />
-            <p>Rrainbowphotography@gmail.com</p>
+            <p>Rainbowphotography555@gmail.com.com</p>
           </div>
 
           <div className="git-info-item">

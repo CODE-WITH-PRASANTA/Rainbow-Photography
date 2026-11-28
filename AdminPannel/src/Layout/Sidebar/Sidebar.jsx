@@ -69,7 +69,7 @@ const Sidebar = ({
       className={`rp-sidebar ${
         isCollapsed ? "rp-sidebar--collapsed" : ""
       } ${isMobileOpen ? "rp-sidebar--mobile-open" : ""}`}
-      aria-label="Rainbow Photography navigation"
+      aria-label="Rainbow Photogrraphy navigation"
     >
       {/* Brand */}
       <div className="rp-brand">

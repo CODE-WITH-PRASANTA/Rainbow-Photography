@@ -97,7 +97,7 @@ const MoreImage = () => {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "Rainbow Photography",
+          title: "Rainbow Photogrraphy",
           text: "Explore this beautiful photography gallery.",
           url: imageUrl,
         });
@@ -180,7 +180,7 @@ const MoreImage = () => {
           >
             <img
               src={img}
-              alt={`Rainbow Photography photograph ${startIndex + index + 1}`}
+              alt={`Rainbow Photogrraphy photograph ${startIndex + index + 1}`}
               loading="lazy"
             />
 
@@ -308,11 +308,11 @@ const MoreImage = () => {
             <img
               src={images[activeIndex]}
               className="miGallery-popupImg"
-              alt={`Rainbow Photography photograph ${activeIndex + 1}`}
+              alt={`Rainbow Photogrraphy photograph ${activeIndex + 1}`}
             />
 
             <div className="miGallery-popupCaption">
-              <span>RAINBOW PHOTOGRAPHY</span>
+              <span>Rainbow Photogrraphy</span>
               <span>
                 Photograph {String(activeIndex + 1).padStart(2, "0")}
               </span>

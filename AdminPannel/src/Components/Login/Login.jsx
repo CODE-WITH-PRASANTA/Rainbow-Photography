@@ -135,7 +135,7 @@ const Login = () => {
             </div>
             <h2 className="Login-success-title">Welcome back</h2>
             <p className="Login-success-subtitle">
-              Signing you in to Rainbow Photography Studio
+              Signing you in to Rainbow Photogrraphy Studio
             </p>
             <div className="Login-success-loader"></div>
           </div>
@@ -156,7 +156,7 @@ const Login = () => {
                 <FiCamera className="Login-logo-icon" />
               </div>
               <div className="Login-logo-text-group">
-                <h2 className="Login-brand-title">Rainbow Photography</h2>
+                <h2 className="Login-brand-title">Rainbow Photogrraphy</h2>
                 <span className="Login-brand-subtitle">STUDIO &amp; CINEMA</span>
               </div>
             </div>

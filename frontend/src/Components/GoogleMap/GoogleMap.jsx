@@ -1,11 +1,18 @@
+
 import React from "react";
 import "./GoogleMap.css";
 
-const MAP_SRC =
-  "https://maps.google.com/maps?q=Charampa,Bhadrak,Odisha%20756101&t=&z=14&ie=UTF8&iwloc=&output=embed";
-const MAP_LINK =
-  "https://www.google.com/maps/search/?api=1&query=Charampa,Bhadrak,Odisha+756101";
+// Exact Rainbow Photogrraphy Shop Location
+const LATITUDE = 21.095397765971853;
+const LONGITUDE = 86.52346477396974;
 
+// Google Maps Embed URL - Exact Shop Coordinates
+const MAP_SRC = `https://www.google.com/maps?q=${LATITUDE},${LONGITUDE}&z=21&output=embed`;
+
+// Google Maps Direct Location Link
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${LATITUDE},${LONGITUDE}`;
+
+// Location Pin Icon
 const PinIcon = () => (
   <svg
     width="22"
@@ -28,44 +35,69 @@ const GoogleMap = () => {
       <span className="rm-blob" />
 
       <div className="rm-wrap">
+
+        {/* Heading Section */}
         <div className="rm-head">
-          <span className="rm-eyebrow">FIND US</span>
+          <span className="rm-eyebrow">
+            FIND US
+          </span>
+
           <div className="rm-divider">
             <i />
             <PinIcon />
             <i />
           </div>
+
           <h2 className="rm-title">
             Visit Our <span>Studio</span>
           </h2>
+
           <p className="rm-sub">
-            Drop by for a coffee and a chat — we’d love to meet you and hear
-            your love story.
+            Drop by for a coffee and a chat — we’d love
+            to meet you and hear your love story.
           </p>
         </div>
 
+        {/* Google Map Section */}
         <div className="rm-map">
+
           <iframe
-            title="Rainbow Photography Location"
+            title="Rainbow Photogrraphy Exact Location"
             src={MAP_SRC}
+            width="100%"
+            height="450"
+            style={{ border: 0 }}
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
 
+          {/* Shop Information Card */}
           <div className="rm-card">
+
             <span className="rm-ico">
               <PinIcon />
             </span>
+
             <div>
-              <b>Rainbow Photography</b>
-              <p>Charampa, Bhadrak, Odisha – 756101</p>
-              <a href={MAP_LINK} target="_blank" rel="noreferrer">
-                Get Directions →
+              <b>Rainbow Photogrraphy</b>
+
+              <p>
+                3GWF+594, Charampa, Odisha – 756101
+              </p>
+
+              <a
+                href={MAP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Shop Location →
               </a>
             </div>
+
           </div>
         </div>
+
       </div>
     </section>
   );

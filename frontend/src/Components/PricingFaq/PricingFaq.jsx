@@ -23,7 +23,7 @@ const pricingFaqItems = [
       "To ensure exclusive reservation of your date, we accept a 25% advance retainer upon signing the contract. 60% is scheduled before or on the primary wedding dates, and the remaining 15% balance is cleared upon delivery of your raw files and digital preview proofs. We provide formal receipts and milestone agreements for complete transparency.",
   },
   {
-    question: "How early should we book Rainbow Photography?",
+    question: "How early should we book Rainbow Photogrraphy?",
     answer:
       "Because auspicious wedding dates (lagna dates) sell out fast, couples typically book us 6 to 12 months in advance. Early booking secures your chosen dates, locks in package prices against seasonal revisions, and allows our creative team ample time to scout locations and plan your pre-wedding story.",
   },
@@ -162,7 +162,7 @@ const PricingFaq = () => {
           </h2>
 
           <p className="PricingFaq__description">
-            Celebrating over a decade of visual excellence, Rainbow Photography is 
+            Celebrating over a decade of visual excellence, Rainbow Photogrraphy is 
             celebrated for turning intimate nuptials and grandeur weddings into timeless 
             cinematic heirlooms. Here are clarity-first answers to everything you need to 
             know about our approach, deliverables, and shooting process.

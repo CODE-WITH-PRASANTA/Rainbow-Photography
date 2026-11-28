@@ -5,7 +5,7 @@ import './MaternityShootPackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photography';
+const BRAND = 'Rainbow Photogrraphy';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -27,7 +27,7 @@ const WEDDING_PACKAGES = [
     id: 'bride',
     name: 'Cinematic Work: Bride Side',
     tagline: 'Every ritual of the bride\u2019s family, told as a film.',
-    price: '\u20B91,00,000',
+    price: '\u20B91,20,000',
     priceNote: '1 Lakh',
     events: ['Engagement', 'Mehendi', 'Haldi', 'Marriage'],
     outputs: [
@@ -43,7 +43,7 @@ const WEDDING_PACKAGES = [
     id: 'both',
     name: 'Both Side Cinematic Shoot',
     tagline: 'The complete wedding story, from both families.',
-    price: '\u20B91,80,000',
+    price: '\u20B92,00,000',
     priceNote: '1.8 Lakh \u2022 Save \u20B920,000',
     badge: 'Most Popular',
     featured: true,
@@ -63,7 +63,7 @@ const WEDDING_PACKAGES = [
     id: 'groom',
     name: 'Cinematic Work: Groom Side',
     tagline: 'Every moment of the groom\u2019s celebration, beautifully framed.',
-    price: '\u20B91,00,000',
+    price: '\u20B91,20,000',
     priceNote: '1 Lakh',
     events: ['Engagement', 'Haldi', 'Marriage', 'Reception'],
     outputs: [
@@ -91,12 +91,12 @@ const PREWEDDING_OUTPUTS = [
 ];
 
 const SERVICES = [
-  { id: 's1', name: 'Birthday Shoot', price: '\u20B920,000' },
-  { id: 's2', name: 'Portfolio Shoot', price: '\u20B910,000' },
-  { id: 's3', name: 'Advertise Shoot', price: '\u20B910,000' },
-  { id: 's4', name: 'Rice Feeding Shoot', price: '\u20B920,000' },
-  { id: 's5', name: 'Maternity Shoot', price: '\u20B910,000' },
-  { id: 's6', name: 'Baby Shoot', price: '\u20B910,000' },
+  { id: 's1', name: 'Birthday Shoot', price: '\u20B940,000' },
+  { id: 's2', name: 'Portfolio Shoot', price: '\u20B930,000' },
+  { id: 's3', name: 'Advertise Shoot', price: '\u20B930,000' },
+  { id: 's4', name: 'Rice Feeding Shoot', price: '\u20B940,000' },
+  { id: 's5', name: 'Maternity Shoot', price: '\u20B930,000' },
+  { id: 's6', name: 'Baby Shoot', price: '\u20B930,000' },
   { id: 's7', name: 'Party Shoot', note: 'Cocktail, mocktail & more', price: null },
   { id: 's8', name: 'Prewedding Shoot', price: null },
   { id: 's9', name: 'Engagement Shoot', price: null },

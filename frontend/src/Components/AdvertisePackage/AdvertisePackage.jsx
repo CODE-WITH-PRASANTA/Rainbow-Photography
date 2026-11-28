@@ -5,7 +5,7 @@ import './AdvertisePackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photography';
+const BRAND = 'Rainbow Photogrraphy';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -77,7 +77,7 @@ const PACKAGE = {
   name: 'Advertise Shoot',
   tagline:
     'Scroll-stopping visuals that show your product or business at its very best.',
-  price: '\u20B910,000',
+  price: '\u20B930,000',
   priceNote: 'Product & brand advertising',
   moments: [
     'Product Shoot',

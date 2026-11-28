@@ -1,0 +1,397 @@
+/* ---------- Tokens ---------- */
+.loader {
+  --gold-soft: #f3d28a;
+  --gold: #d9a441;
+  --gold-deep: #8a5a14;
+  --gold-pale: #fff6dc;
+  --ink: #000;
+  --ease-lux: cubic-bezier(0.22, 0.8, 0.2, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #0d0904 0%, #000 70%);
+  animation: loader-exit var(--loader-duration) linear forwards;
+}
+
+/* ---------- Layout (logo always centered) ---------- */
+.loader__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 5vw;
+}
+
+/* ---------- Round emblem ---------- */
+.loader__emblem {
+  position: relative;
+  width: min(60vw, 280px); /* smaller logo, was min(80vw, 540px) */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.88);
+  filter: blur(12px);
+  animation:
+    emblem-reveal 1.2s var(--ease-lux) 0.1s forwards,
+    emblem-glow 2.4s ease-in-out 1.3s infinite;
+}
+
+/* faint outer halo ring that pulses */
+.loader__emblem::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 210, 138, 0.3);
+  animation: halo-pulse 2.4s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+
+/* expanding golden ripple (extra effect) */
+.loader__emblem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 210, 138, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple 2.4s ease-out 0.9s infinite;
+}
+
+/* rotating gold border ring */
+.loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    var(--gold-deep),
+    var(--gold-soft),
+    var(--gold-pale),
+    var(--gold),
+    var(--gold-deep),
+    var(--gold-soft),
+    var(--gold-deep)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: ring-spin 6s linear infinite;
+}
+
+/* inner round disc */
+.loader__disc {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+/* soft golden glow on the inner edge */
+.loader__disc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 28px 6px rgba(217, 164, 65, 0.28),
+    inset 0 0 70px 10px rgba(138, 90, 20, 0.22);
+}
+
+.loader__disc img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 84%;
+  height: auto;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 72%, transparent 100%);
+}
+
+/* gold light sweep over the disc */
+.loader__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(243, 210, 138, 0.18) 47%,
+    rgba(255, 246, 220, 0.4) 50%,
+    rgba(243, 210, 138, 0.18) 53%,
+    transparent 60%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: shine-move 1.2s ease-in-out 0.9s 1 forwards;
+}
+
+/* ---------- Golden light orbits ---------- */
+.loader__orbit {
+  position: absolute;
+  z-index: 4;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 0 5px rgba(243, 210, 138, 0.75));
+}
+
+/* comet trail: thin circular ring with a fading tail */
+.loader__orbit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2.5px),
+    #000 calc(100% - 2px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2.5px),
+    #000 calc(100% - 2px)
+  );
+}
+
+/* glowing head of the light */
+.loader__orbit::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  box-shadow:
+    0 0 8px 2px var(--gold-soft),
+    0 0 18px 5px rgba(217, 164, 65, 0.6);
+}
+
+/* Orbit 1: clockwise, exactly 2.5s */
+.loader__orbit--cw {
+  inset: 5%;
+  animation: orbit-cw 2.5s linear infinite;
+}
+
+.loader__orbit--cw::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 140deg,
+    rgba(138, 90, 20, 0.15) 190deg,
+    rgba(217, 164, 65, 0.7) 290deg,
+    var(--gold-soft) 345deg,
+    var(--gold-pale) 360deg
+  );
+}
+
+/* Orbit 2: anti-clockwise, exactly 2.55s */
+.loader__orbit--ccw {
+  inset: 10%;
+  opacity: 0.9;
+  animation: orbit-ccw 2.55s linear infinite;
+}
+
+.loader__orbit--ccw::before {
+  background: conic-gradient(
+    from 0deg,
+    var(--gold-pale) 0deg,
+    var(--gold-soft) 15deg,
+    rgba(217, 164, 65, 0.7) 70deg,
+    rgba(138, 90, 20, 0.15) 170deg,
+    transparent 220deg,
+    transparent 360deg
+  );
+}
+
+/* ---------- Background aura ---------- */
+.loader__aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(150vw, 950px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.6);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(217, 164, 65, 0.2) 0%,
+    rgba(138, 90, 20, 0.09) 35%,
+    transparent 65%
+  );
+  opacity: 0;
+  animation: aura-in 1.8s var(--ease-lux) 0.1s forwards;
+}
+
+/* ---------- Floating gold dust ---------- */
+.loader__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.loader__dust span {
+  position: absolute;
+  bottom: -10px;
+  left: calc((var(--i) * 7.3%) + 2%);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 8px 1px rgba(243, 210, 138, 0.8);
+  opacity: 0;
+  animation: dust-rise var(--dur) ease-out calc(var(--i) * 0.11s) forwards;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes orbit-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes emblem-reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes emblem-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(217, 164, 65, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(243, 210, 138, 0.6));
+  }
+}
+
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shine-move {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes aura-in {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dust-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -70vh) scale(1);
+  }
+}
+
+@keyframes loader-exit {
+  0%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-height: 460px) and (orientation: landscape) {
+  .loader__emblem {
+    width: min(42vh, 50vw);
+  }
+}
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .loader__dust,
+  .loader__orbit {
+    display: none;
+  }
+  .loader__ring {
+    animation: none;
+  }
+  .loader__emblem {
+    animation: emblem-reveal 0.6s ease forwards;
+    filter: none;
+  }
+  .loader__emblem::before,
+  .loader__emblem::after,
+  .loader__shine {
+    display: none;
+  }
+}

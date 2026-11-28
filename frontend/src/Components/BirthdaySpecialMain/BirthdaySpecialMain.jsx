@@ -9,7 +9,7 @@ import birthday5 from "../../assets/maternity-5.webp";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
-const COMPANY = "Rainbow Photography";
+const COMPANY = "Rainbow Photogrraphy";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 

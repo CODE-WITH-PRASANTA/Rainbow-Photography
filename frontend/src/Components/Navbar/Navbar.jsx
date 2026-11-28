@@ -86,10 +86,10 @@ const Navbar = () => {
           <NavLink
             to="/"
             className="rp-logo"
-            aria-label="Rainbow Photography home"
+            aria-label="Rainbow Photogrraphy home"
             onClick={closeMobileMenu}
           >
-            <img src={logo} alt="Rainbow Photography" />
+            <img src={logo} alt="Rainbow Photogrraphy" />
           </NavLink>
 
           {/* Desktop Navigation */}
@@ -205,7 +205,7 @@ const Navbar = () => {
       >
         <div className="rp-mobile-header">
           <NavLink to="/" onClick={closeMobileMenu} className="rp-mobile-logo">
-            <img src={logo} alt="Rainbow Photography" />
+            <img src={logo} alt="Rainbow Photogrraphy" />
           </NavLink>
 
           <button
@@ -298,7 +298,7 @@ const Navbar = () => {
         <div className="rp-mobile-footer">
           <span className="rp-footer-line" />
           <p>Every picture tells a story.</p>
-          <span>RAINBOW PHOTOGRAPHY</span>
+          <span>Rainbow Photogrraphy</span>
         </div>
       </aside>
     </>

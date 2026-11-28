@@ -20,7 +20,7 @@ import {
 import { FaFacebookF, FaGoogle, FaInstagram, FaXTwitter } from "react-icons/fa6";
 
 /* ---------- EDIT YOUR DETAILS HERE ---------- */
-const EMAIL = "Rrainbowphotography@gmail.com";
+const EMAIL = "Rainbowphotography555@gmail.com.com";
 const PHONE_DISPLAY = "+91 7375971966";
 const PHONE_LINK = "+917375971966";
 const ADDRESS = "Charampa, Bhadrak, Odisha - 756101";
@@ -110,8 +110,8 @@ const Footer = () => {
       <div className="footer-container">
         {/* BRAND */}
         <div className="footer-col footer-brand">
-          <Link to="/" onClick={scrollTop} aria-label="Rainbow Photography home">
-            <img src={logo} alt="Rainbow Photography" className="footer-logo" />
+          <Link to="/" onClick={scrollTop} aria-label="Rainbow Photogrraphy home">
+            <img src={logo} alt="Rainbow Photogrraphy" className="footer-logo" />
           </Link>
           <p>
             Capturing weddings, portraits and life's finest moments with a
@@ -209,7 +209,7 @@ const Footer = () => {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <p className="copyright">
-            Copyright © {new Date().getFullYear()} Rainbow Photography. All
+            Copyright © {new Date().getFullYear()} Rainbow Photogrraphy. All
             rights reserved.
           </p>
 

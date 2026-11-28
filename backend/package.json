@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Rainbow Photography Backend",
+  "description": "Rainbow Photogrraphy Backend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

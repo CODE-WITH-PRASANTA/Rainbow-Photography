@@ -144,7 +144,7 @@ const PricingMain = () => {
       </div>
 
       <header className="PricingMain__header">
-        <p className="PricingMain__eyebrow">RAINBOW PHOTOGRAPHY PACKAGES</p>
+        <p className="PricingMain__eyebrow">Rainbow Photogrraphy PACKAGES</p>
 
         <div className="PricingMain__heading-ornament">
           <span />
@@ -230,7 +230,7 @@ const PricingMain = () => {
       </div>
 
       <p className="PricingMain__footer-note">
-        RAINBOW PHOTOGRAPHY &bull; CAPTURING MEMORIES ACROSS THE GLOBE
+        Rainbow Photogrraphy &bull; CAPTURING MEMORIES ACROSS THE GLOBE
       </p>
     </section>
   );

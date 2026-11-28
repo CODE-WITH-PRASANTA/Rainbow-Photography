@@ -175,7 +175,7 @@ const HomeGallerySection = () => {
       if (navigator.share) {
         await navigator.share({
           title: selectedImage.title,
-          text: `View this photograph from Rainbow Photography: ${selectedImage.title}`,
+          text: `View this photograph from Rainbow Photogrraphy: ${selectedImage.title}`,
           url: selectedImage.image,
         });
       } else if (navigator.clipboard) {

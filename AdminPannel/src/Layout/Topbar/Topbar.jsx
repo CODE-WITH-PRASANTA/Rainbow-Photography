@@ -211,7 +211,7 @@ const Topbar = ({ toggleSidebar }) => {
 
               <div>
                 <span className="Topbar-page-title">
-                  Rainbow Photography
+                  Rainbow Photogrraphy
                 </span>
 
                 <span className="Topbar-page-subtitle">

@@ -10,11 +10,11 @@ import "./HomeHeroSection.css";
 
 import heroImage1 from "../../assets/heroimage-1.webp";
 import heroImage2 from "../../assets/heroimage-2.webp";
-import heroImage3 from "../../assets/heroimage-3.webp";
+import heroImage3 from "../../assets/baby-5.jpeg";
 import heroImage4 from "../../assets/heroimage-4.webp";
 import heroImage5 from "../../assets/heroimage-5.webp";
 import heroImage6 from "../../assets/heroimage-6.webp";
-import heroImage7 from "../../assets/heroimage-7.webp";
+import heroImage7 from "../../assets/Haldi.jpeg";
 import heroImage8 from "../../assets/heroimage-8.webp";
 import heroImage9 from "../../assets/heroimage-9.webp";
 import heroImage10 from "../../assets/heroimage-10.webp";
@@ -373,7 +373,7 @@ const HomeHeroSection = () => {
     <section
       className="HomeHeroSection"
       aria-roledescription="carousel"
-      aria-label="Rainbow Photography featured services"
+      aria-label="Rainbow Photogrraphy featured services"
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -447,7 +447,7 @@ const HomeHeroSection = () => {
               <span className="HomeHeroSection__brand-line" />
 
               <span className="HomeHeroSection__brand-name">
-                RAINBOW PHOTOGRAPHY
+                Rainbow Photogrraphy
               </span>
             </div>
 
@@ -464,7 +464,7 @@ const HomeHeroSection = () => {
             </h1>
 
             <p className="HomeHeroSection__intro">
-              Welcome to Rainbow Photography, where your most
+              Welcome to Rainbow Photogrraphy, where your most
               precious moments become timeless memories. Through
               creativity, emotion, and an eye for every beautiful
               detail, we capture the stories that make your life

@@ -87,11 +87,10 @@ const WhatsAppIcon = () => (
 /* ---------- Configuration ---------- */
 
 const WHATSAPP_NUMBER = "917375971966";
-const EMAIL = "Rrainbowphotography@gmail.com";
+const EMAIL = "Rainbowphotography555@gmail.com.com";
 
 const MAP_LINK =
-  "https://www.google.com/maps/search/?api=1&query=Charampa,Bhadrak,Odisha+756101";
-
+  "https://share.google/YqRES8ZCtdzyhIoiq";
 /* ---------- Initial Form Data ---------- */
 
 const initialForm = {
@@ -212,7 +211,7 @@ const GetInMail = () => {
 
         <header className="rp-head">
           <span className="rp-eyebrow">
-            RAINBOW PHOTOGRAPHY
+            Rainbow Photogrraphy
           </span>
 
           <div className="rp-divider">
@@ -348,7 +347,7 @@ const GetInMail = () => {
                 <h3>Submitted Successfully!</h3>
 
                 <p>
-                  Thank you for reaching out to Rainbow Photography.
+                  Thank you for reaching out to Rainbow Photogrraphy.
                   Your enquiry has been saved successfully. Our team
                   will contact you very soon to plan your special day.
                 </p>

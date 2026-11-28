@@ -152,11 +152,11 @@ export default function Newbornmain() {
     <section className="Newbornmain">
       <header className="gallery-heading">
         <span className="gallery-eyebrow">
-          RAINBOW PHOTOGRAPHY
+          Rainbow Photogrraphy
         </span>
 
         <h1>
-          Rainbow Photography <br />
+          Rainbow Photogrraphy <br />
           
           <span>forever memories.</span>
         </h1>

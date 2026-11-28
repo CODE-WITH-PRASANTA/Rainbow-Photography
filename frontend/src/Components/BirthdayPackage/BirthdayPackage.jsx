@@ -5,7 +5,7 @@ import './BirthdayPackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photography';
+const BRAND = 'Rainbow Photogrraphy';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -19,7 +19,7 @@ const bookLink = (packageName) =>
 const PACKAGE = {
   name: 'Birthday Shoot',
   tagline: 'Every smile, every candle and every surprise, framed beautifully.',
-  price: '\u20B920,000',
+  price: '\u20B940,000',
   priceNote: 'Complete birthday coverage',
   events: [
     'Cake Cutting',
