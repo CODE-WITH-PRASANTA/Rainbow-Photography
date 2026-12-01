@@ -23,7 +23,7 @@ const Loader = ({ onComplete, duration = DURATION }) => {
       style={{ '--loader-duration': `${duration}ms` }}
       role="status"
       aria-live="polite"
-      aria-label="Loading Rainbow Photography"
+      aria-label="Loading rainbow photogrraphy"
     >
       <div className="loader__aura" aria-hidden="true" />
 
@@ -46,7 +46,7 @@ const Loader = ({ onComplete, duration = DURATION }) => {
           <span className="loader__ring" aria-hidden="true" />
 
           <div className="loader__disc">
-            <img src={logo} alt="Rainbow Photography" draggable="false" />
+            <img src={logo} alt="rainbow photogrraphy" draggable="false" />
             <span className="loader__shine" aria-hidden="true" />
           </div>
 

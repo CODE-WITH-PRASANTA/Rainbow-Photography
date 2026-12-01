@@ -371,7 +371,7 @@ const HomeHeroSection = () => {
     <section
       className="HomeHeroSection"
       aria-roledescription="carousel"
-      aria-label="Rainbow Photography featured services"
+      aria-label="rainbow photogrraphy featured services"
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -445,7 +445,7 @@ const HomeHeroSection = () => {
               <span className="HomeHeroSection__brand-line" />
 
               <span className="HomeHeroSection__brand-name">
-                RAINBOW PHOTOGRAPHY
+                RAINBOW PHOTOGRRAPHY
               </span>
             </div>
 
@@ -462,7 +462,7 @@ const HomeHeroSection = () => {
             </h1>
 
             <p className="HomeHeroSection__intro">
-              Welcome to Rainbow Photography, where your most
+              Welcome to rainbow photogrraphy, where your most
               precious moments become timeless memories. Through
               creativity, emotion, and an eye for every beautiful
               detail, we capture the stories that make your life
