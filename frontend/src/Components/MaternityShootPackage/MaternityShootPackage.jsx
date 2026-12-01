@@ -5,7 +5,7 @@ import './MaternityShootPackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photogrraphy';
+const BRAND = 'Rainbow Photography';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -19,92 +19,88 @@ const bookLink = (packageName) =>
 const STATS = [
   { id: 'since', value: 2016, prefix: 'Since ', label: 'Years of Passion', animate: false },
   { id: 'experience', value: 10, suffix: '+', label: 'Years Experience', animate: true },
-  { id: 'customers', value: 200, suffix: '+', label: 'Happy Wedding Customers', animate: true },
+  { id: 'customers', value: 200, suffix: '+', label: 'Happy Couples & Families', animate: true },
 ];
 
-const WEDDING_PACKAGES = [
+const ENGAGEMENT_PACKAGES = [
   {
-    id: 'bride',
-    name: 'Cinematic Work: Bride Side',
-    tagline: 'Every ritual of the bride\u2019s family, told as a film.',
-    price: '\u20B91,20,000',
-    priceNote: '1 Lakh',
-    events: ['Engagement', 'Mehendi', 'Haldi', 'Marriage'],
+    id: 'classic',
+    name: 'Classic Engagement Shoot',
+    tagline: 'Intimate ring-ceremony portraits and candid couple moments.',
+    price: '\u20B925,000',
+    priceNote: 'Half-Day Session',
+    events: ['Ring Exchange', 'Couple Portraits', 'Family Group Photos'],
     outputs: [
-      'Wedding invitation video',
-      'Save the date photo',
-      'All rituals reels',
-      'All rituals edited softcopy (limited)',
-      'Cinematic full video',
-      "14'*40' size, 40-45 pages mixed paper album",
+      '1 engagement teaser reel',
+      'Save the date digital card',
+      '60+ professionally edited softcopies',
+      'Candid & traditional ceremony coverage',
+      'High-resolution online gallery delivery',
     ],
   },
   {
-    id: 'both',
-    name: 'Both Side Cinematic Shoot',
-    tagline: 'The complete wedding story, from both families.',
-    price: '\u20B92,00,000',
-    priceNote: '1.8 Lakh \u2022 Save \u20B920,000',
+    id: 'signature',
+    name: 'Signature Cinematic Engagement',
+    tagline: 'Complete engagement ceremony film, candid storytelling and album.',
+    price: '\u20B945,000',
+    priceNote: 'Full-Day Coverage \u2022 Save \u20B95,000',
     badge: 'Most Popular',
     featured: true,
-    events: ['Engagement', 'Mehendi', 'Haldi', 'Marriage', 'Reception'],
+    events: ['Ring Ceremony', 'Couple Romantic Shoot', 'Family Rituals', 'Stage & Guest Moments'],
     outputs: [
-      'Invitation video for both sides',
-      'Save the date photo',
-      'Cinematic full video',
-      'All rituals reels',
-      'All rituals edited softcopy (limited)',
-      'Wedding countdown photo, 7 days before',
-      '2 albums of 40-45 pages each, mixed paper',
+      'Cinematic engagement highlight film (4\u20135 mins)',
+      '3 vertical Instagram highlight reels',
+      'Save the date photo & invitation video',
+      '150+ edited high-resolution softcopies',
+      '12\u00D736 size, 30-page luxury matte album',
       'All raw photos and videos after full payment',
     ],
   },
   {
-    id: 'groom',
-    name: 'Cinematic Work: Groom Side',
-    tagline: 'Every moment of the groom\u2019s celebration, beautifully framed.',
-    price: '\u20B91,20,000',
-    priceNote: '1 Lakh',
-    events: ['Engagement', 'Haldi', 'Marriage', 'Reception'],
+    id: 'royal',
+    name: 'Royal Engagement & Couple Story',
+    tagline: 'Multi-camera cinematic coverage with outdoor couple session.',
+    price: '\u20B965,000',
+    priceNote: 'Ceremony + Outdoor Shoot',
+    events: ['Outdoor Couple Session', 'Ring Ceremony', 'Candid & Traditional', 'Drone Coverage'],
     outputs: [
-      'Wedding invitation video',
-      'Save the date photo',
-      'All rituals reels',
-      'All rituals edited softcopy (limited)',
-      'Cinematic full video',
-      "14'*40' size, 40-45 pages mixed paper album",
+      'Full cinematic ceremony film + teaser',
+      '4 social media reels & save-the-date video',
+      'Drone aerial shots (venue permitting)',
+      '250+ edited high-resolution softcopies',
+      '14\u00D740 size, 40-page mixed paper album',
     ],
   },
 ];
 
-const PREWEDDING_PRICES = [
+const COUPLE_OUTDOOR_PRICES = [
   { id: 'p1', days: '1 Day', place: 'Inside Odisha', price: '\u20B930,000' },
   { id: 'p2', days: '1 Day', place: 'Outside Odisha', price: '\u20B950,000' },
   { id: 'p3', days: '2 Days', place: 'Inside Odisha', price: '\u20B950,000' },
   { id: 'p4', days: '2 Days', place: 'Outside Odisha', price: '\u20B980,000' },
 ];
 
-const PREWEDDING_OUTPUTS = [
-  '1 prewedding video of 3 to 4 minutes',
-  '3 prewedding reels',
-  'Edited prewedding softcopy',
+const COUPLE_OUTDOOR_OUTPUTS = [
+  '1 romantic couple film of 3 to 4 minutes',
+  '3 engagement & couple reels',
+  'Edited couple portrait softcopies',
 ];
 
 const SERVICES = [
-  { id: 's1', name: 'Birthday Shoot', price: '\u20B940,000' },
-  { id: 's2', name: 'Portfolio Shoot', price: '\u20B930,000' },
-  { id: 's3', name: 'Advertise Shoot', price: '\u20B930,000' },
-  { id: 's4', name: 'Rice Feeding Shoot', price: '\u20B940,000' },
-  { id: 's5', name: 'Maternity Shoot', price: '\u20B930,000' },
-  { id: 's6', name: 'Baby Shoot', price: '\u20B930,000' },
-  { id: 's7', name: 'Party Shoot', note: 'Cocktail, mocktail & more', price: null },
-  { id: 's8', name: 'Prewedding Shoot', price: null },
-  { id: 's9', name: 'Engagement Shoot', price: null },
-  { id: 's10', name: 'Mehendi Shoot', price: null },
-  { id: 's11', name: 'Haldi Shoot', price: null },
-  { id: 's12', name: 'Marriage Shoot', price: null },
-  { id: 's13', name: 'Reception Shoot', price: null },
-  { id: 's14', name: 'Post Wedding Shoot', price: null },
+  { id: 's1', name: 'Engagement Shoot', price: '\u20B925,000' },
+  { id: 's2', name: 'Couple Portrait Session', price: '\u20B920,000' },
+  { id: 's3', name: 'Save The Date Shoot', price: '\u20B918,000' },
+  { id: 's4', name: 'Birthday Shoot', price: '\u20B940,000' },
+  { id: 's5', name: 'Portfolio Shoot', price: '\u20B930,000' },
+  { id: 's6', name: 'Advertise Shoot', price: '\u20B930,000' },
+  { id: 's7', name: 'Rice Feeding Shoot', price: '\u20B940,000' },
+  { id: 's8', name: 'Baby Shoot', price: '\u20B930,000' },
+  { id: 's9', name: 'Party Shoot', note: 'Cocktail, mocktail & more', price: null },
+  { id: 's10', name: 'Prewedding Shoot', price: null },
+  { id: 's11', name: 'Mehendi Shoot', price: null },
+  { id: 's12', name: 'Haldi Shoot', price: null },
+  { id: 's13', name: 'Marriage Shoot', price: null },
+  { id: 's14', name: 'Reception Shoot', price: null },
 ];
 
 /* ---------- Helpers ---------- */
@@ -227,13 +223,13 @@ const MaternityShootPackage = () => {
         <header className="MaternityShootPackage__header">
           <span className="MaternityShootPackage__eyebrow">{BRAND}</span>
           <h2 className="MaternityShootPackage__title" id="MaternityShootPackage-title">
-            Wedding Photography &amp; Cinematic Film{' '}
+            Engagement &amp; Couple Photography{' '}
             <span className="MaternityShootPackage__title-accent">Packages</span>
           </h2>
           <span className="MaternityShootPackage__divider" aria-hidden="true" />
           <p className="MaternityShootPackage__subtitle">
-            Choose from our thoughtfully curated wedding, pre-wedding and
-            celebration packages. {BRAND} turns your most precious days into
+            Choose from our thoughtfully curated engagement, ring-ceremony, and
+            couple film packages. {BRAND} turns the start of your forever into
             timeless films and photographs.
           </p>
         </header>
@@ -260,15 +256,15 @@ const MaternityShootPackage = () => {
           ))}
         </div>
 
-        {/* Wedding packages */}
+        {/* Engagement packages */}
         <SectionHead
-          kicker="Wedding Cinematics"
-          title="Wedding Packages"
-          text="Complete coverage of every ritual, delivered as films, reels and handcrafted albums."
+          kicker="Engagement Cinematics"
+          title="Engagement Packages"
+          text="Complete coverage of your ring ceremony and couple portraits, delivered as films, reels and handcrafted albums."
         />
 
         <ul className="MaternityShootPackage__grid">
-          {WEDDING_PACKAGES.map((pkg, index) => (
+          {ENGAGEMENT_PACKAGES.map((pkg, index) => (
             <Reveal
               as="li"
               key={pkg.id}
@@ -297,7 +293,7 @@ const MaternityShootPackage = () => {
                 </div>
 
                 <div className="MaternityShootPackage__block">
-                  <h5 className="MaternityShootPackage__block-title">Events Covered</h5>
+                  <h5 className="MaternityShootPackage__block-title">Moments Covered</h5>
                   <ul className="MaternityShootPackage__chips">
                     {pkg.events.map((event) => (
                       <li key={event} className="MaternityShootPackage__chip">
@@ -327,16 +323,16 @@ const MaternityShootPackage = () => {
           ))}
         </ul>
 
-        {/* Pre-wedding */}
+        {/* Outdoor couple shoot */}
         <SectionHead
-          kicker="Pre-Wedding"
-          title="Pre-Wedding Shoot"
-          text="Cinematic pre-wedding stories shot at the locations you love."
+          kicker="Couple Story"
+          title="Outdoor Couple & Pre-Wedding Shoot"
+          text="Cinematic engagement and couple stories shot at the locations you love."
         />
 
         <Reveal className="MaternityShootPackage__pre">
           <div className="MaternityShootPackage__pre-prices">
-            {PREWEDDING_PRICES.map((item) => (
+            {COUPLE_OUTDOOR_PRICES.map((item) => (
               <div key={item.id} className="MaternityShootPackage__tile">
                 <span className="MaternityShootPackage__tile-days">{item.days}</span>
                 <span className="MaternityShootPackage__tile-place">{item.place}</span>
@@ -347,10 +343,10 @@ const MaternityShootPackage = () => {
 
           <div className="MaternityShootPackage__pre-info">
             <h4 className="MaternityShootPackage__block-title">What You Get</h4>
-            <CheckList items={PREWEDDING_OUTPUTS} />
+            <CheckList items={COUPLE_OUTDOOR_OUTPUTS} />
             <a
               className="MaternityShootPackage__button"
-              href={bookLink('Pre-Wedding Shoot')}
+              href={bookLink('Outdoor Couple & Engagement Shoot')}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -363,7 +359,7 @@ const MaternityShootPackage = () => {
         <SectionHead
           kicker="All Services"
           title="Service Categories with Price"
-          text="From newborn smiles to grand receptions, we capture every celebration."
+          text="From engagement celebrations to grand receptions, we capture every milestone."
         />
 
         <ul className="MaternityShootPackage__services">
@@ -399,9 +395,9 @@ const MaternityShootPackage = () => {
         <Reveal className="MaternityShootPackage__custom">
           <h3 className="MaternityShootPackage__custom-title">Customize Your Package</h3>
           <p className="MaternityShootPackage__custom-text">
-            As we are in a creative field, we don&rsquo;t limit our creativity. Let us
-            know if you have any specific requirement, and we will work accordingly
-            to serve you.
+            Every couple&rsquo;s story is unique. Let us know your engagement venue,
+            ceremony rituals, or shoot ideas, and we will tailor a custom photography
+            and film package for you.
           </p>
           <a className="MaternityShootPackage__button MaternityShootPackage__button--solid" href={CONTACT_LINK}>
             Contact Us

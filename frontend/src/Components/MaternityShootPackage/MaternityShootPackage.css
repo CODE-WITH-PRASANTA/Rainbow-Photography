@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 /* ==========================================================
-   MaternityShootPackage
+   MaternityShootPackage (Engagement Packages)
    ========================================================== */
 
 .MaternityShootPackage {
@@ -245,7 +245,7 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* ---------- Wedding cards ---------- */
+/* ---------- Engagement cards ---------- */
 
 .MaternityShootPackage__grid {
   display: grid;
@@ -489,7 +489,7 @@
   transition: left 0.8s ease;
 }
 
-/* ---------- Pre-wedding ---------- */
+/* ---------- Outdoor couple shoot ---------- */
 
 .MaternityShootPackage__pre {
   display: grid;

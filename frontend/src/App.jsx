@@ -14,7 +14,6 @@ import Loader from "./Components/Loader/Loader";
 // ---------- Common Layout ----------
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/Footer/Footer";
-import GetInTouch from "./Components/GetInTouch/GetInTouch";
 
 // ---------- Pages ----------
 import Home from "./Pages/Home/Home";
@@ -91,7 +90,6 @@ function App() {
       </Routes>
 
       {/* Common Footer Sections */}
-      <GetInTouch />
       <Footer />
 
       {/* Hidden while the loader is showing */}

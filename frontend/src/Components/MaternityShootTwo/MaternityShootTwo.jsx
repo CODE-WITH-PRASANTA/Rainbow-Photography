@@ -1,4 +1,3 @@
-
 import React, {
   useCallback,
   useEffect,
@@ -43,8 +42,8 @@ const normalizeGalleryItem = (item) => {
     image: normalizeImageUrl(item.image),
     category: category?.id || "",
     categoryLabel: item.subCategory || "",
-    title: item.title || item.subCategory || "Maternity photography",
-    alt: item.title || `${item.subCategory || "Maternity"} photography`,
+    title: item.title || item.subCategory || "Engagement photography",
+    alt: item.title || `${item.subCategory || "Engagement"} photography`,
   };
 };
 
@@ -121,13 +120,13 @@ const MaternityShootTwo = () => {
   const tabRefs = useRef({});
 
   // Fetch images from MongoDB through the Gallery API.
-  const fetchMaternityPhotos = useCallback(async (signal) => {
+  const fetchEngagementPhotos = useCallback(async (signal) => {
     try {
       setLoading(true);
       setError("");
 
       const response = await API.get("/gallery", {
-        params: { category: "Maternity Shoot" },
+        params: { category: "Engagement Shoot" },
         signal,
       });
 
@@ -148,11 +147,11 @@ const MaternityShootTwo = () => {
         return;
       }
 
-      console.error("Maternity gallery error:", err);
+      console.error("Engagement gallery error:", err);
 
       setError(
         err.response?.data?.message ||
-          "Unable to load maternity photos. Please try again."
+          "Unable to load engagement photos. Please try again."
       );
       setPhotos([]);
     } finally {
@@ -163,10 +162,10 @@ const MaternityShootTwo = () => {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchMaternityPhotos(controller.signal);
+    fetchEngagementPhotos(controller.signal);
 
     return () => controller.abort();
-  }, [fetchMaternityPhotos]);
+  }, [fetchEngagementPhotos]);
 
   // Filter by the subCategory saved in the admin panel.
   const filtered = useMemo(
@@ -281,7 +280,7 @@ const MaternityShootTwo = () => {
             className="MaternityShootTwo__title"
             id="MaternityShootTwo-title"
           >
-            Bangalore Maternity Photography Portfolio
+            Engagement &amp; Couple Photography Portfolio
           </h2>
 
           <span
@@ -290,8 +289,8 @@ const MaternityShootTwo = () => {
           />
 
           <p className="MaternityShootTwo__subtitle">
-            Embrace the journey of motherhood with our enchanting maternity
-            photoshoot in Bangalore.
+            Celebrate the beginning of your forever with our romantic engagement
+            and ring-ceremony photography portfolio.
           </p>
         </header>
 
@@ -299,7 +298,7 @@ const MaternityShootTwo = () => {
         <div
           className="MaternityShootTwo__filters"
           role="tablist"
-          aria-label="Filter maternity photos"
+          aria-label="Filter engagement photos"
         >
           <div className="MaternityShootTwo__tabs">
 
@@ -338,7 +337,7 @@ const MaternityShootTwo = () => {
         {/* Loading */}
         {loading && (
           <div className="MaternityShootTwo__empty" role="status">
-            Loading maternity photos...
+            Loading engagement photos...
           </div>
         )}
 
@@ -350,7 +349,7 @@ const MaternityShootTwo = () => {
             <button
               type="button"
               className="MaternityShootTwo__button"
-              onClick={() => fetchMaternityPhotos()}
+              onClick={() => fetchEngagementPhotos()}
             >
               Try Again
             </button>

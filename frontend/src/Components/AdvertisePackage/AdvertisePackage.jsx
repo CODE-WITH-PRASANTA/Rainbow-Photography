@@ -5,7 +5,7 @@ import './AdvertisePackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photogrraphy';
+const BRAND = 'Rainbow Photography';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -35,27 +35,24 @@ const CameraIcon = () => (
   </svg>
 );
 
-const TargetIcon = () => (
+const HeartIcon = () => (
   <svg {...iconProps}>
-    <circle cx="12" cy="12" r="9" />
-    <circle cx="12" cy="12" r="5" />
-    <circle cx="12" cy="12" r="1.4" />
+    <path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9Z" />
   </svg>
 );
 
-const TrendIcon = () => (
+const SparkleIcon = () => (
   <svg {...iconProps}>
-    <path d="M3 17l6-6 4 4 8-8" />
-    <path d="M15 7h6v6" />
+    <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7L12 3Z" />
   </svg>
 );
 
-const PaletteIcon = () => (
+const FamilyIcon = () => (
   <svg {...iconProps}>
-    <path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.5-1.2-1.6-1.2-2.8 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3Z" />
-    <circle cx="7.5" cy="11" r="1" />
-    <circle cx="10" cy="7.5" r="1" />
-    <circle cx="14.5" cy="7.5" r="1" />
+    <circle cx="8" cy="8" r="3" />
+    <circle cx="17" cy="9" r="2.4" />
+    <path d="M2.5 20c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5" />
+    <path d="M14.5 15.2c3-.6 7 .8 7 4.8" />
   </svg>
 );
 
@@ -74,22 +71,22 @@ const CheckIcon = () => (
 /* ---------- Data ---------- */
 
 const PACKAGE = {
-  name: 'Advertise Shoot',
+  name: 'Reception Shoot',
   tagline:
-    'Scroll-stopping visuals that show your product or business at its very best.',
-  price: '\u20B930,000',
-  priceNote: 'Product & brand advertising',
+    'Grand couple entries, regal stage portraits and glamorous evening celebrations framed forever.',
+  price: '\u20B940,000',
+  priceNote: 'Complete reception coverage',
   moments: [
-    'Product Shoot',
-    'Brand Promo',
-    'Social Media Content',
-    'Business Showcase',
-    'Behind the Scenes',
+    'Grand Couple Entry',
+    'Stage Portraits',
+    'Family & Guests',
+    'Dance & Toasts',
+    'Candid Moments',
   ],
   outputs: [
-    'Edited softcopy photos (limited)',
-    'Promo reel for Instagram and social media ads',
-    'Clean, brand-matching colour edits',
+    'Edited softcopy photos (all key reception moments)',
+    'Cinematic reception highlight reel for Instagram',
+    'Rich, evening-lit colour grading & skin retouching',
     'Private cloud gallery with 1 year free storage',
   ],
 };
@@ -97,45 +94,45 @@ const PACKAGE = {
 const BENEFITS = [
   {
     id: 'b1',
-    icon: <TargetIcon />,
-    title: 'Made to Sell',
-    text: 'Every frame is planned to highlight what makes your offer special.',
+    icon: <SparkleIcon />,
+    title: 'Low-Light Mastery',
+    text: 'Balanced studio-grade lighting that makes stage decor, outfits and sparkle shine.',
   },
   {
     id: 'b2',
-    icon: <PaletteIcon />,
-    title: 'On-Brand Look',
-    text: 'Colours, mood and styling that match your brand identity.',
+    icon: <HeartIcon />,
+    title: 'Candid Storytelling',
+    text: 'Heartfelt hugs, laughter with friends and unscripted dance floor energy captured naturally.',
   },
   {
     id: 'b3',
-    icon: <TrendIcon />,
-    title: 'Ready for Social',
-    text: 'Photos and reels sized for Instagram, Facebook and ad campaigns.',
+    icon: <FamilyIcon />,
+    title: 'Effortless Guest Flow',
+    text: 'Quick, well-directed stage portraits so you enjoy your evening without long queues.',
   },
   {
     id: 'b4',
     icon: <CameraIcon />,
-    title: 'Creative Direction',
-    text: 'We suggest angles, setups and ideas so you never feel lost.',
+    title: 'Cinematic Reels & Film',
+    text: 'Dynamic highlight reels crafted to relive your grand entrance and celebrations.',
   },
 ];
 
 const STEPS = [
   {
     id: 'st1',
-    title: 'Share Your Idea',
-    text: 'Tell us about your product, business and the look you want.',
+    title: 'Share Reception Details',
+    text: 'Tell us your reception date, venue, stage setup and evening schedule.',
   },
   {
     id: 'st2',
-    title: 'Creative Shoot',
-    text: 'We plan and shoot at your location or a setup that suits your brand.',
+    title: 'Celebrate Your Evening',
+    text: 'Enjoy your grand entry, stage greetings and dance floor while we cover every angle.',
   },
   {
     id: 'st3',
-    title: 'Launch Your Content',
-    text: 'Receive edited photos and reels in your private cloud gallery.',
+    title: 'Relive the Night',
+    text: 'Receive your edited reception gallery and highlight reel in your private cloud link.',
   },
 ];
 
@@ -217,21 +214,21 @@ const AdvertisePackage = () => {
         <header className="AdvertisePackage__header">
           <span className="AdvertisePackage__eyebrow">{BRAND}</span>
           <h2 className="AdvertisePackage__title" id="AdvertisePackage-title">
-            Advertisement Photography{' '}
+            Wedding Reception{' '}
             <span className="AdvertisePackage__title-accent">Package</span>
           </h2>
           <span className="AdvertisePackage__divider" aria-hidden="true" />
           <p className="AdvertisePackage__subtitle">
-            Great products deserve great visuals. {BRAND} creates polished,
-            eye-catching photos and reels that help your brand stand out and
-            win more customers.
+            Your reception is a night of glamour, music and togetherness.{' '}
+            {BRAND} captures your grand entrance, regal couple portraits and
+            joyful family moments in timeless frames.
           </p>
         </header>
 
         {/* Package card */}
         <Reveal className="AdvertisePackage__wrap">
           <article className="AdvertisePackage__card">
-            <span className="AdvertisePackage__badge">Brand Booster</span>
+            <span className="AdvertisePackage__badge">Evening Special</span>
 
             <div className="AdvertisePackage__card-left">
               <h3 className="AdvertisePackage__card-title">{PACKAGE.name}</h3>
@@ -243,7 +240,7 @@ const AdvertisePackage = () => {
               </div>
 
               <div className="AdvertisePackage__block">
-                <h4 className="AdvertisePackage__block-title">Shoot Covers</h4>
+                <h4 className="AdvertisePackage__block-title">Moments Covered</h4>
                 <ul className="AdvertisePackage__chips">
                   {PACKAGE.moments.map((moment) => (
                     <li key={moment} className="AdvertisePackage__chip">
@@ -274,9 +271,9 @@ const AdvertisePackage = () => {
 
         {/* Benefits */}
         <SectionHead
-          kicker="Why It Works"
-          title="Visuals That Grow Your Brand"
-          text={`What brands get when they shoot with ${BRAND}.`}
+          kicker="Our Promise"
+          title="Crafted for Glamorous Evenings"
+          text={`Why couples trust ${BRAND} to capture their wedding reception.`}
         />
 
         <ul className="AdvertisePackage__care">
@@ -297,8 +294,8 @@ const AdvertisePackage = () => {
         {/* Steps */}
         <SectionHead
           kicker="How It Works"
-          title="Simple & Hassle Free"
-          text="Three easy steps from idea to ready-to-post content."
+          title="Simple & Stress Free"
+          text="Three easy steps so you can enjoy every moment with your guests."
         />
 
         <ol className="AdvertisePackage__steps">
@@ -320,9 +317,9 @@ const AdvertisePackage = () => {
         <Reveal className="AdvertisePackage__custom">
           <h3 className="AdvertisePackage__custom-title">Customize Your Package</h3>
           <p className="AdvertisePackage__custom-text">
-            As we are in a creative field, we don&rsquo;t limit our creativity. Let us
-            know if you have any specific requirement, and we will work accordingly
-            to serve you.
+            Planning a multi-camera cinematic reception film, drone coverage, or a
+            handcrafted luxury album? Tell us your reception plans and we will
+            craft a custom package for your celebration.
           </p>
           <a
             className="AdvertisePackage__button AdvertisePackage__button--outline"

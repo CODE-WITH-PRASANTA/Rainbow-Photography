@@ -9,16 +9,16 @@ import maternity5 from "../../assets/baby-5.jpeg";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
-const COMPANY = "Rainbow Photogrraphy";
+const COMPANY = "Rainbow Photography";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [maternity1, maternity2, maternity3, maternity4, maternity5];
 
 const highlights = [
-  "Newborn, sitter & toddler shoots",
-  "Sanitized props & cozy wraps",
-  "Gentle handling & safe studio setup",
+  "Vibrant Haldi & Mehendi coverage",
+  "Candid family laughter & dance reels",
+  "Bridal henna & floral portrait details",
 ];
 
 const initialForm = { name: "", phone: "", email: "", requirements: "" };
@@ -132,7 +132,7 @@ const BabyShootMain = ({ onSubmit }) => {
         phone: `+91${formData.phone}`,
         email: formData.email.trim(),
         requirements: formData.requirements.trim(),
-        source: "Baby shoot hero enquiry form",
+        source: "Haldi & Mehendi hero enquiry form",
       };
 
       if (typeof onSubmit === "function") {
@@ -164,7 +164,7 @@ const BabyShootMain = ({ onSubmit }) => {
   return (
     <section
       className={`baby-shoot-main ${isReady ? "baby-shoot-main--ready" : ""}`}
-      id="baby-shoot"
+      id="haldi-mehendi"
       aria-labelledby="baby-shoot-main-title"
     >
       {/* Background slideshow */}
@@ -200,11 +200,11 @@ const BabyShootMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="baby-shoot-main__title" id="baby-shoot-main-title">
-            Newborn &amp; Baby <span>Photography</span>
+            Haldi &amp; Mehendi <span>Photography</span>
           </h1>
 
           <p className="baby-shoot-main__tagline">
-            Tiny Fingers, Little Toes, and Precious Memories That Last Forever.
+            Golden Marigolds, Intricate Henna, and Unfiltered Pre-Wedding Joy.
           </p>
 
           <svg
@@ -222,9 +222,9 @@ const BabyShootMain = ({ onSubmit }) => {
           </svg>
 
           <p className="baby-shoot-main__description">
-            At {COMPANY}, we specialize in capturing the innocence, gentle slumber,
-            and sweet expressions of your little ones. With temperature-controlled studio environments,
-            organic fabric wraps, and patient posing, your baby's comfort and safety always come first.
+            At {COMPANY}, we capture the splashes of turmeric, intricate bridal
+            mehendi artistry, flower showers, and high-energy family dances with
+            vibrant color grading, candid storytelling, and cinematic warmth.
           </p>
 
           <ul className="baby-shoot-main__highlights">
@@ -307,7 +307,9 @@ const BabyShootMain = ({ onSubmit }) => {
                 </h2>
 
                 <p className="baby-shoot-main__success-text">
-                  Your enquiry has been received. Our baby photography specialist will call you shortly to plan a cozy and safe photoshoot.
+                  Your Haldi &amp; Mehendi shoot enquiry has been received. Our
+                  team will call you shortly to plan every colorful detail of your
+                  celebrations.
                 </p>
 
                 <button
@@ -335,7 +337,7 @@ const BabyShootMain = ({ onSubmit }) => {
                   <h2 className="baby-shoot-main__form-title">Enquiry Form</h2>
                   <span className="baby-shoot-main__form-rule" aria-hidden="true"></span>
                   <p className="baby-shoot-main__form-subtitle">
-                    Tell us about your baby's age and preferred shoot date.
+                    Tell us about your Haldi &amp; Mehendi dates and venue.
                   </p>
                 </div>
 
@@ -350,7 +352,7 @@ const BabyShootMain = ({ onSubmit }) => {
                       id="baby-form-name"
                       type="text"
                       name="name"
-                      placeholder="Name"
+                      placeholder="Bride / Groom / Your Name"
                       value={formData.name}
                       onChange={handleChange}
                       autoComplete="name"
@@ -433,7 +435,7 @@ const BabyShootMain = ({ onSubmit }) => {
                       className="baby-shoot-main__textarea"
                       id="baby-form-requirements"
                       name="requirements"
-                      placeholder="Requirements (baby age in days/months, newborn/sitter theme, shoot date...)"
+                      placeholder="Requirements (Haldi & Mehendi dates, venue, bride/groom side, decor theme...)"
                       value={formData.requirements}
                       onChange={handleChange}
                       rows={3}
@@ -465,7 +467,8 @@ const BabyShootMain = ({ onSubmit }) => {
                   </button>
 
                   <p className="baby-shoot-main__note">
-                    Share your requirements, and our team will get in touch with available dates and details.
+                    Share your event dates and details, and our team will get in
+                    touch with packages and availability.
                   </p>
                 </form>
               </>

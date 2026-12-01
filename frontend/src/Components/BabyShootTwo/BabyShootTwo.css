@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 /* ==========================================================
-   BabyShootTwo
+   BabyShootTwo (Haldi & Mehendi Portfolio)
    ========================================================== */
 
 .BabyShootTwo {
@@ -294,6 +294,7 @@
 
 /* ---------- Footer / Load more ---------- */
 
+.BabyShootTwo__status,
 .BabyShootTwo__empty {
   padding: 60px 0;
   text-align: center;

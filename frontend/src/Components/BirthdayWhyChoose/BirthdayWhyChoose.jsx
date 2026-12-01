@@ -92,20 +92,20 @@ const features = [
   {
     id: 1,
     icon: <CameraIcon />,
-    title: "6200+ Shoots Experienced",
-    text: "With experience from more than 6200 shoots, we understand your expectations and deliver more than you imagine, every single time.",
+    title: "6200+ Wedding & Event Shoots",
+    text: "With experience from over 6200 weddings and celebrations, we anticipate every sacred ritual and candid emotion to deliver cinematic storytelling beyond expectations.",
   },
   {
     id: 2,
     icon: <BadgeIcon />,
-    title: "Best Price Every Time",
-    text: "Instead of charging more, we prefer to serve more and more clients to keep our costs lower, making premium moments affordable for everyone.",
+    title: "Transparent & Honest Pricing",
+    text: "We believe luxury wedding films and photography should remain accessible—offering clear, customized packages without hidden charges.",
   },
   {
     id: 3,
     icon: <CalendarIcon />,
-    title: "1 Year Free Storage",
-    text: "We understand the importance of your memories. Your photos stay safe with us, with a minimum of 1 year of validity in our cloud gallery.",
+    title: "1 Year Secure Cloud Storage",
+    text: "Your wedding memories deserve lasting protection. Every edited photo and film stays safely backed up in our private cloud gallery for at least 1 year.",
   },
 ];
 
@@ -118,8 +118,8 @@ const BirthdayWhyChoose = () => {
           <h2 className="BirthdayWhyChooseHeading">Why Choose Us?</h2>
           <span className="BirthdayWhyChooseDivider" />
           <p className="BirthdayWhyChooseSubheading">
-            Premium birthday photography, honest pricing and memories that stay
-            safe for years.
+            Timeless wedding photography, cinematic films, and honest pricing
+            crafted to preserve your big day for generations.
           </p>
         </div>
 

@@ -9,13 +9,17 @@ import maternity5 from "../../assets/maternity-5.jpg";
 
 const SLIDE_INTERVAL = 4000; // background image changes every 4 seconds
 const SUCCESS_DURATION = 7000; // thank-you panel stays 7 seconds, then the form returns
-const COMPANY = "Rainbow Photogrraphy";
+const COMPANY = "Rainbow Photography";
 const GALLERY_LINK = "#gallery"; // change to your gallery page or section
 const PACKAGES_LINK = "#pricing"; // change to your pricing / packages section
 
 const slides = [maternity1, maternity2, maternity3, maternity4, maternity5];
 
-const highlights = ["Studio & outdoor shoots", "Styled outfits & props", "Beautifully edited photos"];
+const highlights = [
+  "Romantic couple portraits",
+  "Candid & ring ceremony coverage",
+  "Cinematic highlight reels",
+];
 
 const initialForm = { name: "", phone: "", email: "", requirements: "" };
 
@@ -38,9 +42,9 @@ const validate = (values) => {
 };
 
 /*
- * Optional prop: onSubmit(payload) -> Promise
- * Pass a function that sends the enquiry to your API / email service.
- * Without it, the form shows the success panel but does not store anything.
+- Optional prop: onSubmit(payload) -> Promise
+- Pass a function that sends the enquiry to your API / email service.
+- Without it, the form shows the success panel but does not store anything.
  */
 const MaternityShootOne = ({ onSubmit }) => {
   const [isReady, setIsReady] = useState(false);
@@ -133,7 +137,7 @@ const MaternityShootOne = ({ onSubmit }) => {
         phone: `+91${formData.phone}`,
         email: formData.email.trim(),
         requirements: formData.requirements.trim(),
-        source: "Maternity hero enquiry form",
+        source: "Engagement hero enquiry form",
       };
 
       if (typeof onSubmit === "function") {
@@ -167,7 +171,7 @@ const MaternityShootOne = ({ onSubmit }) => {
   return (
     <section
       className={`maternity-shoot-one ${isReady ? "maternity-shoot-one--ready" : ""}`}
-      id="maternity"
+      id="engagement"
       aria-labelledby="maternity-shoot-one-title"
     >
       {/* Background slideshow */}
@@ -203,11 +207,11 @@ const MaternityShootOne = ({ onSubmit }) => {
           </span>
 
           <h1 className="maternity-shoot-one__title" id="maternity-shoot-one-title">
-            Maternity &amp; Pregnancy <span>Photography</span>
+            Engagement &amp; Couple <span>Photography</span>
           </h1>
 
           <p className="maternity-shoot-one__tagline">
-            Capturing the Glow of Motherhood in Every Click.
+            Celebrating the Beginning of Your Forever Together.
           </p>
 
           <svg
@@ -225,9 +229,9 @@ const MaternityShootOne = ({ onSubmit }) => {
           </svg>
 
           <p className="maternity-shoot-one__description">
-            At {COMPANY}, we turn the quiet, glowing weeks of pregnancy into
-            portraits you will treasure for life, with gentle direction, soft
-            light and styling that feels completely like you.
+            At {COMPANY}, we capture the stolen glances, joyful laughter, and
+            ring-exchange moments of your engagement with effortless direction,
+            warm lighting, and timeless storytelling.
           </p>
 
           <ul className="maternity-shoot-one__highlights">
@@ -235,7 +239,13 @@ const MaternityShootOne = ({ onSubmit }) => {
               <li className="maternity-shoot-one__highlight" key={item}>
                 <span className="maternity-shoot-one__highlight-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M5 12.5L10 17.5L19 7.5"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
                 {item}
@@ -244,14 +254,26 @@ const MaternityShootOne = ({ onSubmit }) => {
           </ul>
 
           <div className="maternity-shoot-one__actions">
-            <a className="maternity-shoot-one__button maternity-shoot-one__button--primary" href={GALLERY_LINK}>
+            <a
+              className="maternity-shoot-one__button maternity-shoot-one__button--primary"
+              href={GALLERY_LINK}
+            >
               <span>View Gallery</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M5 12H19M12 5L19 12L12 19"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
 
-            <a className="maternity-shoot-one__button maternity-shoot-one__button--ghost" href={PACKAGES_LINK}>
+            <a
+              className="maternity-shoot-one__button maternity-shoot-one__button--ghost"
+              href={PACKAGES_LINK}
+            >
               Packages
             </a>
           </div>
@@ -268,8 +290,22 @@ const MaternityShootOne = ({ onSubmit }) => {
               <div className="maternity-shoot-one__success" role="status" aria-live="polite">
                 <span className="maternity-shoot-one__success-icon" aria-hidden="true">
                   <svg viewBox="0 0 52 52" fill="none">
-                    <circle className="maternity-shoot-one__success-ring" cx="26" cy="26" r="23" stroke="currentColor" strokeWidth="2.5" />
-                    <path className="maternity-shoot-one__success-tick" d="M15 27L23 35L37 19" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle
+                      className="maternity-shoot-one__success-ring"
+                      cx="26"
+                      cy="26"
+                      r="23"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    />
+                    <path
+                      className="maternity-shoot-one__success-tick"
+                      d="M15 27L23 35L37 19"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
 
@@ -279,7 +315,7 @@ const MaternityShootOne = ({ onSubmit }) => {
 
                 <p className="maternity-shoot-one__success-text">
                   Your enquiry has been received. Our team will call you shortly to
-                  plan your maternity shoot.
+                  plan your engagement shoot.
                 </p>
 
                 <button
@@ -289,45 +325,59 @@ const MaternityShootOne = ({ onSubmit }) => {
                 >
                   Send another enquiry
                 </button>
-
               </div>
             ) : (
               <>
                 <div className="maternity-shoot-one__form-heading">
                   <span className="maternity-shoot-one__form-badge" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.4l1-1.5h6.2l1 1.5h1.4A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                      <path
+                        d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.4l1-1.5h6.2l1 1.5h1.4A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
                       <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
                     </svg>
                   </span>
                   <h2 className="maternity-shoot-one__form-title">Enquiry Form</h2>
                   <span className="maternity-shoot-one__form-rule" aria-hidden="true"></span>
                   <p className="maternity-shoot-one__form-subtitle">
-                    Tell us about your shoot and we will get back to you.
+                    Tell us about your engagement shoot and we will get back to you.
                   </p>
                 </div>
 
                 <form className="maternity-shoot-one__form" onSubmit={handleSubmit} noValidate>
                   {/* Name */}
                   <div className="maternity-shoot-one__field">
-                    <label className="maternity-shoot-one__sr-only" htmlFor="maternity-shoot-one-name">
+                    <label
+                      className="maternity-shoot-one__sr-only"
+                      htmlFor="maternity-shoot-one-name"
+                    >
                       Your name
                     </label>
                     <input
-                      className={`maternity-shoot-one__input ${errors.name ? "maternity-shoot-one__input--error" : ""}`}
+                      className={`maternity-shoot-one__input ${
+                        errors.name ? "maternity-shoot-one__input--error" : ""
+                      }`}
                       id="maternity-shoot-one-name"
                       type="text"
                       name="name"
-                      placeholder="Name"
+                      placeholder="Couple / Your Name"
                       value={formData.name}
                       onChange={handleChange}
                       autoComplete="name"
                       maxLength={100}
                       aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? "maternity-shoot-one-name-error" : undefined}
+                      aria-describedby={
+                        errors.name ? "maternity-shoot-one-name-error" : undefined
+                      }
                     />
                     {errors.name && (
-                      <span className="maternity-shoot-one__error" id="maternity-shoot-one-name-error">
+                      <span
+                        className="maternity-shoot-one__error"
+                        id="maternity-shoot-one-name-error"
+                      >
                         {errors.name}
                       </span>
                     )}
@@ -335,10 +385,17 @@ const MaternityShootOne = ({ onSubmit }) => {
 
                   {/* Mobile */}
                   <div className="maternity-shoot-one__field">
-                    <label className="maternity-shoot-one__sr-only" htmlFor="maternity-shoot-one-phone">
+                    <label
+                      className="maternity-shoot-one__sr-only"
+                      htmlFor="maternity-shoot-one-phone"
+                    >
                       Mobile number
                     </label>
-                    <div className={`maternity-shoot-one__phone ${errors.phone ? "maternity-shoot-one__phone--error" : ""}`}>
+                    <div
+                      className={`maternity-shoot-one__phone ${
+                        errors.phone ? "maternity-shoot-one__phone--error" : ""
+                      }`}
+                    >
                       <span className="maternity-shoot-one__phone-code">
                         <span className="maternity-shoot-one__flag" aria-hidden="true"></span>
                         +91
@@ -355,11 +412,16 @@ const MaternityShootOne = ({ onSubmit }) => {
                         autoComplete="tel-national"
                         maxLength={10}
                         aria-invalid={Boolean(errors.phone)}
-                        aria-describedby={errors.phone ? "maternity-shoot-one-phone-error" : undefined}
+                        aria-describedby={
+                          errors.phone ? "maternity-shoot-one-phone-error" : undefined
+                        }
                       />
                     </div>
                     {errors.phone && (
-                      <span className="maternity-shoot-one__error" id="maternity-shoot-one-phone-error">
+                      <span
+                        className="maternity-shoot-one__error"
+                        id="maternity-shoot-one-phone-error"
+                      >
                         {errors.phone}
                       </span>
                     )}
@@ -367,11 +429,16 @@ const MaternityShootOne = ({ onSubmit }) => {
 
                   {/* Email */}
                   <div className="maternity-shoot-one__field">
-                    <label className="maternity-shoot-one__sr-only" htmlFor="maternity-shoot-one-email">
+                    <label
+                      className="maternity-shoot-one__sr-only"
+                      htmlFor="maternity-shoot-one-email"
+                    >
                       Email address
                     </label>
                     <input
-                      className={`maternity-shoot-one__input ${errors.email ? "maternity-shoot-one__input--error" : ""}`}
+                      className={`maternity-shoot-one__input ${
+                        errors.email ? "maternity-shoot-one__input--error" : ""
+                      }`}
                       id="maternity-shoot-one-email"
                       type="email"
                       name="email"
@@ -381,10 +448,15 @@ const MaternityShootOne = ({ onSubmit }) => {
                       autoComplete="email"
                       maxLength={254}
                       aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? "maternity-shoot-one-email-error" : undefined}
+                      aria-describedby={
+                        errors.email ? "maternity-shoot-one-email-error" : undefined
+                      }
                     />
                     {errors.email && (
-                      <span className="maternity-shoot-one__error" id="maternity-shoot-one-email-error">
+                      <span
+                        className="maternity-shoot-one__error"
+                        id="maternity-shoot-one-email-error"
+                      >
                         {errors.email}
                       </span>
                     )}
@@ -392,14 +464,17 @@ const MaternityShootOne = ({ onSubmit }) => {
 
                   {/* Requirements */}
                   <div className="maternity-shoot-one__field">
-                    <label className="maternity-shoot-one__sr-only" htmlFor="maternity-shoot-one-requirements">
+                    <label
+                      className="maternity-shoot-one__sr-only"
+                      htmlFor="maternity-shoot-one-requirements"
+                    >
                       Your requirements
                     </label>
                     <textarea
                       className="maternity-shoot-one__textarea"
                       id="maternity-shoot-one-requirements"
                       name="requirements"
-                      placeholder="Requirements (shoot date, location, ideas...)"
+                      placeholder="Requirements (ceremony date, venue, shoot ideas...)"
                       value={formData.requirements}
                       onChange={handleChange}
                       rows={3}
@@ -420,13 +495,19 @@ const MaternityShootOne = ({ onSubmit }) => {
                   >
                     <span>{isSubmitting ? "Sending..." : "Request Quote"}</span>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="M5 12H19M12 5L19 12L12 19"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </button>
 
                   <p className="maternity-shoot-one__note">
-                    Please provide the details in the form, and our expert will be
-                    in touch with you shortly.
+                    Share your ceremony date and details, and our team will connect
+                    with you shortly.
                   </p>
                 </form>
               </>
@@ -446,7 +527,13 @@ const MaternityShootOne = ({ onSubmit }) => {
               aria-label="Previous photo"
             >
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M19 12H5M12 19L5 12L12 5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
 
@@ -457,7 +544,13 @@ const MaternityShootOne = ({ onSubmit }) => {
               aria-label="Next photo"
             >
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M5 12H19M12 5L19 12L12 19"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           </div>
@@ -466,7 +559,11 @@ const MaternityShootOne = ({ onSubmit }) => {
             <strong>{current}</strong> / {total}
           </span>
 
-          <div className="maternity-shoot-one__progress" role="tablist" aria-label="Choose photo">
+          <div
+            className="maternity-shoot-one__progress"
+            role="tablist"
+            aria-label="Choose photo"
+          >
             {slides.map((src, index) => (
               <button
                 type="button"

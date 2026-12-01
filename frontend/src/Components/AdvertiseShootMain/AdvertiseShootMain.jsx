@@ -9,16 +9,16 @@ import maternity5 from "../../assets/marriage-5.jpeg";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
-const COMPANY = "Rainbow Photogrraphy";
+const COMPANY = "Rainbow Photography";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [maternity1, maternity2, maternity3, maternity4, maternity5];
 
 const highlights = [
-  "Commercial & brand campaigns",
-  "Product styling & studio lighting",
-  "High-resolution e-commerce delivery",
+  "Grand couple entry & stage portraits",
+  "Cinematic reception films & reels",
+  "Candid guest & family celebrations",
 ];
 
 const initialForm = { name: "", phone: "", email: "", requirements: "" };
@@ -132,7 +132,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
         phone: `+91${formData.phone}`,
         email: formData.email.trim(),
         requirements: formData.requirements.trim(),
-        source: "Commercial shoot hero enquiry form",
+        source: "Reception shoot hero enquiry form",
       };
 
       if (typeof onSubmit === "function") {
@@ -164,7 +164,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
   return (
     <section
       className={`advertise-shoot-main ${isReady ? "advertise-shoot-main--ready" : ""}`}
-      id="commercial-shoot"
+      id="reception-shoot"
       aria-labelledby="advertise-shoot-main-title"
     >
       {/* Background slideshow */}
@@ -200,11 +200,11 @@ const AdvertiseShootMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="advertise-shoot-main__title" id="advertise-shoot-main-title">
-            Commercial &amp; Brand <span>Advertising Shoots</span>
+            Wedding Reception <span>Photography &amp; Films</span>
           </h1>
 
           <p className="advertise-shoot-main__tagline">
-            Bold Visuals, Premium Styling, and High-Converting Imagery for Modern Brands.
+            Glamorous Evenings, Grand Entries, and Unforgettable Celebrations.
           </p>
 
           <svg
@@ -222,9 +222,9 @@ const AdvertiseShootMain = ({ onSubmit }) => {
           </svg>
 
           <p className="advertise-shoot-main__description">
-            At {COMPANY}, we craft impactful visual narratives for products, fashion labels,
-            and corporate brands. From creative concept direction and precision lighting setups
-            to editorial retouching, we deliver campaigns that command attention and drive conversions.
+            At {COMPANY}, we capture the sparkle of your reception night—from your
+            royal couple entrance and regal stage portraits to heartfelt toasts,
+            music, and candid moments with family and guests.
           </p>
 
           <ul className="advertise-shoot-main__highlights">
@@ -251,7 +251,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
               className="advertise-shoot-main__button advertise-shoot-main__button--primary"
               href={GALLERY_LINK}
             >
-              <span>View Portfolio</span>
+              <span>View Gallery</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M5 12H19M12 5L19 12L12 19"
@@ -307,7 +307,8 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                 </h2>
 
                 <p className="advertise-shoot-main__success-text">
-                  Your commercial shoot enquiry has been received. Our creative producer will reach out promptly to review your brief.
+                  Your reception shoot enquiry has been received. Our team will
+                  call you shortly to plan your evening coverage.
                 </p>
 
                 <button
@@ -335,7 +336,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                   <h2 className="advertise-shoot-main__form-title">Enquiry Form</h2>
                   <span className="advertise-shoot-main__form-rule" aria-hidden="true"></span>
                   <p className="advertise-shoot-main__form-subtitle">
-                    Tell us about your brand, campaign goals, and shoot schedule.
+                    Tell us about your reception date, venue, and evening schedule.
                   </p>
                 </div>
 
@@ -343,14 +344,14 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                   {/* Name */}
                   <div className="advertise-shoot-main__field">
                     <label className="advertise-shoot-main__sr-only" htmlFor="advertise-form-name">
-                      Contact person / Brand name
+                      Couple / Your name
                     </label>
                     <input
                       className={`advertise-shoot-main__input ${errors.name ? "advertise-shoot-main__input--error" : ""}`}
                       id="advertise-form-name"
                       type="text"
                       name="name"
-                      placeholder="Name / Company"
+                      placeholder="Couple / Your Name"
                       value={formData.name}
                       onChange={handleChange}
                       autoComplete="name"
@@ -402,14 +403,14 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                   {/* Email */}
                   <div className="advertise-shoot-main__field">
                     <label className="advertise-shoot-main__sr-only" htmlFor="advertise-form-email">
-                      Work email address
+                      Email address
                     </label>
                     <input
                       className={`advertise-shoot-main__input ${errors.email ? "advertise-shoot-main__input--error" : ""}`}
                       id="advertise-form-email"
                       type="email"
                       name="email"
-                      placeholder="Work Email"
+                      placeholder="Email"
                       value={formData.email}
                       onChange={handleChange}
                       autoComplete="email"
@@ -427,13 +428,13 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                   {/* Requirements */}
                   <div className="advertise-shoot-main__field">
                     <label className="advertise-shoot-main__sr-only" htmlFor="advertise-form-requirements">
-                      Campaign scope and deliverables
+                      Reception details and requirements
                     </label>
                     <textarea
                       className="advertise-shoot-main__textarea"
                       id="advertise-form-requirements"
                       name="requirements"
-                      placeholder="Requirements (product type, model requirement, catalogue vs editorial, delivery timeline...)"
+                      placeholder="Requirements (reception date, venue, guest count, candid/cinematic coverage...)"
                       value={formData.requirements}
                       onChange={handleChange}
                       rows={3}
@@ -452,7 +453,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                     type="submit"
                     disabled={isSubmitting}
                   >
-                    <span>{isSubmitting ? "Sending..." : "Request Proposal"}</span>
+                    <span>{isSubmitting ? "Sending..." : "Request Quote"}</span>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M5 12H19M12 5L19 12L12 19"
@@ -465,7 +466,8 @@ const AdvertiseShootMain = ({ onSubmit }) => {
                   </button>
 
                   <p className="advertise-shoot-main__note">
-                    Share your campaign deliverables, and our production director will reach out with a personalized quote.
+                    Share your reception date and venue details, and our team will
+                    reach out with packages and availability.
                   </p>
                 </form>
               </>

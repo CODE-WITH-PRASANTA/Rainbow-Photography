@@ -16,8 +16,6 @@ import heroImage5 from "../../assets/heroimage-5.webp";
 import heroImage6 from "../../assets/heroimage-6.webp";
 import heroImage7 from "../../assets/Haldi.jpeg";
 import heroImage8 from "../../assets/heroimage-8.webp";
-import heroImage9 from "../../assets/heroimage-9.webp";
-import heroImage10 from "../../assets/heroimage-10.webp";
 import heroImage11 from "../../assets/heroimage-11.webp";
 import heroImage12 from "../../assets/heroimage-12.webp";
 
@@ -29,110 +27,110 @@ const SWIPE_THRESHOLD = 40;
 const SLIDES = [
   {
     id: 1,
-    image: heroImage1,
-    title: "Event Photography",
-    description:
-      "From grand celebrations to intimate gatherings, we capture the emotions, details, and unforgettable moments that make every event special.",
-    label: "Events",
-    link: "/gallery",
-  },
-  {
-    id: 2,
     image: heroImage2,
     title: "Pre-Wedding Photography",
     description:
-      "Celebrate your love story with romantic pre-wedding portraits, beautiful locations, and timeless photographs filled with genuine emotions.",
+      "Celebrate your love story with romantic pre-wedding portraits, scenic locations, and timeless photographs filled with genuine chemistry.",
     label: "Love Stories",
     link: "/gallery",
   },
   {
-    id: 3,
-    image: heroImage3,
-    title: "Baby Photography",
-    description:
-      "Every tiny smile, little expression, and precious first moment deserves to be remembered. We turn your baby's sweetest memories into lasting treasures.",
-    label: "Little Wonders",
-    link: "/gallery",
-  },
-  {
-    id: 4,
-    image: heroImage4,
-    title: "Maternity Photography",
-    description:
-      "Celebrate the beautiful journey of motherhood with elegant maternity portraits that preserve the love, anticipation, and magic of this special time.",
-    label: "Motherhood",
-    link: "/gallery",
-  },
-  {
-    id: 5,
-    image: heroImage5,
-    title: "Wedding Photography",
-    description:
-      "From the first look to the final farewell, we document your wedding with creativity, emotion, and an eye for every beautiful detail.",
-    label: "Forever Begins",
-    link: "/gallery",
-  },
-  {
-    id: 6,
-    image: heroImage6,
-    title: "Family Photography",
-    description:
-      "Bring your family together for natural, heartfelt portraits that celebrate your connection and become treasured memories for generations.",
-    label: "Family Moments",
-    link: "/gallery",
-  },
-  {
-    id: 7,
-    image: heroImage7,
-    title: "Haldi & Mehendi Photography",
-    description:
-      "Capture vibrant traditions, joyful laughter, beautiful rituals, and colourful celebrations with photographs that bring your memories to life.",
-    label: "Traditions",
-    link: "/gallery",
-  },
-  {
-    id: 8,
+    id: 2,
     image: heroImage8,
     title: "Engagement Photography",
     description:
-      "Celebrate the beginning of forever with elegant engagement portraits that reflect your personalities, connection, and excitement for the future.",
+      "Mark the beginning of forever with elegant engagement portraits that reflect your personalities, connection, and excitement for the journey ahead.",
     label: "The Beginning",
     link: "/gallery",
   },
   {
-    id: 9,
-    image: heroImage9,
-    title: "Birthday Photography",
+    id: 3,
+    image: heroImage5,
+    title: "Wedding Photography",
     description:
-      "From candles and cake to laughter and surprises, we preserve every joyful moment of your special day with beautiful photography.",
-    label: "Celebrations",
+      "From sacred rituals to emotional farewells, we document your wedding day with artistry, warmth, and an eye for every unforgettable detail.",
+    label: "Forever Begins",
+    link: "/gallery",
+  },
+  {
+    id: 4,
+    image: heroImage7,
+    title: "Haldi Photography",
+    description:
+      "Capture golden hues, joyful splashes, playful rituals, and radiant smiles that bring the warmth of your Haldi celebration to life.",
+    label: "Golden Traditions",
+    link: "/gallery",
+  },
+  {
+    id: 5,
+    image: heroImage7,
+    title: "Mehendi Photography",
+    description:
+      "Preserve intricate henna artistry, vibrant colours, music, and candid laughter from one of the most lively chapters of your wedding.",
+    label: "Vibrant Rituals",
+    link: "/gallery",
+  },
+  {
+    id: 6,
+    image: heroImage2,
+    title: "Post-Wedding Photography",
+    description:
+      "Relive the newlywed glow in relaxed, editorial post-wedding sessions crafted without the rush of the wedding-day schedule.",
+    label: "Newlywed Bliss",
+    link: "/gallery",
+  },
+  {
+    id: 7,
+    image: heroImage6,
+    title: "Candid Photography",
+    description:
+      "Unscripted glances, spontaneous laughter, and raw emotions captured naturally in the moment before anyone notices the lens.",
+    label: "Pure Emotion",
+    link: "/gallery",
+  },
+  {
+    id: 8,
+    image: heroImage12,
+    title: "Portrait Shoot",
+    description:
+      "Discover the beauty of authentic expression through thoughtfully lit portraits that highlight your confidence, style, and individuality.",
+    label: "Your Story",
+    link: "/gallery",
+  },
+  {
+    id: 9,
+    image: heroImage3,
+    title: "Baby Photoshoot",
+    description:
+      "Every tiny smile, curious expression, and precious milestone deserves to be remembered as a gentle, heartwarming keepsake.",
+    label: "Little Wonders",
     link: "/gallery",
   },
   {
     id: 10,
-    image: heroImage10,
-    title: "Cake Smash Photography",
+    image: heroImage4,
+    title: "Maternity Photoshoot",
     description:
-      "Celebrate your little one's first birthday with playful portraits, adorable expressions, and fun-filled memories you will cherish forever.",
-    label: "Little Memories",
+      "Celebrate the graceful journey of motherhood with serene maternity portraits that preserve the love and anticipation of new life.",
+    label: "Motherhood",
     link: "/gallery",
   },
   {
     id: 11,
-    image: heroImage11,
-    title: "Corporate Photography",
+    image: heroImage1,
+    title: "Event Photography",
     description:
-      "Present your business with confidence through professional team portraits, corporate events, and brand imagery that makes a lasting impression.",
-    label: "Professional",
+      "From grand celebrations and anniversaries to intimate gatherings, we capture the energy, atmosphere, and key moments of every occasion.",
+    label: "Celebrations",
     link: "/gallery",
   },
   {
     id: 12,
-    image: heroImage12,
-    title: "Portrait Photography",
+    image: heroImage11,
+    title: "Model Photography",
     description:
-      "Discover the beauty of authentic expression through thoughtfully composed portraits that showcase your personality, confidence, and individuality.",
-    label: "Your Story",
+      "High-fashion framing, editorial lighting, and striking compositions tailored for portfolios, lookbooks, and personal brand campaigns.",
+    label: "Editorial & Fashion",
     link: "/gallery",
   },
 ];
@@ -373,7 +371,7 @@ const HomeHeroSection = () => {
     <section
       className="HomeHeroSection"
       aria-roledescription="carousel"
-      aria-label="Rainbow Photogrraphy featured services"
+      aria-label="Rainbow Photography featured services"
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -447,7 +445,7 @@ const HomeHeroSection = () => {
               <span className="HomeHeroSection__brand-line" />
 
               <span className="HomeHeroSection__brand-name">
-                Rainbow Photogrraphy
+                RAINBOW PHOTOGRAPHY
               </span>
             </div>
 
@@ -464,7 +462,7 @@ const HomeHeroSection = () => {
             </h1>
 
             <p className="HomeHeroSection__intro">
-              Welcome to Rainbow Photogrraphy, where your most
+              Welcome to Rainbow Photography, where your most
               precious moments become timeless memories. Through
               creativity, emotion, and an eye for every beautiful
               detail, we capture the stories that make your life

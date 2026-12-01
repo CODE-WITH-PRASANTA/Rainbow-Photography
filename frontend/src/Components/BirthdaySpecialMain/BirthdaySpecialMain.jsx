@@ -9,16 +9,16 @@ import birthday5 from "../../assets/maternity-5.webp";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
-const COMPANY = "Rainbow Photogrraphy";
+const COMPANY = "Rainbow Photography";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [birthday1, birthday2, birthday3, birthday4, birthday5];
 
 const highlights = [
-  "Theme & cake-smash setups",
-  "Custom party props & backdrops",
-  "Candid moments & edited portraits",
+  "Candid & traditional coverage",
+  "Cinematic wedding films & reels",
+  "Handcrafted luxury albums",
 ];
 
 const initialForm = { name: "", phone: "", email: "", requirements: "" };
@@ -127,7 +127,7 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
         phone: `+91${formData.phone}`,
         email: formData.email.trim(),
         requirements: formData.requirements.trim(),
-        source: "Birthday hero enquiry form",
+        source: "Wedding hero enquiry form",
       };
 
       if (typeof onSubmit === "function") {
@@ -159,7 +159,7 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
   return (
     <section
       className={`birthday-special-main ${isReady ? "birthday-special-main--ready" : ""}`}
-      id="birthday"
+      id="wedding"
       aria-labelledby="birthday-special-main-title"
     >
       {/* Background slideshow */}
@@ -195,11 +195,11 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="birthday-special-main__title" id="birthday-special-main-title">
-            Birthday &amp; Milestone <span>Celebrations</span>
+            Wedding Photography &amp; <span>Cinematic Films</span>
           </h1>
 
           <p className="birthday-special-main__tagline">
-            Freezing Every Smile, Laugh, and Candle in Timeless Frames.
+            Preserving Sacred Vows, Emotions, and Timeless Love Stories.
           </p>
 
           <svg
@@ -217,9 +217,9 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
           </svg>
 
           <p className="birthday-special-main__description">
-            From first-year cake smashes and magical themed parties to grand milestone birthdays,
-            {COMPANY} captures the authentic joy, candid laughter, and vibrant energy with
-            personalized styling and cinematic warmth.
+            From intimate mehendi laughter and vibrant haldi rituals to the sacred
+            wedding vows and grand reception, {COMPANY} crafts timeless wedding
+            films and portraits that let you relive every emotion for generations.
           </p>
 
           <ul className="birthday-special-main__highlights">
@@ -227,7 +227,13 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
               <li className="birthday-special-main__highlight" key={item}>
                 <span className="birthday-special-main__highlight-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M5 12.5L10 17.5L19 7.5"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
                 {item}
@@ -236,14 +242,26 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
           </ul>
 
           <div className="birthday-special-main__actions">
-            <a className="birthday-special-main__button birthday-special-main__button--primary" href={GALLERY_LINK}>
+            <a
+              className="birthday-special-main__button birthday-special-main__button--primary"
+              href={GALLERY_LINK}
+            >
               <span>View Gallery</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M5 12H19M12 5L19 12L12 19"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
 
-            <a className="birthday-special-main__button birthday-special-main__button--ghost" href={PACKAGES_LINK}>
+            <a
+              className="birthday-special-main__button birthday-special-main__button--ghost"
+              href={PACKAGES_LINK}
+            >
               Packages
             </a>
           </div>
@@ -260,8 +278,22 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
               <div className="birthday-special-main__success" role="status" aria-live="polite">
                 <span className="birthday-special-main__success-icon" aria-hidden="true">
                   <svg viewBox="0 0 52 52" fill="none">
-                    <circle className="birthday-special-main__success-ring" cx="26" cy="26" r="23" stroke="currentColor" strokeWidth="2.5" />
-                    <path className="birthday-special-main__success-tick" d="M15 27L23 35L37 19" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle
+                      className="birthday-special-main__success-ring"
+                      cx="26"
+                      cy="26"
+                      r="23"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    />
+                    <path
+                      className="birthday-special-main__success-tick"
+                      d="M15 27L23 35L37 19"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
 
@@ -270,7 +302,8 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
                 </h2>
 
                 <p className="birthday-special-main__success-text">
-                  Your birthday shoot enquiry has been received. Our team will get in touch shortly to help design your special celebration.
+                  Your wedding shoot enquiry has been received. Our team will contact
+                  you shortly to plan your big day.
                 </p>
 
                 <button
@@ -286,14 +319,19 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
                 <div className="birthday-special-main__form-heading">
                   <span className="birthday-special-main__form-badge" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.4l1-1.5h6.2l1 1.5h1.4A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                      <path
+                        d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.4l1-1.5h6.2l1 1.5h1.4A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
                       <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
                     </svg>
                   </span>
                   <h2 className="birthday-special-main__form-title">Enquiry Form</h2>
                   <span className="birthday-special-main__form-rule" aria-hidden="true"></span>
                   <p className="birthday-special-main__form-subtitle">
-                    Tell us about your celebration and we will get back to you.
+                    Tell us about your wedding celebrations and we will get back to you.
                   </p>
                 </div>
 
@@ -304,11 +342,13 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
                       Your name
                     </label>
                     <input
-                      className={`birthday-special-main__input ${errors.name ? "birthday-special-main__input--error" : ""}`}
+                      className={`birthday-special-main__input ${
+                        errors.name ? "birthday-special-main__input--error" : ""
+                      }`}
                       id="birthday-form-name"
                       type="text"
                       name="name"
-                      placeholder="Name"
+                      placeholder="Bride / Groom / Your Name"
                       value={formData.name}
                       onChange={handleChange}
                       autoComplete="name"
@@ -328,7 +368,11 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
                     <label className="birthday-special-main__sr-only" htmlFor="birthday-form-phone">
                       Mobile number
                     </label>
-                    <div className={`birthday-special-main__phone ${errors.phone ? "birthday-special-main__phone--error" : ""}`}>
+                    <div
+                      className={`birthday-special-main__phone ${
+                        errors.phone ? "birthday-special-main__phone--error" : ""
+                      }`}
+                    >
                       <span className="birthday-special-main__phone-code">
                         <span className="birthday-special-main__flag" aria-hidden="true"></span>
                         +91
@@ -361,7 +405,9 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
                       Email address
                     </label>
                     <input
-                      className={`birthday-special-main__input ${errors.email ? "birthday-special-main__input--error" : ""}`}
+                      className={`birthday-special-main__input ${
+                        errors.email ? "birthday-special-main__input--error" : ""
+                      }`}
                       id="birthday-form-email"
                       type="email"
                       name="email"
@@ -382,14 +428,17 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
 
                   {/* Requirements */}
                   <div className="birthday-special-main__field">
-                    <label className="birthday-special-main__sr-only" htmlFor="birthday-form-requirements">
+                    <label
+                      className="birthday-special-main__sr-only"
+                      htmlFor="birthday-form-requirements"
+                    >
                       Your requirements
                     </label>
                     <textarea
                       className="birthday-special-main__textarea"
                       id="birthday-form-requirements"
                       name="requirements"
-                      placeholder="Requirements (celebrant's age/milestone, date, theme, location...)"
+                      placeholder="Requirements (wedding dates, venue, events covered, bride/groom side...)"
                       value={formData.requirements}
                       onChange={handleChange}
                       rows={3}
@@ -410,12 +459,19 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
                   >
                     <span>{isSubmitting ? "Sending..." : "Request Quote"}</span>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="M5 12H19M12 5L19 12L12 19"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </button>
 
                   <p className="birthday-special-main__note">
-                    Share your celebration ideas above, and our photography planner will reach out soon.
+                    Share your wedding dates and event details, and our team will get in
+                    touch shortly.
                   </p>
                 </form>
               </>
@@ -435,7 +491,13 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
               aria-label="Previous photo"
             >
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M19 12H5M12 19L5 12L12 5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
 
@@ -446,7 +508,13 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
               aria-label="Next photo"
             >
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M5 12H19M12 5L19 12L12 19"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           </div>
@@ -455,7 +523,11 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
             <strong>{current}</strong> / {total}
           </span>
 
-          <div className="birthday-special-main__progress" role="tablist" aria-label="Choose photo">
+          <div
+            className="birthday-special-main__progress"
+            role="tablist"
+            aria-label="Choose photo"
+          >
             {slides.map((src, index) => (
               <button
                 type="button"

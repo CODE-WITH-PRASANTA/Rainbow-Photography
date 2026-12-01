@@ -1,4 +1,3 @@
-
 import React, {
   useCallback,
   useEffect,
@@ -12,24 +11,24 @@ import API, { IMG_URL } from "../../api/axios";
 import "./AdvertiseShootTwo.css";
 
 const PAGE_SIZE = 6;
-const MAIN_CATEGORY = "Advertise Shoot";
+const MAIN_CATEGORY = "Reception Shoot";
 
 const CATEGORIES = [
-  { id: "all", label: "All Campaigns" },
-  { id: "product", label: "Product & Packshot" },
-  { id: "fashion", label: "Fashion & Lookbook" },
-  { id: "brand", label: "Brand Commercial" },
-  { id: "editorial", label: "Editorial & Print" },
-  { id: "corporate", label: "Corporate & Lifestyle" },
+  { id: "all", label: "All Moments" },
+  { id: "entry", label: "Couple Entry" },
+  { id: "stage", label: "Stage Portraits" },
+  { id: "candid", label: "Candid & Guests" },
+  { id: "celebration", label: "Dance & Toast" },
+  { id: "decor", label: "Decor & Ambience" },
 ];
 
 // These values must match the subCategory values saved in MongoDB.
 const SUBCATEGORY_MAP = {
-  product: "Product & Packshot",
-  fashion: "Fashion & Lookbook",
-  brand: "Brand Commercial",
-  editorial: "Editorial & Print",
-  corporate: "Corporate & Lifestyle",
+  entry: "Couple Entry",
+  stage: "Stage Portraits",
+  candid: "Candid & Guests",
+  celebration: "Dance & Toast",
+  decor: "Decor & Ambience",
 };
 
 const normalizeText = (value) =>
@@ -93,14 +92,14 @@ const formatGalleryPhoto = (item) => {
 
   return {
     id: item._id || item.id,
-    title: item.title || item.name || "Commercial Photography",
+    title: item.title || item.name || "Reception Photography",
     image: getImageUrl(image),
     category: item.category || "",
     subCategory: item.subCategory || item.subcategory || "",
     alt:
       item.title ||
       item.name ||
-      "Advertising and commercial photography",
+      "Wedding reception photography",
   };
 };
 
@@ -256,7 +255,7 @@ const AdvertiseShootTwo = () => {
 
   /* ---------------- Fetch Gallery From Backend ---------------- */
 
-  const fetchAdvertisePhotos = useCallback(async () => {
+  const fetchReceptionPhotos = useCallback(async () => {
     if (requestRef.current) {
       requestRef.current.abort();
     }
@@ -298,13 +297,13 @@ const AdvertiseShootTwo = () => {
       }
 
       console.error(
-        "Advertise Shoot API Error:",
+        "Reception Shoot API Error:",
         err.response?.data || err.message
       );
 
       setError(
         err.response?.data?.message ||
-          "Unable to load advertising photos. Please try again."
+          "Unable to load reception photos. Please try again."
       );
 
       setPhotos([]);
@@ -316,14 +315,14 @@ const AdvertiseShootTwo = () => {
   }, []);
 
   useEffect(() => {
-    fetchAdvertisePhotos();
+    fetchReceptionPhotos();
 
     return () => {
       if (requestRef.current) {
         requestRef.current.abort();
       }
     };
-  }, [fetchAdvertisePhotos]);
+  }, [fetchReceptionPhotos]);
 
   /* ---------------- Category Wise Filtering ---------------- */
 
@@ -453,14 +452,14 @@ const AdvertiseShootTwo = () => {
         {/* Header */}
         <header className="AdvertiseShootTwo__header">
           <span className="AdvertiseShootTwo__eyebrow">
-            Commercial Showcase
+            Reception Showcase
           </span>
 
           <h2
             className="AdvertiseShootTwo__title"
             id="AdvertiseShootTwo-title"
           >
-            Advertising &amp; Commercial Photography Portfolio
+            Wedding Reception Photography Portfolio
           </h2>
 
           <span
@@ -469,9 +468,9 @@ const AdvertiseShootTwo = () => {
           />
 
           <p className="AdvertiseShootTwo__subtitle">
-            Engineered lighting, precise art direction, and
-            editorial excellence crafted to scale your brand
-            aesthetic and sales impact.
+            Grand couple entries, regal stage portraits, and
+            heartfelt evening celebrations captured in timeless,
+            cinematic frames.
           </p>
         </header>
 
@@ -479,7 +478,7 @@ const AdvertiseShootTwo = () => {
         <div
           className="AdvertiseShootTwo__filters"
           role="tablist"
-          aria-label="Filter advertising photos"
+          aria-label="Filter reception photos"
         >
           <div className="AdvertiseShootTwo__tabs">
             <span
@@ -516,7 +515,7 @@ const AdvertiseShootTwo = () => {
         {/* Loading */}
         {loading && (
           <div className="AdvertiseShootTwo__status">
-            <p>Loading advertising campaigns...</p>
+            <p>Loading reception photographs...</p>
           </div>
         )}
 
@@ -528,7 +527,7 @@ const AdvertiseShootTwo = () => {
             <button
               type="button"
               className="AdvertiseShootTwo__button"
-              onClick={fetchAdvertisePhotos}
+              onClick={fetchReceptionPhotos}
             >
               Try Again
             </button>
@@ -555,7 +554,7 @@ const AdvertiseShootTwo = () => {
             {/* Empty State */}
             {filtered.length === 0 && (
               <p className="AdvertiseShootTwo__empty">
-                No advertising campaigns found in this category.
+                No reception photos found in this category yet.
               </p>
             )}
 
@@ -563,7 +562,7 @@ const AdvertiseShootTwo = () => {
             {filtered.length > 0 && (
               <div className="AdvertiseShootTwo__footer">
                 <p className="AdvertiseShootTwo__count">
-                  Showing {visible.length} of {filtered.length} campaigns
+                  Showing {visible.length} of {filtered.length} photos
                 </p>
 
                 {hasMore && (
@@ -591,7 +590,7 @@ const AdvertiseShootTwo = () => {
           className="AdvertiseShootTwo__lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Commercial campaign viewer"
+          aria-label="Reception photo viewer"
           onClick={closeLightbox}
         >
           <button

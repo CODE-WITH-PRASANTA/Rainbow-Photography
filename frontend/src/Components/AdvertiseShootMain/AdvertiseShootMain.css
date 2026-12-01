@@ -1,5 +1,5 @@
 /* ==========================================
-   ADVERTISE SHOOT MAIN - Rainbow Photogrraphy
+   RECEPTION SHOOT MAIN - Rainbow Photography
    Premium cinematic hero with glass enquiry card
    Dark base, champagne gold and bronze accents
 ========================================== */
@@ -870,7 +870,7 @@
 
 .advertise-shoot-main__counter strong {
   color: var(--asm-gold-light);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: 22px;
   font-weight: 600;
 }

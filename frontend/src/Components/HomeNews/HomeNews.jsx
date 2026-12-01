@@ -1,54 +1,32 @@
-import React, {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useState } from "react";
 
 import "./HomeNews.css";
 import API from "../../api/axios";
 
-/* Images */
+/* Images (same assets already used in HomeNews) */
 import bgFlower from "../../assets/LeftFlower-2.webp";
 import headingFlower from "../../assets/TwinFlower-1.webp";
-import cardFlower from "../../assets/Flower-33.webp";
 
-/* Constants */
-const MAX_REVIEW = 500;
-const MIN_REVIEW = 10;
+/* ================= CONSTANTS ================= */
 
-const SLIDE_INTERVAL = 3000;
-const SLIDE_SPEED = 800;
+const EMAIL = "Rainbowphotography555@gmail.com";
+const PHONE_DISPLAY = "+91 7375971966";
+const PHONE_LINK = "+917375971966";
+const ADDRESS = "Charampa, Bhadrak, Odisha - 756101";
 
-const EMPTY_FORM = {
-  name: "",
-  location: "",
-  rating: 0,
-  message: "",
-};
+const MAP_LINK =
+  "https://www.google.com/maps/place/Rainbow+Photogrraphy/@21.0953565,86.5234836,21z/data=!4m15!1m8!3m7!1s0x3a1c0a41afd75d8d:0xbdbe859743a0a4b4!2sCharampa,+Odisha+756101!3b1!8m2!3d21.1028426!4d86.5173392!16s%2Fg%2F1tx13syf!3m5!1s0x3a1c0b00194f41ed:0x27c9ac104ce88bd0!8m2!3d21.095384!4d86.5234601!16s%2Fg%2F11zfs8f569?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D";
 
-/* ================= HELPERS ================= */
+/* Change this to your real backend route */
+const CONTACT_ENDPOINT = "/contact";
 
-const getInitials = (name = "") =>
-  name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join("") || "R";
+const MAX_MESSAGE = 600;
 
-/* Cards visible at once */
-const getPerView = () => {
-  if (typeof window === "undefined") return 3;
-  if (window.innerWidth <= 640) return 1;
-  if (window.innerWidth <= 1024) return 2;
-  return 3;
-};
+const EMPTY_FORM = { name: "", email: "", message: "" };
 
-const pad = (number) => String(number).padStart(2, "0");
 
-/* Form validation */
+/* ================= VALIDATION ================= */
+
 const validate = (values) => {
   const errors = {};
 
@@ -56,18 +34,16 @@ const validate = (values) => {
     errors.name = "Enter your name.";
   }
 
-  if (!values.location.trim()) {
-    errors.location = "Enter your location.";
-  }
-
-  if (!values.rating) {
-    errors.rating = "Select a rating.";
+  if (!values.email.trim()) {
+    errors.email = "Enter your email address.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    errors.email = "Enter a valid email address.";
   }
 
   if (!values.message.trim()) {
-    errors.message = "Write your review.";
-  } else if (values.message.trim().length < MIN_REVIEW) {
-    errors.message = `At least ${MIN_REVIEW} characters please.`;
+    errors.message = "Tell us about your event.";
+  } else if (values.message.trim().length < 10) {
+    errors.message = "At least 10 characters please.";
   }
 
   return errors;
@@ -75,341 +51,115 @@ const validate = (values) => {
 
 /* ================= ICONS ================= */
 
-const Icon = ({ children, size = 18 }) => (
+const Icon = ({ children, size = 22 }) => (
   <svg
     viewBox="0 0 24 24"
     width={size}
     height={size}
-    fill="currentColor"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     aria-hidden="true"
   >
     {children}
   </svg>
 );
 
-const UserIcon = () => (
+const MailIcon = () => (
   <Icon>
-    <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" />
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="M3.5 7l8.5 6.5L20.5 7" />
   </Icon>
 );
 
-const PinIcon = ({ size = 18 }) => (
-  <Icon size={size}>
-    <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
+const PhoneIcon = () => (
+  <Icon>
+    <path d="M5 4h3.5l1.8 4.6-2.2 1.4a11 11 0 0 0 5.9 5.9l1.4-2.2L20 15.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" />
   </Icon>
 );
 
-const ChatIcon = () => (
+const PinIcon = () => (
   <Icon>
-    <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.6" />
   </Icon>
 );
 
 const SendIcon = () => (
   <Icon size={19}>
-    <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
+    <path d="M21 3L10 14" />
+    <path d="M21 3l-7 18-4-7-7-4 18-7z" />
   </Icon>
 );
 
-const QuoteIcon = () => (
-  <svg
-    viewBox="0 0 64 48"
-    aria-hidden="true"
-    className="HomeNews__quoteSvg"
-  >
+const ArrowIcon = () => (
+  <Icon size={16}>
+    <path d="M7 17L17 7" />
+    <path d="M8 7h9v9" />
+  </Icon>
+);
+
+const FacebookIcon = () => (
+  <Icon size={22}>
     <path
       fill="currentColor"
-      d="M0 48V28C0 12 9 2 26 0v10C17 12 14 17 14 24h12v24H0zm36 0V28C36 12 45 2 62 0v10c-9 2-12 7-12 14h12v24H36z"
+      stroke="none"
+      d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"
     />
-  </svg>
+  </Icon>
 );
 
-/* ================= CAMERA LENS BADGE ================= */
-
-const LensBadge = () => (
-  <svg
-    viewBox="0 0 200 200"
-    className="HomeNews__lens"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient
-        id="hnGold"
-        x1="0"
-        y1="0"
-        x2="1"
-        y2="1"
-      >
-        <stop offset="0" stopColor="#f5b301" />
-        <stop offset="0.5" stopColor="#d4af37" />
-        <stop offset="1" stopColor="#a35a2d" />
-      </linearGradient>
-    </defs>
-
-    <circle
-      cx="100"
-      cy="100"
-      r="92"
-      fill="#fff"
-      stroke="url(#hnGold)"
-      strokeWidth="6"
-    />
-
-    <circle cx="100" cy="100" r="74" fill="#2a1f1a" />
-
-    {[
-      "#ef4b4b",
-      "#f7952b",
-      "#f5d90a",
-      "#3fb37f",
-      "#3f8fe0",
-      "#8a63d2",
-    ].map((color, index) => (
-      <circle
-        key={color}
-        cx="100"
-        cy="100"
-        r={68 - index * 8}
-        fill="none"
-        stroke={color}
-        strokeWidth="6"
-      />
-    ))}
-
-    <circle cx="100" cy="100" r="18" fill="#120c09" />
-    <circle cx="92" cy="92" r="6" fill="#fff" opacity=".85" />
-  </svg>
+const InstagramIcon = () => (
+  <Icon size={22}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+  </Icon>
 );
 
-/* ================= STAR RATING INPUT ================= */
+const YoutubeIcon = () => (
+  <Icon size={24}>
+    <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+    <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" />
+  </Icon>
+);
 
-const StarInput = ({ value, onChange }) => {
-  const [hover, setHover] = useState(0);
-  const active = hover || value;
-
-  return (
-    <div
-      className="HomeNews__starInput"
-      role="radiogroup"
-      aria-label="Rating"
-      onMouseLeave={() => setHover(0)}
-    >
-      {[1, 2, 3, 4, 5].map((number) => (
-        <button
-          type="button"
-          key={number}
-          role="radio"
-          aria-checked={value === number}
-          aria-label={`${number} star${number > 1 ? "s" : ""}`}
-          className={`HomeNews__starBtn ${
-            number <= active ? "is-on" : ""
-          }`}
-          onMouseEnter={() => setHover(number)}
-          onFocus={() => setHover(number)}
-          onBlur={() => setHover(0)}
-          onClick={() => onChange(number)}
-        >
-          ★
-        </button>
-      ))}
-    </div>
-  );
-};
+/* Social links - replace the "#" with your real profile URLs */
+const SOCIALS = [
+  { label: "Facebook", href: "#", icon: <FacebookIcon /> },
+  { label: "Instagram", href: "#", icon: <InstagramIcon /> },
+  { label: "YouTube", href: "#", icon: <YoutubeIcon /> },
+];
 
 /* ================= MAIN COMPONENT ================= */
 
 const HomeNews = () => {
-  /* Reviews from MongoDB */
-  const [reviews, setReviews] = useState([]);
-  const [reviewsLoading, setReviewsLoading] = useState(true);
-
-  /* Responsive slider */
-  const [perView, setPerView] = useState(getPerView());
-
-  /* Slider */
-  const [index, setIndex] = useState(0);
-  const [animate, setAnimate] = useState(true);
-  const [paused, setPaused] = useState(false);
-
-  /* Form */
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [successMsg, setSuccessMsg] = useState("");
-  const [messageType, setMessageType] = useState("success");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [noticeType, setNoticeType] = useState("success");
 
-  const listRef = useRef(null);
-
-  /* Reduced motion preference */
-  const reducedMotion = useMemo(
-    () =>
-      typeof window !== "undefined" &&
-      !!window.matchMedia?.(
-        "(prefers-reduced-motion: reduce)"
-      ).matches,
-    []
-  );
-
-  /* ================= FETCH REVIEWS ================= */
-
-  const fetchReviews = async () => {
-    try {
-      setReviewsLoading(true);
-
-      const response = await API.get("/testimonials/public");
-
-      if (!response.data?.success) {
-        throw new Error(
-          response.data?.message || "Unable to fetch reviews."
-        );
-      }
-
-      const reviewData = response.data?.data;
-
-      setReviews(Array.isArray(reviewData) ? reviewData : []);
-    } catch (error) {
-      console.error(
-        "Fetch reviews error:",
-        error.response?.data || error.message
-      );
-
-      setReviews([]);
-
-      setMessageType("error");
-      setSuccessMsg(
-        error.response?.data?.message ||
-          "Unable to load reviews. Please try again later."
-      );
-    } finally {
-      setReviewsLoading(false);
-    }
-  };
-
-  /* Fetch reviews when component loads */
+  /* Auto-hide notification */
   useEffect(() => {
-    fetchReviews();
-  }, []);
+    if (!notice) return;
 
-  /* ================= SLIDER DATA ================= */
-
-  const total = reviews.length;
-  const canSlide = total > perView;
-
-  const slides = useMemo(
-    () =>
-      canSlide
-        ? [...reviews, ...reviews.slice(0, perView)]
-        : reviews,
-    [reviews, perView, canSlide]
-  );
-
-  /* ================= RESPONSIVE SLIDER ================= */
-
-  useEffect(() => {
-    const handleResize = () => {
-      setPerView(getPerView());
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  /* Reset slider when reviews/layout change */
-  useEffect(() => {
-    setAnimate(false);
-    setIndex(0);
-  }, [total, perView]);
-
-  /* Automatic slider */
-  useEffect(() => {
-    if (!canSlide || paused || reducedMotion) return;
-
-    const timer = setTimeout(() => {
-      setAnimate(true);
-
-      setIndex((previous) =>
-        previous >= total ? previous : previous + 1
-      );
-    }, SLIDE_INTERVAL);
+    const timer = setTimeout(() => setNotice(""), 6000);
 
     return () => clearTimeout(timer);
-  }, [index, canSlide, paused, total, reducedMotion]);
-
-  /* Seamless slider reset */
-  useEffect(() => {
-    if (!canSlide || index < total) return;
-
-    const timer = setTimeout(() => {
-      setAnimate(false);
-      setIndex(0);
-    }, SLIDE_SPEED + 100);
-
-    return () => clearTimeout(timer);
-  }, [index, total, canSlide]);
-
-  /* Hide notification */
-  useEffect(() => {
-    if (!successMsg) return;
-
-    const timer = setTimeout(() => {
-      setSuccessMsg("");
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, [successMsg]);
-
-  /* ================= SLIDER CONTROLS ================= */
-
-  const goNext = () => {
-    if (!canSlide || index >= total) return;
-
-    setAnimate(true);
-    setIndex(index + 1);
-  };
-
-  const goPrev = () => {
-    if (!canSlide) return;
-
-    if (index === 0) {
-      setAnimate(false);
-      setIndex(total);
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setAnimate(true);
-          setIndex(total - 1);
-        });
-      });
-    } else {
-      setAnimate(true);
-      setIndex(index - 1);
-    }
-  };
-
-  /* ================= FORM HANDLING ================= */
-
-  const setField = (name, value) => {
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-
-    if (errors[name]) {
-      setErrors((previous) => ({
-        ...previous,
-        [name]: "",
-      }));
-    }
-  };
+  }, [notice]);
 
   const handleChange = (event) => {
-    setField(event.target.name, event.target.value);
-  };
+    const { name, value } = event.target;
 
-  /* ================= SUBMIT REVIEW TO MONGODB ================= */
+    setForm((previous) => ({ ...previous, [name]: value }));
+
+    if (errors[name]) {
+      setErrors((previous) => ({ ...previous, [name]: "" }));
+    }
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -418,490 +168,251 @@ const HomeNews = () => {
 
     setErrors(foundErrors);
 
-    if (Object.keys(foundErrors).length > 0) {
-      return;
-    }
+    if (Object.keys(foundErrors).length > 0) return;
 
     try {
       setIsSubmitting(true);
-      setSuccessMsg("");
+      setNotice("");
 
-      const payload = {
+      const response = await API.post(CONTACT_ENDPOINT, {
         name: form.name.trim(),
-        location: form.location.trim(),
-        rating: Number(form.rating),
+        email: form.email.trim(),
         message: form.message.trim(),
-      };
+      });
 
-      /*
-        Axios sends:
-        POST http://localhost:5000/api/testimonials
-
-        Backend saves the review as Unpublished.
-      */
-
-      const response = await API.post(
-        "/testimonials",
-        payload
-      );
-
-      if (!response.data?.success) {
-        throw new Error(
-          response.data?.message ||
-            "Unable to submit your review."
-        );
+      if (response.data?.success === false) {
+        throw new Error(response.data?.message || "Unable to send message.");
       }
 
-      /* Clear form after successful API response */
       setForm(EMPTY_FORM);
       setErrors({});
-
-      setMessageType("success");
-
-      setSuccessMsg(
+      setNoticeType("success");
+      setNotice(
         response.data?.message ||
-          "Thank you! Your review has been submitted and is awaiting approval."
+          "Message sent. We will get back to you shortly."
       );
-
-      /* Scroll to review section */
-      setTimeout(() => {
-        listRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 150);
     } catch (error) {
       console.error(
-        "Submit review error:",
+        "Contact form error:",
         error.response?.data || error.message
       );
 
-      setMessageType("error");
-
-      setSuccessMsg(
+      setNoticeType("error");
+      setNotice(
         error.response?.data?.message ||
           error.message ||
-          "Unable to submit your review. Please try again."
+          "Unable to send your message. Please try again."
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  /* Current slide number */
-  const currentNumber =
-    total === 0 ? 0 : (index % total) + 1;
-
-  /* ================= JSX ================= */
+  /* Reusable input field (a function, not a component, so inputs keep focus while typing) */
+  const renderField = ({ id, label, type = "text", ...rest }) => (
+    <div
+      key={id}
+      className={`HomeNews__field ${errors[id] ? "is-invalid" : ""}`}
+    >
+      <input
+        id={`hc-${id}`}
+        name={id}
+        type={type}
+        placeholder=" "
+        value={form[id]}
+        onChange={handleChange}
+        {...rest}
+      />
+      <label htmlFor={`hc-${id}`}>{label}</label>
+      {errors[id] && <p className="HomeNews__err">{errors[id]}</p>}
+    </div>
+  );
 
   return (
-    <section className="HomeNews">
-
+    <section className="HomeNews" id="contact">
       {/* Background flowers */}
-
       <img
         src={bgFlower}
-        className="HomeNews__bg HomeNews__bg--bottom"
+        className="HomeNews__bg HomeNews__bg--left"
+        alt=""
+      />
+      <img
+        src={bgFlower}
+        className="HomeNews__bg HomeNews__bg--right"
         alt=""
       />
 
-      <img
-        src={bgFlower}
-        className="HomeNews__bg HomeNews__bg--top"
-        alt=""
-      />
+      <span className="HomeNews__watermark" aria-hidden="true">
+        CONTACT
+      </span>
 
-      {/* Header */}
+      <div className="HomeNews__wrap">
+        {/* ================= LEFT : INFO ================= */}
+        <aside className="HomeNews__info">
+          <h2 className="HomeNews__title">Contact Information</h2>
+          <img
+            src={headingFlower}
+            className="HomeNews__flower"
+            alt=""
+          />
 
-      <div className="HomeNews__header">
-        <span className="HomeNews__label">
-          TESTIMONIALS
-        </span>
+          <p className="HomeNews__lead">
+            Planning a wedding, pre-wedding shoot or celebration? Call, write
+            or visit us and we will help you capture every moment.
+          </p>
 
-        <h2 className="HomeNews__title">
-          What Our Clients Say
-        </h2>
+          <ul className="HomeNews__list">
+            <li>
+              <a href={`mailto:${EMAIL}`} className="HomeNews__item">
+                <span className="HomeNews__iconBox">
+                  <MailIcon />
+                </span>
+                <span className="HomeNews__itemText">
+                  <small>Email us</small>
+                  <b>{EMAIL}</b>
+                </span>
+              </a>
+            </li>
 
-        <img
-          src={headingFlower}
-          className="HomeNews__headingFlower"
-          alt=""
-        />
-      </div>
+            <li>
+              <a href={`tel:${PHONE_LINK}`} className="HomeNews__item">
+                <span className="HomeNews__iconBox">
+                  <PhoneIcon />
+                </span>
+                <span className="HomeNews__itemText">
+                  <small>Call us</small>
+                  <b>{PHONE_DISPLAY}</b>
+                </span>
+              </a>
+            </li>
 
-      {/* Review form */}
+            <li>
+              <a
+                href={MAP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="HomeNews__item"
+                aria-label="Open our location in Google Maps"
+              >
+                <span className="HomeNews__iconBox">
+                  <PinIcon />
+                </span>
+                <span className="HomeNews__itemText">
+                  <small>Visit our studio</small>
+                  <b>{ADDRESS}</b>
+                </span>
+                <span className="HomeNews__go">
+                  <ArrowIcon />
+                </span>
+              </a>
+            </li>
+          </ul>
 
-      <div
-        className="HomeNews__formCard"
-        id="share-experience"
-      >
+          <div className="HomeNews__social">
+            <h3>Get Connected</h3>
 
-        {/* Left intro */}
-
-        <div className="HomeNews__intro">
-          <LensBadge />
-
-          <div className="HomeNews__introText">
-            <span className="HomeNews__introLabel">
-              YOUR VOICE MATTERS
-            </span>
-
-            <h3>
-              Share Your <span>Experience</span>
-            </h3>
-
-            <i className="HomeNews__introLine" />
-
-            <p>
-              Your feedback helps us grow and capture more beautiful moments.
-            </p>
+            <div className="HomeNews__socialRow">
+              {SOCIALS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="HomeNews__socialBtn"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        </aside>
 
-        {/* Right form */}
-
+        {/* ================= RIGHT : FORM ================= */}
         <form
           className="HomeNews__form"
           onSubmit={handleSubmit}
           noValidate
         >
+          <h2 className="HomeNews__title">Here’s how to plan a wedding</h2>
+          <i className="HomeNews__line" />
 
-          {/* Name */}
+          <p className="HomeNews__lead">
+            Share a few details and our team will reply within 24 hours.
+          </p>
 
-          <div className="HomeNews__field">
-            <label htmlFor="hn-name">
-              Name <em>*</em>
-            </label>
-
-            <div
-              className={`HomeNews__inputWrap ${
-                errors.name ? "is-invalid" : ""
-              }`}
-            >
-              <UserIcon />
-
-              <input
-                id="hn-name"
-                name="name"
-                type="text"
-                placeholder="Enter your name"
-                value={form.name}
-                onChange={handleChange}
-                maxLength={60}
-                autoComplete="name"
-              />
-            </div>
-
-            {errors.name && (
-              <p className="HomeNews__err">
-                {errors.name}
-              </p>
-            )}
+          <div className="HomeNews__row">
+            {renderField({
+              id: "name",
+              label: "Complete name",
+              maxLength: 60,
+              autoComplete: "name",
+            })}
+            {renderField({
+              id: "email",
+              label: "Email address",
+              type: "email",
+              maxLength: 80,
+              autoComplete: "email",
+            })}
           </div>
 
-          {/* Location */}
-
-          <div className="HomeNews__field">
-            <label htmlFor="hn-location">
-              Location <em>*</em>
-            </label>
-
-            <div
-              className={`HomeNews__inputWrap ${
-                errors.location ? "is-invalid" : ""
-              }`}
-            >
-              <PinIcon />
-
-              <input
-                id="hn-location"
-                name="location"
-                type="text"
-                placeholder="e.g. Bhubaneswar"
-                value={form.location}
-                onChange={handleChange}
-                maxLength={60}
-                autoComplete="address-level2"
-              />
-            </div>
-
-            {errors.location && (
-              <p className="HomeNews__err">
-                {errors.location}
-              </p>
-            )}
-          </div>
-
-          {/* Rating */}
-
-          <div className="HomeNews__field">
-            <label>
-              Rating <em>*</em>
-            </label>
-
-            <div
-              className={`HomeNews__ratingBox ${
-                errors.rating ? "is-invalid" : ""
-              }`}
-            >
-              <StarInput
-                value={form.rating}
-                onChange={(number) =>
-                  setField("rating", number)
-                }
-              />
-            </div>
-
-            {errors.rating && (
-              <p className="HomeNews__err">
-                {errors.rating}
-              </p>
-            )}
-          </div>
-
-          {/* Review message */}
-
-          <div className="HomeNews__field HomeNews__field--full">
-            <label htmlFor="hn-message">
-              Your Review <em>*</em>
-            </label>
-
-            <div
-              className={`HomeNews__inputWrap HomeNews__inputWrap--area ${
-                errors.message ? "is-invalid" : ""
-              }`}
-            >
-              <ChatIcon />
-
-              <textarea
-                id="hn-message"
-                name="message"
-                placeholder="Write your experience here..."
-                value={form.message}
-                onChange={handleChange}
-                maxLength={MAX_REVIEW}
-                rows={3}
-              />
-
-              <span className="HomeNews__count">
-                {form.message.length}/{MAX_REVIEW}
-              </span>
-            </div>
-
+          <div
+            className={`HomeNews__field HomeNews__field--area ${
+              errors.message ? "is-invalid" : ""
+            }`}
+          >
+            <textarea
+              id="hc-message"
+              name="message"
+              placeholder=" "
+              rows={5}
+              maxLength={MAX_MESSAGE}
+              value={form.message}
+              onChange={handleChange}
+            />
+            <label htmlFor="hc-message">Tell us about your event</label>
+            <span className="HomeNews__count">
+              {form.message.length}/{MAX_MESSAGE}
+            </span>
             {errors.message && (
-              <p className="HomeNews__err">
-                {errors.message}
-              </p>
+              <p className="HomeNews__err">{errors.message}</p>
             )}
           </div>
-
-          {/* Submit button */}
 
           <div className="HomeNews__footer">
-            <p className="HomeNews__note">
-              Your review will appear on our website after our team approves it.
-            </p>
-
             <button
               type="submit"
               className="HomeNews__submit"
               disabled={isSubmitting}
             >
               <SendIcon />
-
-              {isSubmitting
-                ? "Submitting..."
-                : "Submit Review"}
+              {isSubmitting ? "Sending..." : "Send message"}
             </button>
+
+            <a
+              href={MAP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="HomeNews__mapLink"
+            >
+              <PinIcon />
+              Find us on Google Maps
+            </a>
           </div>
 
-          {/* API success/error message */}
-
-          {successMsg && (
+          {notice && (
             <p
-              className={`HomeNews__banner ${
-                messageType === "error"
-                  ? "HomeNews__banner--error"
-                  : "HomeNews__banner--ok"
-              }`}
               role="status"
+              className={`HomeNews__banner HomeNews__banner--${
+                noticeType === "error" ? "error" : "ok"
+              }`}
             >
-              {messageType === "error" ? "!" : "✓"}{" "}
-              {successMsg}
+              {noticeType === "error" ? "!" : "✓"} {notice}
             </p>
           )}
-
         </form>
       </div>
-
-      {/* ================= REVIEWS SLIDER ================= */}
-
-      <div
-        className="HomeNews__listAnchor"
-        ref={listRef}
-      />
-
-      {/* Loading state */}
-
-      {reviewsLoading && (
-        <p className="HomeNews__status">
-          Loading client reviews...
-        </p>
-      )}
-
-      {/* Empty state */}
-
-      {!reviewsLoading && total === 0 && (
-        <p className="HomeNews__status">
-          No published reviews yet. Be the first to share your experience!
-        </p>
-      )}
-
-      {/* Published reviews */}
-
-      {!reviewsLoading && total > 0 && (
-        <div
-          className="HomeNews__slider"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Client reviews"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
-        >
-
-          <div className="HomeNews__viewport">
-            <div
-              className={`HomeNews__track ${
-                animate ? "is-animating" : ""
-              } ${canSlide ? "" : "is-static"}`}
-              style={{
-                "--index": canSlide ? index : 0,
-                "--pv": perView,
-              }}
-            >
-
-              {slides.map((item, slideIndex) => {
-                const isClone = slideIndex >= total;
-
-                const rating = Math.min(
-                  5,
-                  Math.max(1, Number(item.rating) || 5)
-                );
-
-                return (
-                  <article
-                    className="HomeNews__card"
-                    key={
-                      isClone
-                        ? `${item._id}-clone`
-                        : item._id
-                    }
-                    aria-hidden={isClone ? "true" : undefined}
-                  >
-
-                    <img
-                      src={cardFlower}
-                      className="HomeNews__cardFlower"
-                      alt=""
-                    />
-
-                    <span
-                      className="HomeNews__quoteMark"
-                      aria-hidden="true"
-                    >
-                      <QuoteIcon />
-                    </span>
-
-                    {/* Rating stars */}
-
-                    <div
-                      className="HomeNews__stars"
-                      role="img"
-                      aria-label={`${rating} out of 5 stars`}
-                    >
-                      {"★".repeat(rating)}
-
-                      <span>
-                        {"★".repeat(5 - rating)}
-                      </span>
-                    </div>
-
-                    {/* Review message */}
-
-                    <p className="HomeNews__desc">
-                      “{item.message}”
-                    </p>
-
-                    {/* Author information */}
-
-                    <div className="HomeNews__author">
-                      <span
-                        className="HomeNews__avatar"
-                        aria-hidden="true"
-                      >
-                        {getInitials(item.name)}
-                      </span>
-
-                      <div className="HomeNews__authorInfo">
-                        <h4
-                          className="HomeNews__cardTitle"
-                          title={item.name}
-                        >
-                          {item.name}
-                        </h4>
-
-                        <span
-                          className="HomeNews__role"
-                          title={item.location}
-                        >
-                          <PinIcon size={13} />
-                          {item.location}
-                        </span>
-                      </div>
-                    </div>
-
-                  </article>
-                );
-              })}
-
-            </div>
-          </div>
-
-          {/* Slider controls */}
-
-          {canSlide && (
-            <div className="HomeNews__controls">
-
-              <button
-                type="button"
-                className="HomeNews__navBtn"
-                onClick={goPrev}
-                aria-label="Previous review"
-              >
-                ‹
-              </button>
-
-              <span className="HomeNews__counter">
-                <b>{pad(currentNumber)}</b> / {pad(total)}
-              </span>
-
-              <button
-                type="button"
-                className="HomeNews__navBtn"
-                onClick={goNext}
-                aria-label="Next review"
-              >
-                ›
-              </button>
-
-            </div>
-          )}
-
-        </div>
-      )}
-
     </section>
   );
 };

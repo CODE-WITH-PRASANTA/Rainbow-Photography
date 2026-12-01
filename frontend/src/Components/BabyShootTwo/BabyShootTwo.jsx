@@ -1,4 +1,3 @@
-
 import React, {
   useCallback,
   useEffect,
@@ -12,22 +11,22 @@ import API, { IMG_URL } from "../../api/axios";
 import "./BabyShootTwo.css";
 
 const PAGE_SIZE = 6;
-const MAIN_CATEGORY = "Baby Shoot";
+const MAIN_CATEGORY = "Haldi & Mehendi";
 
 const CATEGORIES = [
-  { id: "all", label: "All Photos" },
-  { id: "newborn", label: "Newborn" },
-  { id: "sitter", label: "Sitter (6-9M)" },
-  { id: "themes-props", label: "Themes & Props" },
-  { id: "family-cuddles", label: "Family Cuddles" },
+  { id: "all", label: "All Moments" },
+  { id: "haldi", label: "Haldi" },
+  { id: "mehendi", label: "Mehendi" },
+  { id: "bridal-henna", label: "Bridal Henna" },
+  { id: "family-dance", label: "Dance & Fun" },
 ];
 
 // Match the exact subcategory names saved by your admin gallery.
 const SUBCATEGORY_MAP = {
-  newborn: "Newborn",
-  sitter: "Sitter (6-9M)",
-  "themes-props": "Themes & Props",
-  "family-cuddles": "Family Cuddles",
+  haldi: "Haldi",
+  mehendi: "Mehendi",
+  "bridal-henna": "Bridal Henna",
+  "family-dance": "Dance & Fun",
 };
 
 const normalizeText = (value) =>
@@ -75,14 +74,14 @@ const formatGalleryPhoto = (item) => {
 
   return {
     id: item._id || item.id,
-    title: item.title || item.name || "Baby Photography",
+    title: item.title || item.name || "Haldi & Mehendi Photography",
     image: getImageUrl(image),
     category: item.category || "",
     subCategory: item.subCategory || item.subcategory || "",
     alt:
       item.title ||
       item.name ||
-      "Baby photography portrait",
+      "Haldi and Mehendi celebration portrait",
   };
 };
 
@@ -233,9 +232,9 @@ const BabyShootTwo = () => {
   const tabRefs = useRef({});
   const requestRef = useRef(null);
 
-  /* ---------------- Fetch Baby Shoot Photos ---------------- */
+  /* ---------------- Fetch Haldi & Mehendi Photos ---------------- */
 
-  const fetchBabyShootPhotos = useCallback(async () => {
+  const fetchHaldiMehendiPhotos = useCallback(async () => {
     if (requestRef.current) {
       requestRef.current.abort();
     }
@@ -247,7 +246,7 @@ const BabyShootTwo = () => {
       setLoading(true);
       setError("");
 
-      // Fetch only the Baby Shoot category from your backend.
+      // Fetch only the Haldi & Mehendi category from your backend.
       const response = await API.get("/gallery", {
         params: {
           category: MAIN_CATEGORY,
@@ -274,13 +273,13 @@ const BabyShootTwo = () => {
       }
 
       console.error(
-        "Baby Shoot gallery fetch error:",
+        "Haldi & Mehendi gallery fetch error:",
         err.response?.data || err.message
       );
 
       setError(
         err.response?.data?.message ||
-          "Unable to load baby photos. Please try again."
+          "Unable to load Haldi & Mehendi photos. Please try again."
       );
 
       setPhotos([]);
@@ -292,14 +291,14 @@ const BabyShootTwo = () => {
   }, []);
 
   useEffect(() => {
-    fetchBabyShootPhotos();
+    fetchHaldiMehendiPhotos();
 
     return () => {
       if (requestRef.current) {
         requestRef.current.abort();
       }
     };
-  }, [fetchBabyShootPhotos]);
+  }, [fetchHaldiMehendiPhotos]);
 
   /* ---------------- Category Filtering ---------------- */
 
@@ -419,14 +418,14 @@ const BabyShootTwo = () => {
         {/* Header */}
         <header className="BabyShootTwo__header">
           <span className="BabyShootTwo__eyebrow">
-            Little Wonders Gallery
+            Pre-Wedding Festivities
           </span>
 
           <h2
             className="BabyShootTwo__title"
             id="BabyShootTwo-title"
           >
-            Newborn &amp; Baby Photography Portfolio
+            Haldi &amp; Mehendi Photography Portfolio
           </h2>
 
           <span
@@ -435,8 +434,8 @@ const BabyShootTwo = () => {
           />
 
           <p className="BabyShootTwo__subtitle">
-            Every tiny yawn, gentle touch, and innocent smile
-            safely preserved in heartwarming, timeless portraits.
+            Golden turmeric splashes, intricate bridal henna, and
+            joyful family celebrations captured in vibrant, candid frames.
           </p>
         </header>
 
@@ -444,7 +443,7 @@ const BabyShootTwo = () => {
         <div
           className="BabyShootTwo__filters"
           role="tablist"
-          aria-label="Filter baby photos"
+          aria-label="Filter Haldi and Mehendi photos"
         >
           <div className="BabyShootTwo__tabs">
             <span
@@ -481,7 +480,7 @@ const BabyShootTwo = () => {
         {/* Loading */}
         {loading && (
           <div className="BabyShootTwo__status">
-            <p>Loading baby photos...</p>
+            <p>Loading Haldi &amp; Mehendi photos...</p>
           </div>
         )}
 
@@ -493,7 +492,7 @@ const BabyShootTwo = () => {
             <button
               type="button"
               className="BabyShootTwo__button"
-              onClick={fetchBabyShootPhotos}
+              onClick={fetchHaldiMehendiPhotos}
             >
               Try Again
             </button>
@@ -520,7 +519,7 @@ const BabyShootTwo = () => {
             {/* Empty State */}
             {filtered.length === 0 && (
               <p className="BabyShootTwo__empty">
-                No baby portraits available in this category yet.
+                No Haldi or Mehendi photos available in this category yet.
               </p>
             )}
 
@@ -556,7 +555,7 @@ const BabyShootTwo = () => {
           className="BabyShootTwo__lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Baby photo viewer"
+          aria-label="Haldi and Mehendi photo viewer"
           onClick={closeLightbox}
         >
           <button

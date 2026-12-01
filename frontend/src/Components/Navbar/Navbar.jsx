@@ -4,11 +4,12 @@ import "./Navbar.css";
 import logo from "../../assets/logo-bg.png";
 
 const serviceItems = [
-  { name: "Maternity Shoot", path: "/service/maternity" },
-  { name: "Birthday Special", path: "/service/birthday" },
-  { name: "Baby Shoot", path: "/service/baby-shoot" },
-  { name: "Advertise Shoot", path: "/service/advertise" },
-  { name: "Pre-wedding & Post wedding Shoot", path: "/service/wedding" },
+   { name: "Pre-wedding & Post wedding Shoot", path: "/service/wedding" },
+  { name: "Engagement Shoot", path: "/service/maternity" },
+  { name: "Wedding Shoot", path: "/service/birthday" },
+  { name: "Haldi & Mehendi", path: "/service/baby-shoot" },
+  { name: "Reception", path: "/service/advertise" },
+ 
 ];
 
 const navItems = [

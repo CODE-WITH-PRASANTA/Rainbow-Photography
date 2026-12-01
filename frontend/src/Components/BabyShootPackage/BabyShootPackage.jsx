@@ -5,7 +5,7 @@ import './BabyShootPackage.css';
    Adjust the path if your component lives in a different folder. */
 import packageBg from '../../assets/packagebg.webp';
 
-const BRAND = 'Rainbow Photogrraphy';
+const BRAND = 'Rainbow Photography';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
 const CONTACT_LINK = '/contact'; // <-- your contact page route
 
@@ -71,22 +71,22 @@ const CheckIcon = () => (
 /* ---------- Data ---------- */
 
 const PACKAGE = {
-  name: 'Baby Shoot',
+  name: 'Haldi & Mehendi Shoot',
   tagline:
-    'The first days are fleeting. Keep every tiny finger, yawn and cuddle forever.',
-  price: '\u20B930,000',
-  priceNote: 'Newborn & baby coverage',
+    'Golden marigolds, intricate bridal henna and joyful family dances captured in vibrant frames.',
+  price: '\u20B935,000',
+  priceNote: 'Complete Haldi & Mehendi coverage',
   moments: [
-    'Newborn Portraits',
-    'Parents with Baby',
-    'Siblings & Family',
-    'Tiny Details',
-    'Candid Moments',
+    'Haldi Ceremony',
+    'Bridal Mehendi',
+    'Flower Shower',
+    'Family & Friends Dance',
+    'Candid Portraits',
   ],
   outputs: [
-    'Edited softcopy photos (limited)',
-    'Baby reel for Instagram',
-    'Soft, natural looking colour edits',
+    'Edited softcopy photos (all key rituals)',
+    '2 cinematic Instagram reels (Haldi & Mehendi)',
+    'Vibrant, true-to-tone festive colour grading',
     'Private cloud gallery with 1 year free storage',
   ],
 };
@@ -94,45 +94,45 @@ const PACKAGE = {
 const CARE = [
   {
     id: 'c1',
-    icon: <ShieldIcon />,
-    title: 'Safe & Gentle',
-    text: 'Your baby\u2019s comfort and safety always come before any photo.',
+    icon: <SparkleIcon />,
+    title: 'Vibrant Colour Grading',
+    text: 'Rich marigold yellows, deep henna tones and natural skin hues in every frame.',
   },
   {
     id: 'c2',
     icon: <HeartIcon />,
-    title: 'Patient Sessions',
-    text: 'We pause for feeding, sleeping and cuddles. No rushing, ever.',
+    title: 'Unscripted Candids',
+    text: 'We blend into the celebration to capture genuine laughter, tears and playful rituals.',
   },
   {
     id: 'c3',
-    icon: <SparkleIcon />,
-    title: 'Soft Themes & Props',
-    text: 'Calm colours and dreamy setups that suit your little one.',
+    icon: <ShieldIcon />,
+    title: 'Splash-Ready Gear',
+    text: 'Weather-sealed cameras and fast lenses built for energetic flower and haldi showers.',
   },
   {
     id: 'c4',
     icon: <FamilyIcon />,
-    title: 'Whole Family Included',
-    text: 'Parents, grandparents and siblings can join the frames.',
+    title: 'Both Families Covered',
+    text: 'From bridal henna details to choreographed dances, every guest and relative shines.',
   },
 ];
 
 const STEPS = [
   {
     id: 'st1',
-    title: 'Message Us',
-    text: 'Tell us the baby\u2019s due or birth date and we will plan a comfortable time.',
+    title: 'Share Event Dates',
+    text: 'Tell us your Haldi and Mehendi schedule, venue timings and decor themes.',
   },
   {
     id: 'st2',
-    title: 'Relaxed Shoot',
-    text: 'We shoot at your pace, at home or at your chosen location.',
+    title: 'Enjoy the Festivities',
+    text: 'Celebrate freely while our candid and cinematic team captures every ritual.',
   },
   {
     id: 'st3',
-    title: 'Receive Memories',
-    text: 'Get your edited photos and reel in your private cloud gallery.',
+    title: 'Relive the Colours',
+    text: 'Receive your edited photos and high-energy reels in your private cloud gallery.',
   },
 ];
 
@@ -214,21 +214,21 @@ const BabyShootPackage = () => {
         <header className="BabyShootPackage__header">
           <span className="BabyShootPackage__eyebrow">{BRAND}</span>
           <h2 className="BabyShootPackage__title" id="BabyShootPackage-title">
-            Newborn Baby Photography{' '}
+            Haldi &amp; Mehendi Photography{' '}
             <span className="BabyShootPackage__title-accent">Package</span>
           </h2>
           <span className="BabyShootPackage__divider" aria-hidden="true" />
           <p className="BabyShootPackage__subtitle">
-            A new baby changes everything, and it all happens so fast.{' '}
-            {BRAND} captures those first precious days with warmth, patience and
-            a gentle touch, so you can relive them for a lifetime.
+            Your pre-wedding festivities are bursting with colour, music and
+            emotion. {BRAND} captures every turmeric splash, henna detail and
+            dance floor moment so you can relive the joy forever.
           </p>
         </header>
 
         {/* Package card */}
         <Reveal className="BabyShootPackage__wrap">
           <article className="BabyShootPackage__card">
-            <span className="BabyShootPackage__badge">Newborn Special</span>
+            <span className="BabyShootPackage__badge">Festive Special</span>
 
             <div className="BabyShootPackage__card-left">
               <h3 className="BabyShootPackage__card-title">{PACKAGE.name}</h3>
@@ -272,8 +272,8 @@ const BabyShootPackage = () => {
         {/* Care promise */}
         <SectionHead
           kicker="Our Promise"
-          title="Made for Newborns & Parents"
-          text={`Why families trust ${BRAND} with their little one\u2019s first memories.`}
+          title="Crafted for Vibrant Celebrations"
+          text={`Why couples choose ${BRAND} for their Haldi & Mehendi festivities.`}
         />
 
         <ul className="BabyShootPackage__care">
@@ -295,7 +295,7 @@ const BabyShootPackage = () => {
         <SectionHead
           kicker="How It Works"
           title="Simple & Stress Free"
-          text="Three easy steps while you focus on your new baby."
+          text="Three easy steps while you dance and celebrate with your loved ones."
         />
 
         <ol className="BabyShootPackage__steps">
@@ -317,9 +317,9 @@ const BabyShootPackage = () => {
         <Reveal className="BabyShootPackage__custom">
           <h3 className="BabyShootPackage__custom-title">Customize Your Package</h3>
           <p className="BabyShootPackage__custom-text">
-            As we are in a creative field, we don&rsquo;t limit our creativity. Let us
-            know if you have any specific requirement, and we will work accordingly
-            to serve you.
+            Hosting both bride and groom side Haldi &amp; Mehendi events, or want
+            drone coverage and a full cinematic highlight film? Tell us your
+            plans and we will tailor a package to fit your celebrations.
           </p>
           <a
             className="BabyShootPackage__button BabyShootPackage__button--outline"

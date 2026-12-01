@@ -1,4 +1,3 @@
-
 import React, {
   useCallback,
   useEffect,
@@ -17,7 +16,7 @@ const PAGE_SIZE = 6;
 // MAIN CATEGORY FROM MONGODB
 // ========================================
 
-const MAIN_CATEGORY = "Birthday Special";
+const MAIN_CATEGORY = "Wedding Shoot";
 
 // ========================================
 // SUBCATEGORY FILTERS
@@ -25,11 +24,12 @@ const MAIN_CATEGORY = "Birthday Special";
 // ========================================
 
 const CATEGORIES = [
-  { id: "all", label: "All Celebrations" },
-  { id: "Cake Smash", label: "Cake Smash" },
-  { id: "Kids Party", label: "Kids Party" },
-  { id: "Themed Decor", label: "Themed Decor" },
-  { id: "Family Moments", label: "Family Moments" },
+  { id: "all", label: "All Rituals" },
+  { id: "Engagement", label: "Engagement" },
+  { id: "Mehendi", label: "Mehendi" },
+  { id: "Haldi", label: "Haldi" },
+  { id: "Marriage", label: "Marriage" },
+  { id: "Reception", label: "Reception" },
 ];
 
 // ========================================
@@ -217,10 +217,10 @@ const BirthdaySpecialTwo = () => {
   const tabRefs = useRef({});
 
   // ========================================
-  // FETCH BIRTHDAY IMAGES FROM BACKEND
+  // FETCH WEDDING IMAGES FROM BACKEND
   // ========================================
 
-  const fetchBirthdayImages = useCallback(async () => {
+  const fetchWeddingImages = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -234,7 +234,7 @@ const BirthdaySpecialTwo = () => {
       if (!response.data?.success) {
         throw new Error(
           response.data?.message ||
-            "Unable to load birthday gallery."
+            "Unable to load wedding gallery."
         );
       }
 
@@ -242,8 +242,8 @@ const BirthdaySpecialTwo = () => {
         ? response.data.data
         : [];
 
-      // Only display valid Birthday Special records
-      const birthdayPhotos = galleryData
+      // Only display valid Wedding Shoot records
+      const weddingPhotos = galleryData
         .filter(
           (item) =>
             item.category === MAIN_CATEGORY &&
@@ -260,20 +260,20 @@ const BirthdaySpecialTwo = () => {
           image: item.image,
           category: item.category,
           subCategory: item.subCategory,
-          alt: item.title || `${item.subCategory} photography`,
+          alt: item.title || `${item.subCategory} wedding photography`,
         }));
 
-      setPhotos(birthdayPhotos);
+      setPhotos(weddingPhotos);
     } catch (err) {
       console.error(
-        "BIRTHDAY GALLERY FETCH ERROR:",
+        "WEDDING GALLERY FETCH ERROR:",
         err
       );
 
       setError(
         err.response?.data?.message ||
           err.message ||
-          "Unable to load birthday photos."
+          "Unable to load wedding photos."
       );
     } finally {
       setLoading(false);
@@ -281,8 +281,8 @@ const BirthdaySpecialTwo = () => {
   }, []);
 
   useEffect(() => {
-    fetchBirthdayImages();
-  }, [fetchBirthdayImages]);
+    fetchWeddingImages();
+  }, [fetchWeddingImages]);
 
   // ========================================
   // FILTER IMAGES CATEGORY-WISE
@@ -427,14 +427,14 @@ const BirthdaySpecialTwo = () => {
         <header className="BirthdaySpecialTwo__header">
 
           <span className="BirthdaySpecialTwo__eyebrow">
-            Birthday Celebrations
+            Wedding Stories
           </span>
 
           <h2
             className="BirthdaySpecialTwo__title"
             id="BirthdaySpecialTwo-title"
           >
-            Birthday Photography Portfolio
+            Wedding Photography Portfolio
           </h2>
 
           <span
@@ -443,9 +443,9 @@ const BirthdaySpecialTwo = () => {
           />
 
           <p className="BirthdaySpecialTwo__subtitle">
-            Cherish every joyful chuckle, playful cake smash,
-            and candle-blowing moment with our bespoke
-            birthday photography sessions.
+            Relive every sacred vow, joyful mehendi dance, vibrant
+            haldi ritual, and grand reception moment through our
+            timeless wedding photography.
           </p>
 
         </header>
@@ -455,7 +455,7 @@ const BirthdaySpecialTwo = () => {
         <div
           className="BirthdaySpecialTwo__filters"
           role="tablist"
-          aria-label="Filter birthday photos"
+          aria-label="Filter wedding photos"
         >
           <div className="BirthdaySpecialTwo__tabs">
 
@@ -498,7 +498,7 @@ const BirthdaySpecialTwo = () => {
             className="BirthdaySpecialTwo__empty"
             role="status"
           >
-            Loading birthday photographs...
+            Loading wedding photographs...
           </div>
         )}
 
@@ -514,7 +514,7 @@ const BirthdaySpecialTwo = () => {
             <button
               type="button"
               className="BirthdaySpecialTwo__button"
-              onClick={fetchBirthdayImages}
+              onClick={fetchWeddingImages}
             >
               Try Again
             </button>
@@ -543,7 +543,7 @@ const BirthdaySpecialTwo = () => {
 
             {filtered.length === 0 && (
               <p className="BirthdaySpecialTwo__empty">
-                No celebration photos in this category yet.
+                No wedding photos in this ritual category yet.
               </p>
             )}
 
@@ -584,7 +584,7 @@ const BirthdaySpecialTwo = () => {
           className="BirthdaySpecialTwo__lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Birthday photo viewer"
+          aria-label="Wedding photo viewer"
           onClick={closeLightbox}
         >
           <button
