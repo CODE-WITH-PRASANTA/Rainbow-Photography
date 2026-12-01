@@ -25,7 +25,7 @@ const PHONE_DISPLAY = "+91 7375971966";
 const PHONE_LINK = "+917375971966";
 const ADDRESS = "Charampa, Bhadrak, Odisha - 756101";
 const MAP_LINK =
-  "https://www.google.com/maps/search/?api=1&query=Charampa+Bhadrak+Odisha+756101";
+  "https://www.google.com/maps/place/Rainbow+Photogrraphy/@21.0953565,86.5234836,21z/data=!4m15!1m8!3m7!1s0x3a1c0a41afd75d8d:0xbdbe859743a0a4b4!2sCharampa,+Odisha+756101!3b1!8m2!3d21.1028426!4d86.5173392!16s%2Fg%2F1tx13syf!3m5!1s0x3a1c0b00194f41ed:0x27c9ac104ce88bd0!8m2!3d21.095384!4d86.5234601!16s%2Fg%2F11zfs8f569?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D";
 
 /* Change the `to` paths if your routes are named differently */
 const quickLinks = [
