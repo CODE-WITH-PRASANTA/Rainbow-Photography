@@ -13,256 +13,82 @@
   --gold-grad:linear-gradient(135deg,#f5b301,#d4af37 50%,#a35a2d);
 
   position:relative;
-  padding:90px 4% 100px;
+  padding:80px 4% 90px;
   background:#f5f5f4;
   overflow:hidden;
 }
 
-/* ===== BACKGROUND ===== */
+/* ===== BACKGROUND FLOWERS ===== */
 
 .HomeNews__bg{
   position:absolute;
-  width:460px;
+  width:480px;
   pointer-events:none;
-  opacity:.9;
 }
 
-.HomeNews__bg--left{
-  left:-50px;
+.HomeNews__bg--bottom{
+  left:-40px;
   bottom:-20px;
 }
 
-.HomeNews__bg--right{
-  right:-50px;
+.HomeNews__bg--top{
+  right:-40px;
   top:-20px;
   transform:scaleX(-1);
 }
 
-.HomeNews__watermark{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  font-family:"Cinzel",serif;
-  font-size:clamp(120px,20vw,300px);
-  font-weight:700;
-  letter-spacing:.05em;
-  color:rgba(163,90,45,.045);
-  pointer-events:none;
-  user-select:none;
-  white-space:nowrap;
+/* ===== HEADER ===== */
+
+.HomeNews__header{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  margin-bottom:42px;
 }
 
-/* ===== LAYOUT ===== */
+.HomeNews__label{
+  font-family:"Cinzel",serif;
+  font-size:13px;
+  letter-spacing:4px;
+  color:var(--orange);
+}
 
-.HomeNews__wrap{
+.HomeNews__title{
+  margin:4px 0 0;
+  font-family:"Cinzel",serif;
+  font-size:clamp(32px,4.4vw,56px);
+  font-weight:400;
+  color:#111;
+}
+
+.HomeNews__headingFlower{
+  margin-top:10px;
+  width:150px;
+}
+
+/* =========================================================
+   FORM CARD (compact)
+   ========================================================= */
+
+.HomeNews__formCard{
   position:relative;
   z-index:2;
   max-width:1250px;
   margin:0 auto;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-  gap:56px;
-  align-items:center;
-}
-
-.HomeNews__title{
-  margin:0;
-  font-family:"Cinzel",serif;
-  font-size:clamp(28px,3.2vw,42px);
-  font-weight:700;
-  line-height:1.2;
-  color:var(--ink);
-}
-
-.HomeNews__flower{
-  display:block;
-  width:120px;
-  margin-top:8px;
-}
-
-.HomeNews__line{
-  display:block;
-  width:64px;
-  height:3px;
-  margin:14px 0 14px;
-  border-radius:3px;
-  background:linear-gradient(90deg,var(--gold),var(--orange));
-}
-
-.HomeNews__lead{
-  margin:14px 0 0;
-  max-width:460px;
-  font-family:"Poppins",sans-serif;
-  font-size:14.5px;
-  line-height:1.75;
-  color:var(--text);
-}
-
-/* =========================================================
-   LEFT : CONTACT INFO
-   ========================================================= */
-
-.HomeNews__list{
-  list-style:none;
-  margin:30px 0 0;
-  padding:0;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-
-.HomeNews__item{
-  position:relative;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:14px 18px;
-  border-radius:20px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.78);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  box-shadow:0 10px 26px rgba(160,110,60,.08);
-  text-decoration:none;
-  color:inherit;
-  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
-}
-
-.HomeNews__item:hover{
-  border-color:var(--gold);
-  box-shadow:0 16px 34px rgba(160,110,60,.18);
-  transform:translateY(-3px);
-}
-
-.HomeNews__item:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:3px;
-}
-
-.HomeNews__iconBox{
-  flex-shrink:0;
-  width:50px;
-  height:50px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  color:#fff;
-  background:var(--gold-grad);
-  box-shadow:0 8px 16px rgba(163,90,45,.28);
-}
-
-.HomeNews__itemText{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-
-.HomeNews__itemText small{
-  font-family:"Poppins",sans-serif;
-  font-size:12px;
-  color:var(--orange);
-}
-
-.HomeNews__itemText b{
-  font-family:"Poppins",sans-serif;
-  font-size:15px;
-  font-weight:500;
-  color:var(--ink);
-  overflow-wrap:anywhere;
-}
-
-/* arrow on the map card */
-.HomeNews__go{
-  margin-left:auto;
-  flex-shrink:0;
-  width:34px;
-  height:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  color:var(--brown);
-  border:1px solid var(--line);
-  transition:all .3s ease;
-}
-
-.HomeNews__item:hover .HomeNews__go{
-  color:#fff;
-  border-color:transparent;
-  background:var(--gold-grad);
-}
-
-/* ----- social ----- */
-
-.HomeNews__social{
-  margin-top:34px;
-}
-
-.HomeNews__social h3{
-  margin:0 0 14px;
-  font-family:"Cinzel",serif;
-  font-size:20px;
-  font-weight:700;
-  color:var(--ink);
-}
-
-.HomeNews__socialRow{
-  display:flex;
-  gap:14px;
-}
-
-.HomeNews__socialBtn{
-  width:52px;
-  height:52px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  border:1px solid var(--line);
-  background:#fff;
-  font-family:"Poppins",sans-serif;
-  font-size:16px;
-  font-weight:600;
-  color:var(--ink);
-  text-decoration:none;
-  box-shadow:0 8px 20px rgba(160,110,60,.12);
-  transition:all .3s ease;
-}
-
-.HomeNews__socialBtn:hover{
-  color:#fff;
-  border-color:transparent;
-  background:var(--gold-grad);
-  transform:translateY(-4px);
-  box-shadow:0 14px 26px rgba(163,90,45,.32);
-}
-
-.HomeNews__socialBtn:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:3px;
-}
-
-/* =========================================================
-   RIGHT : FORM CARD
-   ========================================================= */
-
-.HomeNews__form{
-  position:relative;
-  padding:40px 42px 38px;
+  grid-template-columns:minmax(360px,470px) 1fr;
+  padding:34px 40px;
   border-radius:28px;
   border:1px solid var(--line);
   background:
     radial-gradient(circle at 0% 0%, #fff3d6 0%, transparent 38%),
     radial-gradient(circle at 100% 100%, #fbe8c8 0%, transparent 34%),
     linear-gradient(135deg,#fffaf0,#fff6e8);
-  box-shadow:0 26px 60px rgba(160,110,60,.16);
+  box-shadow:0 22px 50px rgba(160,110,60,.14);
   overflow:hidden;
 }
 
-.HomeNews__form::before{
+.HomeNews__formCard::before{
   content:"";
   position:absolute;
   top:0;
@@ -273,123 +99,252 @@
   background:var(--gold-grad);
 }
 
-.HomeNews__row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:26px;
+/* ----- left ----- */
+
+.HomeNews__intro{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding-right:36px;
+  border-right:1px solid var(--line);
 }
 
-/* ----- floating label fields ----- */
+.HomeNews__lens{
+  flex-shrink:0;
+  width:112px;
+  height:112px;
+  filter:drop-shadow(0 12px 20px rgba(163,90,45,.28));
+  animation:HomeNewsFloat 4s ease-in-out infinite;
+}
+
+@keyframes HomeNewsFloat{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
+}
+
+.HomeNews__introLabel{
+  font-family:"Cinzel",serif;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:3px;
+  color:var(--orange);
+}
+
+.HomeNews__introText h3{
+  margin:6px 0 0;
+  font-family:"Cinzel",serif;
+  font-size:clamp(26px,2.6vw,34px);
+  font-weight:700;
+  line-height:1.15;
+  color:var(--ink);
+}
+
+.HomeNews__introText h3 span{
+  display:block;
+  background:var(--gold-grad);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.HomeNews__introLine{
+  display:block;
+  width:46px;
+  height:3px;
+  margin:12px 0;
+  border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--orange));
+}
+
+.HomeNews__introText p{
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--text);
+}
+
+/* ----- right form ----- */
+
+.HomeNews__form{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px 18px;
+  align-content:center;
+  padding-left:36px;
+}
 
 .HomeNews__field{
-  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
   min-width:0;
 }
 
-.HomeNews__field--area{
-  margin-top:18px;
+.HomeNews__field--full{
+  grid-column:1 / -1;
 }
 
-.HomeNews__field input,
-.HomeNews__field textarea{
-  width:100%;
-  display:block;
-  box-sizing:border-box;
-  padding:22px 18px 8px;
-  border:1.5px solid var(--line);
-  border-radius:16px;
-  background:#fff;
-  outline:none;
+.HomeNews__field > label{
   font-family:"Poppins",sans-serif;
-  font-size:14.5px;
-  color:#222;
+  font-size:13px;
+  font-weight:600;
+  color:#2a211a;
+}
+
+.HomeNews__field > label em{
+  color:#d64545;
+  font-style:normal;
+}
+
+.HomeNews__inputWrap,
+.HomeNews__ratingBox{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:48px;
+  padding:0 16px;
+  background:#fff;
+  border:1.5px solid #f0e2c6;
+  border-radius:14px;
+  color:var(--brown);
   transition:border-color .25s ease, box-shadow .25s ease;
 }
 
-.HomeNews__field input{
-  height:58px;
+.HomeNews__inputWrap svg{
+  flex-shrink:0;
 }
 
-.HomeNews__field textarea{
-  min-height:150px;
-  padding-top:28px;
-  padding-bottom:26px;
-  resize:none;
-  line-height:1.6;
-}
-
-.HomeNews__field input:hover,
-.HomeNews__field textarea:hover{
+.HomeNews__inputWrap:hover{
   border-color:#e5cf9c;
 }
 
-.HomeNews__field input:focus,
-.HomeNews__field textarea:focus{
+.HomeNews__inputWrap:focus-within{
   border-color:var(--gold);
   box-shadow:0 0 0 4px rgba(212,175,55,.18);
 }
 
-.HomeNews__field label{
-  position:absolute;
-  left:19px;
-  top:18px;
-  font-family:"Poppins",sans-serif;
-  font-size:14.5px;
-  color:#aea397;
-  pointer-events:none;
-  transform-origin:left top;
-  transition:transform .2s ease, color .2s ease;
-}
-
-.HomeNews__field input:focus + label,
-.HomeNews__field input:not(:placeholder-shown) + label,
-.HomeNews__field textarea:focus + label,
-.HomeNews__field textarea:not(:placeholder-shown) + label{
-  transform:translateY(-10px) scale(.78);
-  color:var(--brown);
-}
-
-.HomeNews__field.is-invalid input,
-.HomeNews__field.is-invalid textarea{
+.HomeNews__inputWrap.is-invalid,
+.HomeNews__ratingBox.is-invalid{
   border-color:#d64545;
   box-shadow:0 0 0 3px rgba(214,69,69,.1);
 }
 
-/* browser autofill: keep it clean */
-.HomeNews__field input:-webkit-autofill,
-.HomeNews__field input:-webkit-autofill:focus{
+.HomeNews__inputWrap input,
+.HomeNews__inputWrap textarea{
+  flex:1;
+  min-width:0;
+  width:100%;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  color:#222;
+}
+
+.HomeNews__inputWrap input::placeholder,
+.HomeNews__inputWrap textarea::placeholder{
+  color:#aea397;
+}
+
+/* browser autofill: keep it clean (no blue box) */
+.HomeNews__inputWrap input:-webkit-autofill,
+.HomeNews__inputWrap input:-webkit-autofill:hover,
+.HomeNews__inputWrap input:-webkit-autofill:focus{
   -webkit-box-shadow:0 0 0 1000px #fff inset;
   -webkit-text-fill-color:#222;
+  caret-color:#222;
   transition:background-color 9999s ease-in-out 0s;
+}
+
+.HomeNews__inputWrap--area{
+  align-items:flex-start;
+  height:auto;
+  padding:13px 16px 24px;
+}
+
+.HomeNews__inputWrap--area svg{
+  margin-top:2px;
+}
+
+.HomeNews__inputWrap textarea{
+  resize:none;
+  height:62px;
+  line-height:1.6;
 }
 
 .HomeNews__count{
   position:absolute;
-  right:16px;
-  bottom:10px;
+  right:14px;
+  bottom:6px;
   font-family:"Poppins",sans-serif;
   font-size:11px;
   color:#aea397;
-  pointer-events:none;
 }
 
 .HomeNews__err{
-  margin:6px 0 0 4px;
+  margin:0;
   font-family:"Poppins",sans-serif;
   font-size:12px;
   color:#d64545;
 }
 
-/* ----- footer ----- */
+/* ----- rating ----- */
+
+.HomeNews__ratingBox{
+  justify-content:center;
+  padding:0 10px;
+}
+
+.HomeNews__starInput{
+  display:flex;
+  align-items:center;
+}
+
+.HomeNews__starBtn{
+  padding:0 2px;
+  border:none;
+  background:none;
+  font-size:28px;
+  line-height:1;
+  color:#ead9b6;
+  cursor:pointer;
+  transition:transform .2s ease, color .2s ease;
+}
+
+.HomeNews__starBtn.is-on{
+  color:var(--gold-bright);
+  text-shadow:0 2px 6px rgba(245,179,1,.4);
+}
+
+.HomeNews__starBtn:hover{
+  transform:scale(1.2);
+}
+
+.HomeNews__starBtn:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+  border-radius:6px;
+}
+
+/* ----- footer: note + submit ----- */
 
 .HomeNews__footer{
+  grid-column:1 / -1;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  flex-wrap:wrap;
   gap:18px;
-  margin-top:24px;
+  flex-wrap:wrap;
+}
+
+.HomeNews__note{
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  font-size:12px;
+  color:#a0948a;
 }
 
 .HomeNews__submit{
@@ -399,8 +354,8 @@
   justify-content:center;
   gap:10px;
   min-width:220px;
-  height:54px;
-  padding:0 34px;
+  height:50px;
+  padding:0 32px;
   border:none;
   border-radius:60px;
   font-family:"Cinzel",serif;
@@ -428,54 +383,19 @@
   transition:left .7s ease;
 }
 
-.HomeNews__submit:hover:not(:disabled){
+.HomeNews__submit:hover{
   background-position:right;
   transform:translateY(-2px);
   box-shadow:0 18px 32px rgba(163,90,45,.38);
 }
 
-.HomeNews__submit:hover:not(:disabled)::after{
+.HomeNews__submit:hover::after{
   left:130%;
 }
 
-.HomeNews__submit:disabled{
-  opacity:.7;
-  cursor:not-allowed;
-}
-
-.HomeNews__submit:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:3px;
-}
-
-.HomeNews__mapLink{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font-family:"Poppins",sans-serif;
-  font-size:13.5px;
-  font-weight:500;
-  color:var(--brown);
-  text-decoration:none;
-  border-bottom:1px solid transparent;
-  transition:border-color .25s ease, color .25s ease;
-}
-
-.HomeNews__mapLink:hover{
-  color:var(--orange);
-  border-bottom-color:var(--orange);
-}
-
-.HomeNews__mapLink:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:3px;
-  border-radius:4px;
-}
-
-/* ----- banner ----- */
-
 .HomeNews__banner{
-  margin:20px 0 0;
+  grid-column:1 / -1;
+  margin:0;
   padding:11px 16px;
   border-radius:12px;
   font-family:"Poppins",sans-serif;
@@ -490,29 +410,381 @@
   border:1px solid #c6e5cc;
 }
 
-.HomeNews__banner--error{
-  color:#a83a3a;
-  background:#fdeeee;
-  border:1px solid #f3c9c9;
+@keyframes HomeNewsFade{
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:translateY(0); }
 }
 
-@keyframes HomeNewsFade{
-  from{ opacity:0; transform:translateY(12px); }
-  to{ opacity:1; transform:translateY(0); }
+/* ===== STATUS ===== */
+
+.HomeNews__listAnchor{
+  scroll-margin-top:110px;
+  height:44px;
+}
+
+.HomeNews__status{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:1.5rem;
+  font-family:"Poppins",sans-serif;
+  color:var(--text);
+}
+
+/* =========================================================
+   REVIEW SLIDER (auto slide, right to left)
+   ========================================================= */
+
+.HomeNews__slider{
+  --gap:26px;
+
+  position:relative;
+  z-index:2;
+  max-width:1250px;
+  margin:0 auto;
+}
+
+/* clips the sliding cards, extra padding keeps shadows visible */
+.HomeNews__viewport{
+  margin:0 -18px;
+  padding:16px 18px 32px;
+  overflow:hidden;
+}
+
+.HomeNews__track{
+  display:flex;
+  gap:var(--gap);
+  width:100%;
+  will-change:transform;
+  transform:translateX(
+    calc(
+      var(--index) * -1 *
+      ((100% - (var(--pv) - 1) * var(--gap)) / var(--pv) + var(--gap))
+    )
+  );
+}
+
+/* smooth slide */
+.HomeNews__track.is-animating{
+  transition:transform .8s cubic-bezier(.65,0,.35,1);
+}
+
+/* not enough cards to slide: just center them */
+.HomeNews__track.is-static{
+  justify-content:center;
+  transform:none;
+}
+
+/* ===== CARD ===== */
+
+.HomeNews__card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  flex:0 0 calc((100% - (var(--pv) - 1) * var(--gap)) / var(--pv));
+  min-width:0;
+  min-height:250px;
+  padding:26px 28px 22px;
+  border-radius:24px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#fffdf8,#fff3dc);
+  box-shadow:0 12px 30px rgba(160,110,60,.1);
+  overflow:hidden;
+  transition:box-shadow .3s ease, border-color .3s ease;
+}
+
+.HomeNews__card:hover{
+  border-color:var(--gold);
+  box-shadow:0 20px 40px rgba(160,110,60,.2);
+}
+
+.HomeNews__card.is-new{
+  animation:HomeNewsPop .7s ease;
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(212,175,55,.45), 0 20px 44px rgba(212,175,55,.25);
+}
+
+@keyframes HomeNewsPop{
+  0%{ opacity:0; transform:scale(.94); }
+  100%{ opacity:1; transform:scale(1); }
+}
+
+.HomeNews__badge{
+  position:absolute;
+  top:12px;
+  right:52px;
+  z-index:3;
+  padding:3px 11px;
+  border-radius:30px;
+  font-family:"Poppins",sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  color:#fff;
+  background:var(--gold-grad);
+}
+
+/* delete button (shows on hover) */
+.HomeNews__delete{
+  position:absolute;
+  top:12px;
+  right:14px;
+  z-index:4;
+  width:26px;
+  height:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:none;
+  border-radius:50%;
+  font-size:17px;
+  line-height:1;
+  color:#b5413d;
+  background:#fdeeee;
+  cursor:pointer;
+  opacity:0;
+  transform:scale(.8);
+  transition:opacity .25s ease, transform .25s ease, background .25s ease;
+}
+
+.HomeNews__card:hover .HomeNews__delete,
+.HomeNews__delete:focus-visible{
+  opacity:1;
+  transform:scale(1);
+}
+
+.HomeNews__delete:hover{
+  color:#fff;
+  background:#d64545;
+}
+
+.HomeNews__cardFlower{
+  position:absolute;
+  right:10px;
+  bottom:60px;
+  width:80px;
+  opacity:.35;
+  pointer-events:none;
+}
+
+.HomeNews__quoteMark{
+  position:absolute;
+  top:46px;
+  right:24px;
+  width:38px;
+  color:var(--gold);
+  opacity:.2;
+  pointer-events:none;
+}
+
+.HomeNews__quoteSvg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.HomeNews__stars,
+.HomeNews__desc,
+.HomeNews__author{
+  position:relative;
+  z-index:1;
+}
+
+.HomeNews__stars{
+  font-size:19px;
+  letter-spacing:3px;
+  color:var(--gold-bright);
+  text-shadow:0 2px 4px rgba(212,160,23,.3);
+}
+
+.HomeNews__stars span{
+  color:#e6dccb;
+  text-shadow:none;
+}
+
+.HomeNews__desc{
+  margin:14px 0 18px;
+  font-family:"Poppins",sans-serif;
+  font-size:14.5px;
+  line-height:1.75;
+  color:var(--text);
+  word-break:break-word;
+
+  display:-webkit-box;
+  -webkit-line-clamp:4;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* ----- author ----- */
+
+.HomeNews__author{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-top:14px;
+  border-top:1px dashed #e8d5aa;
+}
+
+.HomeNews__avatar{
+  flex-shrink:0;
+  width:52px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  font-family:"Cinzel",serif;
+  font-size:18px;
+  font-weight:700;
+  color:#fff;
+  background:var(--gold-grad);
+  border:2px solid #fff;
+  box-shadow:0 0 0 2px var(--gold);
+}
+
+.HomeNews__authorInfo{
+  min-width:0;
+}
+
+.HomeNews__cardTitle{
+  margin:0;
+  font-family:"Cinzel",serif;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.3;
+  color:var(--ink);
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.HomeNews__role{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-top:2px;
+  font-family:"Poppins",sans-serif;
+  font-size:12.5px;
+  color:var(--orange);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.HomeNews__role svg{
+  flex-shrink:0;
+  color:var(--gold);
+}
+
+/* ===== SLIDER CONTROLS ===== */
+
+.HomeNews__controls{
+  width:fit-content;
+  margin:6px auto 0;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:8px 16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:60px;
+  box-shadow:0 10px 26px rgba(160,110,60,.12);
+}
+
+.HomeNews__navBtn{
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 0 3px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:transparent;
+  font-size:24px;
+  line-height:1;
+  color:var(--brown);
+  cursor:pointer;
+  transition:all .3s ease;
+}
+
+.HomeNews__navBtn:hover{
+  color:#fff;
+  border-color:transparent;
+  background:var(--gold-grad);
+  box-shadow:0 6px 14px rgba(212,175,55,.45);
+  transform:translateY(-2px);
+}
+
+.HomeNews__navBtn:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+.HomeNews__counter{
+  min-width:74px;
+  text-align:center;
+  font-family:"Cinzel",serif;
+  font-size:14px;
+  color:#8a8176;
+}
+
+.HomeNews__counter b{
+  font-size:18px;
+  font-weight:700;
+  color:var(--brown);
 }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
 
-@media(max-width:1000px){
-  .HomeNews__wrap{
+@media(max-width:1100px){
+  .HomeNews__formCard{
     grid-template-columns:1fr;
-    gap:40px;
+    gap:26px;
+    padding:30px 32px;
   }
 
-  .HomeNews__lead{
-    max-width:none;
+  .HomeNews__intro{
+    padding-right:0;
+    padding-bottom:24px;
+    border-right:none;
+    border-bottom:1px solid var(--line);
+  }
+
+  .HomeNews__form{
+    padding-left:0;
+  }
+}
+
+@media(max-width:700px){
+  .HomeNews__form{
+    grid-template-columns:1fr;
+  }
+
+  .HomeNews__footer{
+    flex-direction:column-reverse;
+    align-items:stretch;
+  }
+
+  .HomeNews__submit{
+    width:100%;
+  }
+
+  .HomeNews__note{
+    text-align:center;
+  }
+
+  /* delete always visible on touch screens */
+  .HomeNews__delete{
+    opacity:1;
+    transform:none;
   }
 }
 
@@ -521,52 +793,36 @@
     padding:64px 5% 70px;
   }
 
-  .HomeNews__bg{
-    width:280px;
-  }
-
-  .HomeNews__form{
-    padding:30px 20px 28px;
+  .HomeNews__formCard{
+    padding:24px 20px;
     border-radius:22px;
   }
 
-  .HomeNews__row{
-    grid-template-columns:1fr;
+  .HomeNews__intro{
+    gap:16px;
   }
 
-  .HomeNews__item{
-    padding:12px 14px;
+  .HomeNews__lens{
+    width:84px;
+    height:84px;
   }
 
-  .HomeNews__iconBox{
-    width:44px;
-    height:44px;
+  .HomeNews__slider{
+    --gap:18px;
   }
 
-  .HomeNews__itemText b{
-    font-size:14px;
+  .HomeNews__card{
+    min-height:auto;
   }
 
-  .HomeNews__footer{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .HomeNews__submit{
-    width:100%;
-  }
-
-  .HomeNews__mapLink{
-    justify-content:center;
+  .HomeNews__bg{
+    width:300px;
   }
 }
 
+/* respect "reduce motion" system setting */
 @media(prefers-reduced-motion:reduce){
-  .HomeNews__item,
-  .HomeNews__socialBtn,
-  .HomeNews__submit,
-  .HomeNews__banner{
+  .HomeNews__track.is-animating{
     transition:none;
-    animation:none;
   }
 }

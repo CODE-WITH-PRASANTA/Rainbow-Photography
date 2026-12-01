@@ -79,12 +79,16 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/gallery" element={<Galary />} />
         <Route path="/package" element={<Pricing />} />
+
         <Route path="/faq" element={<MainFaq />} />
         <Route path="/contact" element={<Contact />} />
+
         <Route path="/servicemain" element={<Servicemain />} />
         <Route path="/service/maternity" element={<MaternityShoot />} />
+
         <Route path="/service/birthday" element={<BirthdaySpecial />} />
         <Route path="/service/baby-shoot" element={<BabyShoot />} />
+        
         <Route path="/service/advertise" element={<AdvertiseShoot />} />
         <Route path="/service/wedding" element={<PreAndPostWeeding />} />
       </Routes>

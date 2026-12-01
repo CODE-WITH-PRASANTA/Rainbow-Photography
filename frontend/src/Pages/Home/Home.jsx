@@ -9,6 +9,7 @@ import HomeScoring from '../../Components/HomeScoring/HomeScoring'
 import HomeNews from '../../Components/HomeNews/HomeNews'
 import HomeTimelessStory from '../../Components/HomeTimelessStory/HomeTimelessStory'
 import PricingMain from '../../Components/PricingMain/PricingMain'
+import GetInTouch from '../../Components/GetInTouch/GetInTouch'
 
 const Home = () => {
   return (
@@ -23,6 +24,7 @@ const Home = () => {
       <PricingMain/>
       <HomeScoring />
       <HomeNews />
+      <GetInTouch/>
     </div>
   )
 }
