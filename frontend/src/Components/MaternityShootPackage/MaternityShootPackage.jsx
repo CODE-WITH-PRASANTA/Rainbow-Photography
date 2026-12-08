@@ -33,9 +33,9 @@ const ENGAGEMENT_PACKAGES = [
     outputs: [
       '1 engagement teaser reel',
       'Save the date digital card',
-      '60+ professionally edited softcopies',
+      '20+ professionally edited softcopies',
       'Candid & traditional ceremony coverage',
-      'High-resolution online gallery delivery',
+      'All raw photos and videos after full payment'
     ],
   },
   {
@@ -48,10 +48,9 @@ const ENGAGEMENT_PACKAGES = [
     featured: true,
     events: ['Ring Ceremony', 'Couple Romantic Shoot', 'Family Rituals', 'Stage & Guest Moments'],
     outputs: [
-      'Cinematic engagement highlight film (4\u20135 mins)',
-      '3 vertical Instagram highlight reels',
+      '2 vertical Instagram highlight reels',
       'Save the date photo & invitation video',
-      '150+ edited high-resolution softcopies',
+      '50+ edited high-resolution softcopies',
       '12\u00D736 size, 30-page luxury matte album',
       'All raw photos and videos after full payment',
     ],
@@ -65,10 +64,10 @@ const ENGAGEMENT_PACKAGES = [
     events: ['Outdoor Couple Session', 'Ring Ceremony', 'Candid & Traditional', 'Drone Coverage'],
     outputs: [
       'Full cinematic ceremony film + teaser',
-      '4 social media reels & save-the-date video',
+      '2 social media reels & save-the-date video',
       'Drone aerial shots (venue permitting)',
-      '250+ edited high-resolution softcopies',
-      '14\u00D740 size, 40-page mixed paper album',
+      '50+ edited high-resolution softcopies',
+      '14\u00D740 size, 30-page mixed paper album',
     ],
   },
 ];

@@ -50,8 +50,8 @@ const PREWEDDING_PRICES = [
 ];
 
 const PREWEDDING_OUTPUTS = [
-  '1 prewedding video of 3 to 4 minutes',
-  '3 prewedding reels',
+  '1 prewedding video of 3 minutes',
+  '2 prewedding reels',
   'Edited prewedding softcopy',
 ];
 

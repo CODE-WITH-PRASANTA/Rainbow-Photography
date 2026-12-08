@@ -74,7 +74,7 @@ const PACKAGE = {
   name: 'Haldi & Mehendi Shoot',
   tagline:
     'Golden marigolds, intricate bridal henna and joyful family dances captured in vibrant frames.',
-  price: '\u20B935,000',
+  price: '\u20B930,000',
   priceNote: 'Complete Haldi & Mehendi coverage',
   moments: [
     'Haldi Ceremony',

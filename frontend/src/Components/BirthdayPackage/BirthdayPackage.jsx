@@ -19,7 +19,7 @@ const bookLink = (packageName) =>
 const PACKAGE = {
   name: 'Cinematic Wedding Package',
   tagline: 'Every sacred ritual, every emotion and every vow, told as a timeless film.',
-  price: '\u20B91,20,000',
+  price: '\u20B91,50,000',
   priceNote: 'Complete wedding coverage',
   events: [
     'Engagement',
