@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
 import "./BirthdaySpecialMain.css";
 
-import birthday1 from "../../assets/maternity-1.webp";
-import birthday2 from "../../assets/maternity-2.webp";
-import birthday3 from "../../assets/maternity-3.webp";
-import birthday4 from "../../assets/maternity-4.webp";
-import birthday5 from "../../assets/maternity-5.webp";
+import birthday1 from "../../assets/wedding-1.webp";
+import birthday2 from "../../assets/wedding-2.webp";
+import birthday3 from "../../assets/wedding-3.webp";
+import birthday4 from "../../assets/wedding-4.webp";
+import birthday5 from "../../assets/wedding-5.webp";
+import birthday6 from "../../assets/wedding-6.webp";
+import birthday7 from "../../assets/wedding-7.webp";
+import birthday8 from "../../assets/wedding-8.webp";
+import birthday9 from "../../assets/wedding-9.webp";
+import birthday10 from "../../assets/wedding-10.webp";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -13,7 +18,18 @@ const COMPANY = "rainbow photogrraphy";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
-const slides = [birthday1, birthday2, birthday3, birthday4, birthday5];
+const slides = [
+  { id: "slide-1", src: birthday1 },
+  { id: "slide-2", src: birthday2 },
+  { id: "slide-3", src: birthday3 },
+  { id: "slide-4", src: birthday4 },
+  { id: "slide-5", src: birthday5 },
+  { id: "slide-6", src: birthday6 },
+  { id: "slide-7", src: birthday7 },
+  { id: "slide-8", src: birthday8 },
+  { id: "slide-9", src: birthday9 },
+  { id: "slide-10", src: birthday10 },
+];
 
 const highlights = [
   "Candid & traditional coverage",
@@ -54,7 +70,7 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
-    slides.forEach((src) => {
+    slides.forEach(({ src }) => {
       const image = new Image();
       image.src = src;
     });
@@ -164,9 +180,9 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
     >
       {/* Background slideshow */}
       <div className="birthday-special-main__slides" aria-hidden="true">
-        {slides.map((src, index) => (
+        {slides.map(({ id, src }, index) => (
           <div
-            key={src}
+            key={id}
             className={`birthday-special-main__slide ${
               index === active ? "birthday-special-main__slide--active" : ""
             }`}
@@ -528,10 +544,10 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
             role="tablist"
             aria-label="Choose photo"
           >
-            {slides.map((src, index) => (
+            {slides.map(({ id }, index) => (
               <button
                 type="button"
-                key={src}
+                key={id}
                 role="tab"
                 aria-selected={index === active}
                 aria-label={`Show photo ${index + 1}`}

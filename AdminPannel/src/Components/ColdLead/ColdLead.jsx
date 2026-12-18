@@ -25,6 +25,7 @@ const SERVICES = [
   "Engagement Shoot",
 ];
 
+const UNIQUE_SERVICES = [...new Set(SERVICES)];
 const SOURCES = ["Website Form", "WhatsApp", "Instagram", "Other"];
 
 const STATUS_CLASS = {
@@ -89,6 +90,17 @@ const ICON_PATHS = {
   message: (
     <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z" />
   ),
+  wifiOff: (
+    <>
+      <path d="M1 1l22 22" />
+      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+      <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+      <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+      <line x1="12" y1="20" x2="12.01" y2="20" />
+    </>
+  ),
 };
 
 function ColdLeadIcon({ name, size = 16, strokeWidth = 1.9 }) {
@@ -128,11 +140,8 @@ const normalizeLead = (lead) => ({
 
 function formatDate(dateString) {
   if (!dateString) return "—";
-
   const date = new Date(dateString);
-
   if (Number.isNaN(date.getTime())) return "—";
-
   return date.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
@@ -142,13 +151,8 @@ function formatDate(dateString) {
 
 function formatCreatedAt(dateString) {
   if (!dateString) return { date: "—", time: "" };
-
   const date = new Date(dateString);
-
-  if (Number.isNaN(date.getTime())) {
-    return { date: "—", time: "" };
-  }
-
+  if (Number.isNaN(date.getTime())) return { date: "—", time: "" };
   return {
     date: date.toLocaleDateString("en-GB", {
       day: "2-digit",
@@ -197,6 +201,7 @@ const ColdLead = () => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [pageError, setPageError] = useState("");
+  const [toastError, setToastError] = useState("");
   const [actionLoading, setActionLoading] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -215,13 +220,13 @@ const ColdLead = () => {
   const [formError, setFormError] = useState("");
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 
-  // FETCH LEADS FROM MONGODB
   const fetchLeads = useCallback(async (showLoader = true) => {
     try {
       if (showLoader) setLoading(true);
       else setRefreshing(true);
 
       setPageError("");
+      setToastError("");
 
       const response = await API.get("/cold-leads");
 
@@ -232,12 +237,9 @@ const ColdLead = () => {
       const records = Array.isArray(response.data.data)
         ? response.data.data
         : [];
-
       const normalized = records.map(normalizeLead);
 
       setLeads(normalized);
-
-      // Remove selected IDs that no longer exist.
       setSelectedIds((previous) =>
         previous.filter((id) => normalized.some((lead) => lead.id === id))
       );
@@ -254,7 +256,12 @@ const ColdLead = () => {
     fetchLeads();
   }, [fetchLeads]);
 
-  // ESCAPE KEY
+  useEffect(() => {
+    if (!toastError) return;
+    const timer = window.setTimeout(() => setToastError(""), 4000);
+    return () => window.clearTimeout(timer);
+  }, [toastError]);
+
   useEffect(() => {
     if (!modal) return;
 
@@ -268,11 +275,9 @@ const ColdLead = () => {
     };
 
     window.addEventListener("keydown", handleEscape);
-
     return () => window.removeEventListener("keydown", handleEscape);
   }, [modal, actionLoading]);
 
-  // FILTER LEADS
   const filteredLeads = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
     const now = new Date();
@@ -294,16 +299,15 @@ const ColdLead = () => {
 
       if (dateFilter !== "All Time") {
         const createdDate = new Date(lead.createdAt);
-        const difference = now.getTime() - createdDate.getTime();
-        const days = difference / (1000 * 60 * 60 * 24);
+        const days =
+          (now.getTime() - createdDate.getTime()) / (1000 * 60 * 60 * 24);
 
-        if (dateFilter === "Last 7 Days") {
-          matchesDate = days >= 0 && days <= 7;
-        } else if (dateFilter === "Last 30 Days") {
+        if (dateFilter === "Last 7 Days") matchesDate = days >= 0 && days <= 7;
+        else if (dateFilter === "Last 30 Days")
           matchesDate = days >= 0 && days <= 30;
-        } else if (dateFilter === "Last 90 Days") {
+        else if (dateFilter === "Last 90 Days")
           matchesDate = days >= 0 && days <= 90;
-        } else if (dateFilter === "This Year") {
+        else if (dateFilter === "This Year") {
           matchesDate = createdDate.getFullYear() === now.getFullYear();
         }
       }
@@ -331,14 +335,12 @@ const ColdLead = () => {
 
   const startIndex =
     filteredLeads.length === 0 ? 0 : (currentPage - 1) * pageSize + 1;
-
   const endIndex = Math.min(currentPage * pageSize, filteredLeads.length);
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(page, totalPages));
   }, [totalPages]);
 
-  // RESET FILTERS
   const resetFilters = () => {
     setSearchTerm("");
     setStatusFilter("All Status");
@@ -348,13 +350,11 @@ const ColdLead = () => {
     setSelectedIds([]);
   };
 
-  // SELECTION
   const toggleSelectAll = () => {
     setSelectedIds((previous) => {
       if (allCurrentPageSelected) {
         return previous.filter((id) => !currentPageIds.includes(id));
       }
-
       return [...new Set([...previous, ...currentPageIds])];
     });
   };
@@ -367,7 +367,6 @@ const ColdLead = () => {
     );
   };
 
-  // MODALS
   const openViewModal = (lead) => {
     setActiveLead(lead);
     setModal("view");
@@ -386,6 +385,7 @@ const ColdLead = () => {
 
   const openDeleteModal = (lead) => {
     setDeleteTarget(lead);
+    setFormError("");
     setModal("delete");
   };
 
@@ -396,17 +396,14 @@ const ColdLead = () => {
 
   const closeModal = () => {
     if (actionLoading) return;
-
     setModal(null);
     setDeleteTarget(null);
     setBulkDeleteOpen(false);
     setFormError("");
   };
 
-  // UPDATE LEAD THROUGH AXIOS
   const saveLead = async (event) => {
     event.preventDefault();
-
     if (!editForm) return;
 
     const name = editForm.name.trim();
@@ -456,16 +453,12 @@ const ColdLead = () => {
       }
 
       const updatedLead = normalizeLead(
-        response.data.data || {
-          ...editForm,
-          ...payload,
-        }
+        response.data.data || { ...editForm, ...payload }
       );
 
       setLeads((previous) =>
         previous.map((lead) => (lead.id === editForm.id ? updatedLead : lead))
       );
-
       setActiveLead(updatedLead);
       setModal(null);
       setEditForm(null);
@@ -478,7 +471,6 @@ const ColdLead = () => {
     }
   };
 
-  // DELETE SINGLE LEAD THROUGH AXIOS
   const confirmDelete = async () => {
     if (!deleteTarget) return;
 
@@ -491,11 +483,9 @@ const ColdLead = () => {
       setLeads((previous) =>
         previous.filter((lead) => lead.id !== deleteTarget.id)
       );
-
       setSelectedIds((previous) =>
         previous.filter((id) => id !== deleteTarget.id)
       );
-
       setDeleteTarget(null);
       setModal(null);
     } catch (error) {
@@ -506,7 +496,6 @@ const ColdLead = () => {
     }
   };
 
-  // BULK DELETE THROUGH AXIOS
   const confirmBulkDelete = async () => {
     if (selectedIds.length === 0) return;
 
@@ -515,17 +504,13 @@ const ColdLead = () => {
       setFormError("");
 
       await API.delete("/cold-leads/bulk", {
-        data: {
-          ids: selectedIds,
-        },
+        data: { ids: selectedIds },
       });
 
       const deletedIds = new Set(selectedIds);
-
       setLeads((previous) =>
         previous.filter((lead) => !deletedIds.has(lead.id))
       );
-
       setSelectedIds([]);
       setBulkDeleteOpen(false);
       setModal(null);
@@ -537,21 +522,15 @@ const ColdLead = () => {
     }
   };
 
-  // UPDATE STATUS THROUGH AXIOS
   const updateStatus = async (leadId, newStatus) => {
     const previousLead = leads.find((lead) => lead.id === leadId);
+    if (!previousLead || previousLead.status === newStatus) return;
 
-    if (!previousLead || previousLead.status === newStatus) {
-      return;
-    }
-
-    // Optimistic UI update
     setLeads((previous) =>
       previous.map((lead) =>
         lead.id === leadId ? { ...lead, status: newStatus } : lead
       )
     );
-
     setActiveLead((previous) =>
       previous?.id === leadId ? { ...previous, status: newStatus } : previous
     );
@@ -566,35 +545,29 @@ const ColdLead = () => {
       }
 
       const updatedLead = normalizeLead(response.data.data);
-
       setLeads((previous) =>
         previous.map((lead) => (lead.id === leadId ? updatedLead : lead))
       );
-
       setActiveLead((previous) =>
         previous?.id === leadId ? updatedLead : previous
       );
     } catch (error) {
       console.error("UPDATE LEAD STATUS:", error);
 
-      // Roll back if API fails
       setLeads((previous) =>
         previous.map((lead) =>
           lead.id === leadId ? { ...lead, status: previousLead.status } : lead
         )
       );
-
       setActiveLead((previous) =>
         previous?.id === leadId
           ? { ...previous, status: previousLead.status }
           : previous
       );
-
-      window.alert(getErrorMessage(error));
+      setToastError(getErrorMessage(error));
     }
   };
 
-  // PAGINATION
   const goToPage = (page) => {
     setCurrentPage(Math.max(1, Math.min(page, totalPages)));
   };
@@ -603,15 +576,10 @@ const ColdLead = () => {
     if (totalPages <= 5) {
       return Array.from({ length: totalPages }, (_, index) => index + 1);
     }
-
-    if (currentPage <= 3) {
-      return [1, 2, 3, "...", totalPages];
-    }
-
+    if (currentPage <= 3) return [1, 2, 3, "...", totalPages];
     if (currentPage >= totalPages - 2) {
       return [1, "...", totalPages - 2, totalPages - 1, totalPages];
     }
-
     return [
       1,
       "...",
@@ -634,12 +602,24 @@ const ColdLead = () => {
         <span className="ColdLead-breadcrumb-current">Cold Leads</span>
       </div>
 
+      {toastError && (
+        <div className="ColdLead-toast" role="alert">
+          <span>{toastError}</span>
+          <button
+            type="button"
+            onClick={() => setToastError("")}
+            aria-label="Dismiss error"
+          >
+            <ColdLeadIcon name="close" size={15} />
+          </button>
+        </div>
+      )}
+
       <section className="ColdLead-panel">
         {/* TOOLBAR */}
         <div className="ColdLead-toolbar">
           <div className="ColdLead-search">
-            <ColdLeadIcon name="search" size={19} />
-
+            <ColdLeadIcon name="search" size={18} />
             <input
               type="search"
               placeholder="Search name, email or phone..."
@@ -650,7 +630,6 @@ const ColdLead = () => {
               }}
               aria-label="Search leads"
             />
-
             {searchTerm && (
               <button
                 type="button"
@@ -688,14 +667,13 @@ const ColdLead = () => {
             aria-label="Filter by service"
           >
             <option>All Services</option>
-            {SERVICES.map((service) => (
+            {UNIQUE_SERVICES.map((service) => (
               <option key={service}>{service}</option>
             ))}
           </select>
 
           <div className="ColdLead-date-filter">
-            <ColdLeadIcon name="calendar" size={16} />
-
+            <ColdLeadIcon name="calendar" size={15} />
             <select
               value={dateFilter}
               onChange={(event) => {
@@ -717,11 +695,10 @@ const ColdLead = () => {
             className="ColdLead-reset-button"
             onClick={resetFilters}
           >
-            <ColdLeadIcon name="reset" size={15} />
+            <ColdLeadIcon name="reset" size={14} />
             <span>Reset</span>
           </button>
 
-          {/* Icon-only refresh button */}
           <button
             type="button"
             className="ColdLead-reset-button ColdLead-refresh-button"
@@ -730,16 +707,21 @@ const ColdLead = () => {
             title="Refresh leads"
             aria-label="Refresh leads"
           >
-            <ColdLeadIcon name="reset" size={15} />
+            <ColdLeadIcon name="reset" size={14} />
           </button>
         </div>
 
         {/* API ERROR */}
         {pageError && (
-          <div className="ColdLead-empty">
+          <div className="ColdLead-empty ColdLead-error-card">
+            <div className="ColdLead-empty-icon ColdLead-error-icon">
+              <ColdLeadIcon name="wifiOff" size={24} />
+            </div>
             <strong>Unable to load leads</strong>
             <span>{pageError}</span>
-
+            <p className="ColdLead-error-hint">
+              Make sure your backend server is running and reachable.
+            </p>
             <button
               type="button"
               className="ColdLead-empty-reset"
@@ -757,7 +739,6 @@ const ColdLead = () => {
               <strong>{selectedIds.length}</strong> lead
               {selectedIds.length !== 1 ? "s" : ""} selected
             </span>
-
             <button
               type="button"
               className="ColdLead-bulk-delete"
@@ -767,10 +748,9 @@ const ColdLead = () => {
                 setModal("bulk-delete");
               }}
             >
-              <ColdLeadIcon name="trash" size={15} />
+              <ColdLeadIcon name="trash" size={14} />
               Delete Selected
             </button>
-
             <button
               type="button"
               className="ColdLead-clear-selection"
@@ -801,7 +781,6 @@ const ColdLead = () => {
                       aria-label="Select all leads on this page"
                     />
                   </th>
-
                   <th className="ColdLead-number-column">#</th>
                   <th className="ColdLead-details-column">Lead Details</th>
                   <th className="ColdLead-contact-column">Contact</th>
@@ -827,15 +806,12 @@ const ColdLead = () => {
                   <tr>
                     <td colSpan="10" className="ColdLead-empty">
                       <div className="ColdLead-empty-icon">
-                        <ColdLeadIcon name="search" size={25} />
+                        <ColdLeadIcon name="search" size={24} />
                       </div>
-
                       <strong>No leads found</strong>
-
                       <span>
                         No matching records were found in your database.
                       </span>
-
                       <button
                         type="button"
                         onClick={resetFilters}
@@ -859,19 +835,18 @@ const ColdLead = () => {
                             aria-label={`Select ${lead.name}`}
                           />
                         </td>
-
                         <td className="ColdLead-number-column">
                           {(currentPage - 1) * pageSize + index + 1}
                         </td>
-
                         <td className="ColdLead-details-column">
                           <div className="ColdLead-person">
                             <div
-                              className={`ColdLead-avatar ColdLead-avatar-${index % 6}`}
+                              className={`ColdLead-avatar ColdLead-avatar-${
+                                index % 6
+                              }`}
                             >
                               {getInitials(lead.name)}
                             </div>
-
                             <span
                               className="ColdLead-person-name"
                               title={lead.name}
@@ -880,7 +855,6 @@ const ColdLead = () => {
                             </span>
                           </div>
                         </td>
-
                         <td className="ColdLead-contact-column">
                           <div className="ColdLead-contact">
                             <div
@@ -890,7 +864,6 @@ const ColdLead = () => {
                               <span className="ColdLead-contact-icon">✉</span>
                               <span>{lead.email || "—"}</span>
                             </div>
-
                             <div
                               className="ColdLead-contact-line"
                               title={lead.phone}
@@ -900,36 +873,39 @@ const ColdLead = () => {
                             </div>
                           </div>
                         </td>
-
                         <td className="ColdLead-service-column">
-                          <span className="ColdLead-service-badge">
+                          <span
+                            className="ColdLead-service-badge"
+                            title={lead.service}
+                          >
                             <span className="ColdLead-service-symbol">◎</span>
                             {lead.service}
                           </span>
                         </td>
-
                         <td className="ColdLead-event-column">
                           <div className="ColdLead-event-date">
                             <ColdLeadIcon name="calendar" size={13} />
                             <span>{formatDate(lead.eventDate)}</span>
                           </div>
                         </td>
-
                         <td className="ColdLead-source-column">
                           <span
-                            className={`ColdLead-source-badge ColdLead-source-${getSourceClass(lead.source)}`}
+                            className={`ColdLead-source-badge ColdLead-source-${getSourceClass(
+                              lead.source
+                            )}`}
                           >
                             <ColdLeadIcon
                               name={getSourceIcon(lead.source)}
-                              size={14}
+                              size={13}
                             />
                             {lead.source}
                           </span>
                         </td>
-
                         <td className="ColdLead-status-column">
                           <select
-                            className={`ColdLead-status-badge ColdLead-status-${STATUS_CLASS[lead.status] || "new"}`}
+                            className={`ColdLead-status-badge ColdLead-status-${
+                              STATUS_CLASS[lead.status] || "new"
+                            }`}
                             value={lead.status}
                             onChange={(event) =>
                               updateStatus(lead.id, event.target.value)
@@ -943,14 +919,12 @@ const ColdLead = () => {
                             ))}
                           </select>
                         </td>
-
                         <td className="ColdLead-created-column">
                           <div className="ColdLead-created">
                             <span>{created.date}</span>
                             <span>{created.time}</span>
                           </div>
                         </td>
-
                         <td className="ColdLead-action-column">
                           <div className="ColdLead-actions">
                             <button
@@ -960,9 +934,8 @@ const ColdLead = () => {
                               title="View lead"
                               aria-label={`View ${lead.name}`}
                             >
-                              <ColdLeadIcon name="eye" size={17} />
+                              <ColdLeadIcon name="eye" size={16} />
                             </button>
-
                             <button
                               type="button"
                               className="ColdLead-action-button ColdLead-call-button"
@@ -970,9 +943,8 @@ const ColdLead = () => {
                               title="Call lead"
                               aria-label={`Call ${lead.name}`}
                             >
-                              <ColdLeadIcon name="phone" size={16} />
+                              <ColdLeadIcon name="phone" size={15} />
                             </button>
-
                             <button
                               type="button"
                               className="ColdLead-action-button ColdLead-edit-button"
@@ -980,9 +952,8 @@ const ColdLead = () => {
                               title="Edit lead"
                               aria-label={`Edit ${lead.name}`}
                             >
-                              <ColdLeadIcon name="edit" size={16} />
+                              <ColdLeadIcon name="edit" size={15} />
                             </button>
-
                             <button
                               type="button"
                               className="ColdLead-action-button ColdLead-delete-button"
@@ -990,7 +961,7 @@ const ColdLead = () => {
                               title="Delete lead"
                               aria-label={`Delete ${lead.name}`}
                             >
-                              <ColdLeadIcon name="trash" size={16} />
+                              <ColdLeadIcon name="trash" size={15} />
                             </button>
                           </div>
                         </td>
@@ -1071,7 +1042,6 @@ const ColdLead = () => {
 
             <div className="ColdLead-footer-options">
               <label htmlFor="ColdLead-page-size">Rows per page</label>
-
               <select
                 id="ColdLead-page-size"
                 value={pageSize}
@@ -1109,14 +1079,13 @@ const ColdLead = () => {
                 <span className="ColdLead-modal-eyebrow">LEAD INFORMATION</span>
                 <h2 id="ColdLead-view-title">Lead Details</h2>
               </div>
-
               <button
                 type="button"
                 className="ColdLead-modal-close"
                 onClick={closeModal}
                 aria-label="Close dialog"
               >
-                <ColdLeadIcon name="close" size={19} />
+                <ColdLeadIcon name="close" size={18} />
               </button>
             </div>
 
@@ -1124,11 +1093,12 @@ const ColdLead = () => {
               <div className="ColdLead-avatar ColdLead-modal-avatar">
                 {getInitials(activeLead.name)}
               </div>
-
               <div>
                 <h3>{activeLead.name}</h3>
                 <span
-                  className={`ColdLead-status-badge ColdLead-status-${STATUS_CLASS[activeLead.status] || "new"}`}
+                  className={`ColdLead-status-badge ColdLead-status-${
+                    STATUS_CLASS[activeLead.status] || "new"
+                  }`}
                 >
                   {activeLead.status}
                 </span>
@@ -1140,32 +1110,26 @@ const ColdLead = () => {
                 <span>Email Address</span>
                 <strong>{activeLead.email || "—"}</strong>
               </div>
-
               <div className="ColdLead-detail-item">
                 <span>Phone Number</span>
                 <strong>{activeLead.phone}</strong>
               </div>
-
               <div className="ColdLead-detail-item">
                 <span>Photography Service</span>
                 <strong>{activeLead.service}</strong>
               </div>
-
               <div className="ColdLead-detail-item">
                 <span>Event Date</span>
                 <strong>{formatDate(activeLead.eventDate)}</strong>
               </div>
-
               <div className="ColdLead-detail-item">
                 <span>Lead Source</span>
                 <strong>{activeLead.source}</strong>
               </div>
-
               <div className="ColdLead-detail-item">
                 <span>Created At</span>
                 <strong>{formatCreatedAt(activeLead.createdAt).date}</strong>
               </div>
-
               <div className="ColdLead-detail-item ColdLead-detail-message">
                 <span>Message</span>
                 <p>{activeLead.message || "No message provided."}</p>
@@ -1180,7 +1144,6 @@ const ColdLead = () => {
               >
                 Close
               </button>
-
               <button
                 type="button"
                 className="ColdLead-primary-button"
@@ -1214,14 +1177,13 @@ const ColdLead = () => {
                 <span className="ColdLead-modal-eyebrow">LEAD MANAGEMENT</span>
                 <h2 id="ColdLead-edit-title">Edit Lead</h2>
               </div>
-
               <button
                 type="button"
                 className="ColdLead-modal-close"
                 onClick={closeModal}
                 aria-label="Close dialog"
               >
-                <ColdLeadIcon name="close" size={19} />
+                <ColdLeadIcon name="close" size={18} />
               </button>
             </div>
 
@@ -1279,7 +1241,7 @@ const ColdLead = () => {
                     setEditForm({ ...editForm, service: event.target.value })
                   }
                 >
-                  {[...new Set([...SERVICES, editForm.service])]
+                  {[...new Set([...UNIQUE_SERVICES, editForm.service])]
                     .filter(Boolean)
                     .map((service) => (
                       <option key={service} value={service}>
@@ -1360,7 +1322,6 @@ const ColdLead = () => {
               >
                 Cancel
               </button>
-
               <button
                 type="submit"
                 className="ColdLead-primary-button"
@@ -1392,25 +1353,22 @@ const ColdLead = () => {
                 <span className="ColdLead-modal-eyebrow">CONTACT LEAD</span>
                 <h2 id="ColdLead-call-title">Call Lead</h2>
               </div>
-
               <button
                 type="button"
                 className="ColdLead-modal-close"
                 onClick={closeModal}
                 aria-label="Close dialog"
               >
-                <ColdLeadIcon name="close" size={19} />
+                <ColdLeadIcon name="close" size={18} />
               </button>
             </div>
 
             <div className="ColdLead-call-content">
               <div className="ColdLead-call-icon">
-                <ColdLeadIcon name="phone" size={25} />
+                <ColdLeadIcon name="phone" size={24} />
               </div>
-
               <h3>{activeLead.name}</h3>
               <p>{activeLead.phone}</p>
-
               <a
                 className="ColdLead-primary-button ColdLead-real-call"
                 href={`tel:${phoneDigits(activeLead.phone)}`}
@@ -1418,7 +1376,6 @@ const ColdLead = () => {
                 <ColdLeadIcon name="phone" size={16} />
                 Call Now
               </a>
-
               <a
                 className="ColdLead-secondary-button ColdLead-real-call"
                 href={`https://wa.me/${phoneDigits(activeLead.phone)}`}
@@ -1450,21 +1407,17 @@ const ColdLead = () => {
             <div className="ColdLead-confirm-icon">
               <ColdLeadIcon name="trash" size={24} />
             </div>
-
             <h2 id="ColdLead-delete-title">Delete Lead?</h2>
-
             <p>
               Are you sure you want to delete{" "}
               <strong>{deleteTarget.name}</strong>? This action cannot be
               undone.
             </p>
-
             {formError && (
               <p className="ColdLead-form-error" role="alert">
                 {formError}
               </p>
             )}
-
             <div className="ColdLead-modal-footer">
               <button
                 type="button"
@@ -1474,7 +1427,6 @@ const ColdLead = () => {
               >
                 Cancel
               </button>
-
               <button
                 type="button"
                 className="ColdLead-danger-confirm"
@@ -1506,21 +1458,17 @@ const ColdLead = () => {
             <div className="ColdLead-confirm-icon">
               <ColdLeadIcon name="trash" size={24} />
             </div>
-
             <h2 id="ColdLead-bulk-delete-title">Delete Selected Leads?</h2>
-
             <p>
               You are about to delete <strong>{selectedIds.length}</strong>{" "}
               selected lead{selectedIds.length !== 1 ? "s" : ""}. This action
               cannot be undone.
             </p>
-
             {formError && (
               <p className="ColdLead-form-error" role="alert">
                 {formError}
               </p>
             )}
-
             <div className="ColdLead-modal-footer">
               <button
                 type="button"
@@ -1530,7 +1478,6 @@ const ColdLead = () => {
               >
                 Cancel
               </button>
-
               <button
                 type="button"
                 className="ColdLead-danger-confirm"

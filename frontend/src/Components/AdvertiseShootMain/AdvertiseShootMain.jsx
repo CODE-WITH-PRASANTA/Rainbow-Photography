@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
 import "./AdvertiseShootMain.css";
 
-import maternity1 from "../../assets/marriage-1.jpeg";
-import maternity2 from "../../assets/marriage-2.jpeg";
-import maternity3 from "../../assets/marriage-3.jpeg";
-import maternity4 from "../../assets/marriage-4.jpeg";
-import maternity5 from "../../assets/marriage-5.jpeg";
+import recep1 from "../../assets/recep-1.webp";
+import recep2 from "../../assets/recep-2.webp";
+import recep3 from "../../assets/recep-3.webp";
+import recep4 from "../../assets/recep-4.webp";
+import recep5 from "../../assets/recep-5.webp";
+import recep6 from "../../assets/recep-6.webp";
+import recep7 from "../../assets/recep-7.webp";
+import recep8 from "../../assets/recep-8.webp";
+import recep9 from "../../assets/recep-9.webp";
+import recep10 from "../../assets/recep-10.webp";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -13,7 +18,18 @@ const COMPANY = "rainbow photogrraphy";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
-const slides = [maternity1, maternity2, maternity3, maternity4, maternity5];
+const slides = [
+  { id: "recep-slide-1", src: recep1 },
+  { id: "recep-slide-2", src: recep2 },
+  { id: "recep-slide-3", src: recep3 },
+  { id: "recep-slide-4", src: recep4 },
+  { id: "recep-slide-5", src: recep5 },
+  { id: "recep-slide-6", src: recep6 },
+  { id: "recep-slide-7", src: recep7 },
+  { id: "recep-slide-8", src: recep8 },
+  { id: "recep-slide-9", src: recep9 },
+  { id: "recep-slide-10", src: recep10 },
+];
 
 const highlights = [
   "Grand couple entry & stage portraits",
@@ -55,7 +71,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
 
   /* Start entrance animation and preload slide images */
   useEffect(() => {
-    slides.forEach((src) => {
+    slides.forEach(({ src }) => {
       const image = new Image();
       image.src = src;
     });
@@ -169,9 +185,9 @@ const AdvertiseShootMain = ({ onSubmit }) => {
     >
       {/* Background slideshow */}
       <div className="advertise-shoot-main__slides" aria-hidden="true">
-        {slides.map((src, index) => (
+        {slides.map(({ id, src }, index) => (
           <div
-            key={src}
+            key={id}
             className={`advertise-shoot-main__slide ${
               index === active ? "advertise-shoot-main__slide--active" : ""
             }`}
@@ -520,10 +536,10 @@ const AdvertiseShootMain = ({ onSubmit }) => {
           </span>
 
           <div className="advertise-shoot-main__progress" role="tablist" aria-label="Choose photo">
-            {slides.map((src, index) => (
+            {slides.map(({ id }, index) => (
               <button
                 type="button"
-                key={src}
+                key={id}
                 role="tab"
                 aria-selected={index === active}
                 aria-label={`Show photo ${index + 1}`}

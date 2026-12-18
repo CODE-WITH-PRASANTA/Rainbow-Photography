@@ -45,38 +45,47 @@ const BASE_ORIGIN = (() => {
 })();
 
 const CATEGORY_OPTIONS = {
-  "Maternity Shoot": [
-    "Engagement",
-    "Mehendi",
-    "Haldi",
-    "Marriage",
-    "Reception",
+  "Bridal Photoshoot": [
+    "Bridal Portraits",
+    "Getting Ready",
+    "Lehenga & Details",
+    "Jewellery & Makeup",
+    "Solo & Family",
   ],
-  "Birthday Special": [
-    "Cake Smash",
-    "Kids Party",
-    "Themed Decor",
-    "Family Moments",
-  ],
-  "Baby Shoot": [
-    "Newborn",
-    "Sitter (6-9M)",
-    "Themes & Props",
-    "Family Cuddles",
-  ],
-  "Advertise Shoot": [
-    "Product & Packshot",
-    "Fashion & Lookbook",
-    "Brand Commercial",
-    "Editorial & Print",
-    "Corporate & Lifestyle",
-  ],
-  "Pre Wedding and Post Wedding Shoot": [
+  "Pre-wedding & Post wedding Shoot": [
     "Pre-Wedding",
     "Post-Wedding",
     "Destinations",
     "Sunset & Candids",
     "Heritage & Royal",
+  ],
+  "Engagement Shoot": [
+    "Ring Ceremony",
+    "Couple Portraits",
+    "Stage & Decor",
+    "Candid Moments",
+    "Family & Friends",
+  ],
+  "Wedding Shoot": [
+    "Baraat & Entry",
+    "Varmala",
+    "Pheras & Rituals",
+    "Couple Portraits",
+    "Vidaai & Family",
+  ],
+  "Haldi & Mehendi": [
+    "Haldi Ceremony",
+    "Mehendi Art",
+    "Floral & Decor",
+    "Candid Fun",
+    "Dance & Music",
+  ],
+  "Reception": [
+    "Couple Entry",
+    "Stage Portraits",
+    "Toast & Cake",
+    "Dance & Party",
+    "Family & Guests",
   ],
 };
 
@@ -99,6 +108,99 @@ const getImageUrl = (image) => {
   // Prepend base server origin without double slashes
   const cleanPath = image.replace(/^\/+/, "");
   return BASE_ORIGIN ? `${BASE_ORIGIN}/${cleanPath}` : `/${cleanPath}`;
+};
+
+// ========================================
+// PREMIUM DROPDOWN COMPONENT
+// ========================================
+
+const PremiumSelect = ({
+  id,
+  value,
+  placeholder,
+  options,
+  onChange,
+  ariaLabel,
+}) => {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleOutsideClick = (event) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div className="Gallary-select-wrap" ref={wrapperRef}>
+      <button
+        id={id}
+        type="button"
+        className={`Gallary-select-trigger ${open ? "is-open" : ""}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={ariaLabel}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <span
+          className={`Gallary-select-value ${!value ? "is-placeholder" : ""}`}
+        >
+          {value && <span className="Gallary-select-dot" />}
+          <span>{value || placeholder}</span>
+        </span>
+        <ChevronDown size={18} className="Gallary-select-chevron" />
+      </button>
+
+      {open && (
+        <div className="Gallary-select-menu" role="listbox" aria-labelledby={id}>
+          {options.map((option) => {
+            const isSelected = option === value;
+            return (
+              <button
+                key={option}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                className={`Gallary-select-option ${
+                  isSelected ? "is-selected" : ""
+                }`}
+                onClick={() => {
+                  onChange(option);
+                  setOpen(false);
+                }}
+              >
+                <span className="Gallary-select-option-left">
+                  <span className="Gallary-select-option-dot" />
+                  <span>{option}</span>
+                </span>
+                {isSelected && (
+                  <Check size={16} className="Gallary-select-check" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 };
 
 // ========================================
@@ -493,7 +595,6 @@ const Gallary = () => {
 
   return (
     <main className="Gallary-page">
-
       {/* HEADER */}
       <header className="Gallary-heading">
         <div className="Gallary-heading-left">
@@ -541,7 +642,6 @@ const Gallary = () => {
 
       {/* CONTENT */}
       <div className="Gallary-content-grid">
-
         {/* FORM */}
         <section className="Gallary-card Gallary-form-card">
           <div className="Gallary-card-heading">
@@ -557,7 +657,6 @@ const Gallary = () => {
           </div>
 
           <form className="Gallary-form" onSubmit={handleSubmit}>
-
             {/* TITLE */}
             <div className="Gallary-field">
               <label htmlFor="Gallary-title-input">
@@ -585,32 +684,18 @@ const Gallary = () => {
               <label htmlFor="Gallary-category-select">
                 Category <span className="Gallary-required">*</span>
               </label>
-              <div className="Gallary-select-wrap">
-                <select
-                  id="Gallary-category-select"
-                  className="Gallary-input Gallary-select"
-                  value={form.category}
-                  onChange={(event) =>
-                    handleCategoryChange(event.target.value)
-                  }
-                  required
-                >
-                  <option value="">Select shoot category</option>
-                  {Object.keys(CATEGORY_OPTIONS).map((category) => (
-                    <option key={category} value={category}>
-                      {category}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  size={18}
-                  className="Gallary-select-chevron"
-                />
-              </div>
+              <PremiumSelect
+                id="Gallary-category-select"
+                value={form.category}
+                placeholder="Select shoot category"
+                options={Object.keys(CATEGORY_OPTIONS)}
+                onChange={handleCategoryChange}
+                ariaLabel="Select shoot category"
+              />
             </div>
 
             {/* SUBCATEGORY */}
-            {form.category && (
+            {form.category && CATEGORY_OPTIONS[form.category] && (
               <div className="Gallary-field Gallary-subcategory-field">
                 <div className="Gallary-subcategory-label-row">
                   <label htmlFor="Gallary-subcategory-select">
@@ -621,44 +706,39 @@ const Gallary = () => {
                   </span>
                 </div>
 
-                <div className="Gallary-select-wrap">
-                  <select
-                    id="Gallary-subcategory-select"
-                    className="Gallary-input Gallary-select"
-                    value={form.subCategory}
-                    onChange={(event) =>
-                      setForm((previous) => ({
-                        ...previous,
-                        subCategory: event.target.value,
-                      }))
-                    }
-                    required
-                  >
-                    <option value="">Select sub category</option>
-                    {CATEGORY_OPTIONS[form.category].map((subCategory) => (
-                      <option key={subCategory} value={subCategory}>
-                        {subCategory}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    size={18}
-                    className="Gallary-select-chevron"
-                  />
-                </div>
+                <PremiumSelect
+                  id="Gallary-subcategory-select"
+                  value={form.subCategory}
+                  placeholder="Select sub category"
+                  options={CATEGORY_OPTIONS[form.category]}
+                  onChange={(subCategory) =>
+                    setForm((previous) => ({
+                      ...previous,
+                      subCategory,
+                    }))
+                  }
+                  ariaLabel="Select sub category"
+                />
 
                 <div className="Gallary-subcategory-chips">
                   {CATEGORY_OPTIONS[form.category].map((subCategory) => (
-                    <span
+                    <button
                       key={subCategory}
+                      type="button"
                       className={
                         form.subCategory === subCategory
                           ? "Gallary-subcategory-chip Gallary-subcategory-chip-active"
                           : "Gallary-subcategory-chip"
                       }
+                      onClick={() =>
+                        setForm((previous) => ({
+                          ...previous,
+                          subCategory,
+                        }))
+                      }
                     >
                       {subCategory}
-                    </span>
+                    </button>
                   ))}
                 </div>
               </div>

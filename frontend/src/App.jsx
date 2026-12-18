@@ -31,6 +31,7 @@ import BirthdaySpecial from "./Pages/BirthdaySpecial/BirthdaySpecial";
 import BabyShoot from "./Pages/BabyShoot/BabyShoot";
 import AdvertiseShoot from "./Pages/AdvertiseShoot/AdvertiseShoot";
 import PreAndPostWeeding from "./Pages/PreAndPostWeeding/PreAndPostWeeding";
+import BridalShoot from "./Pages/BridalShoot/BridalShoot";
 
 // ---------- Scroll To Top ----------
 const ScrollToTop = () => {
@@ -91,6 +92,7 @@ function App() {
         
         <Route path="/service/advertise" element={<AdvertiseShoot />} />
         <Route path="/service/wedding" element={<PreAndPostWeeding />} />
+        <Route path="/service/bridal" element={<BridalShoot/>} />
       </Routes>
 
       {/* Common Footer Sections */}

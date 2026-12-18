@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
 import "./BabyShootMain.css";
 
-import maternity1 from "../../assets/baby-1.jpeg";
-import maternity2 from "../../assets/baby-2.jpeg";
-import maternity3 from "../../assets/baby-3.jpeg";
-import maternity4 from "../../assets/baby-4.jpeg";
-import maternity5 from "../../assets/baby-5.jpeg";
+import haldi1 from "../../assets/haladi-1.webp";
+import haldi2 from "../../assets/haladi-2.webp";
+import haldi3 from "../../assets/haladi-3.webp";
+import haldi4 from "../../assets/haladi-4.webp";
+import haldi5 from "../../assets/haladi-5.webp";
+import haldi6 from "../../assets/haladi-6.webp";
+import haldi7 from "../../assets/haladi-7.webp";
+import haldi8 from "../../assets/haladi-8.webp";
+import haldi9 from "../../assets/haladi-9.webp";
+import haldi10 from "../../assets/haladi-10.webp";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -13,7 +18,18 @@ const COMPANY = "rainbow photogrraphy";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
-const slides = [maternity1, maternity2, maternity3, maternity4, maternity5];
+const slides = [
+  { id: "haldi-slide-1", src: haldi1 },
+  { id: "haldi-slide-2", src: haldi2 },
+  { id: "haldi-slide-3", src: haldi3 },
+  { id: "haldi-slide-4", src: haldi4 },
+  { id: "haldi-slide-5", src: haldi5 },
+  { id: "haldi-slide-6", src: haldi6 },
+  { id: "haldi-slide-7", src: haldi7 },
+  { id: "haldi-slide-8", src: haldi8 },
+  { id: "haldi-slide-9", src: haldi9 },
+  { id: "haldi-slide-10", src: haldi10 },
+];
 
 const highlights = [
   "Vibrant Haldi & Mehendi coverage",
@@ -55,7 +71,7 @@ const BabyShootMain = ({ onSubmit }) => {
 
   /* Start entrance animation and preload slide images */
   useEffect(() => {
-    slides.forEach((src) => {
+    slides.forEach(({ src }) => {
       const image = new Image();
       image.src = src;
     });
@@ -169,9 +185,9 @@ const BabyShootMain = ({ onSubmit }) => {
     >
       {/* Background slideshow */}
       <div className="baby-shoot-main__slides" aria-hidden="true">
-        {slides.map((src, index) => (
+        {slides.map(({ id, src }, index) => (
           <div
-            key={src}
+            key={id}
             className={`baby-shoot-main__slide ${
               index === active ? "baby-shoot-main__slide--active" : ""
             }`}
@@ -521,10 +537,10 @@ const BabyShootMain = ({ onSubmit }) => {
           </span>
 
           <div className="baby-shoot-main__progress" role="tablist" aria-label="Choose photo">
-            {slides.map((src, index) => (
+            {slides.map(({ id }, index) => (
               <button
                 type="button"
-                key={src}
+                key={id}
                 role="tab"
                 aria-selected={index === active}
                 aria-label={`Show photo ${index + 1}`}

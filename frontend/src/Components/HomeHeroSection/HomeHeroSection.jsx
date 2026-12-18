@@ -63,7 +63,7 @@ const SLIDES = [
   },
   {
     id: 5,
-    image: heroImage7,
+    image: heroImage8,
     title: "Mehendi Photography",
     description:
       "Preserve intricate henna artistry, vibrant colours, music, and candid laughter from one of the most lively chapters of your wedding.",

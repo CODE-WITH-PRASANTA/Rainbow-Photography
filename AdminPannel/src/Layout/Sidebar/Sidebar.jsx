@@ -1,10 +1,8 @@
-
 import React from "react";
 import { NavLink } from "react-router-dom";
 import {
   FiGrid,
   FiImage,
-  FiPackage,
   FiUsers,
   FiClipboard,
   FiX,
@@ -29,12 +27,11 @@ const menuItems = [
     description: "Photo collection",
   },
   {
-    text: "TeamMember",
+    text: "Team Member",
     path: "/team-member",
     icon: FiUsers,
     description: "Member details",
   },
-  
   {
     text: "Cold Lead",
     path: "/cold-lead",
@@ -51,7 +48,7 @@ const menuItems = [
     text: "Testimonial",
     path: "/testimonial",
     icon: FiMessageSquare,
-    description: "Client requests",
+    description: "Client feedback",
   },
 ];
 
@@ -69,21 +66,19 @@ const Sidebar = ({
       className={`rp-sidebar ${
         isCollapsed ? "rp-sidebar--collapsed" : ""
       } ${isMobileOpen ? "rp-sidebar--mobile-open" : ""}`}
-      aria-label="Rainbow Photogrraphy navigation"
+      aria-label="Rainbow Photography navigation"
     >
       {/* Brand */}
       <div className="rp-brand">
         <div className="rp-brand__logo">
-          <FiCamera size={25} strokeWidth={1.7} />
+          <FiCamera size={22} strokeWidth={1.8} />
           <span className="rp-brand__sparkle">✦</span>
         </div>
 
         {(!isCollapsed || isMobileOpen) && (
           <div className="rp-brand__content">
             <h2>Rainbow</h2>
-            <span className="rp-brand__subtitle">
-              PHOTOGRAPHY
-            </span>
+            <span className="rp-brand__subtitle">PHOTOGRAPHY</span>
           </div>
         )}
 
@@ -94,12 +89,12 @@ const Sidebar = ({
             onClick={onClose}
             aria-label="Close sidebar"
           >
-            <FiX size={21} />
+            <FiX size={20} />
           </button>
         )}
       </div>
 
-      {/* Profile / business identity */}
+      {/* Studio Card */}
       {(!isCollapsed || isMobileOpen) && (
         <div className="rp-business-card">
           <div className="rp-business-card__image">
@@ -119,7 +114,7 @@ const Sidebar = ({
         </div>
       )}
 
-      {/* Navigation */}
+      {/* Section Label */}
       <div className="rp-section-heading">
         {(!isCollapsed || isMobileOpen) && (
           <>
@@ -129,6 +124,7 @@ const Sidebar = ({
         )}
       </div>
 
+      {/* Navigation */}
       <nav className="rp-nav">
         {menuItems.map((item, index) => {
           const Icon = item.icon;
@@ -139,27 +135,19 @@ const Sidebar = ({
               to={item.path}
               end={item.path === "/"}
               onClick={handleNavClick}
-              title={
-                isCollapsed && !isMobileOpen
-                  ? item.text
-                  : undefined
-              }
+              title={isCollapsed && !isMobileOpen ? item.text : undefined}
               className={({ isActive }) =>
-                `rp-nav__link ${
-                  isActive ? "rp-nav__link--active" : ""
-                }`
+                `rp-nav__link ${isActive ? "rp-nav__link--active" : ""}`
               }
             >
               <span className="rp-nav__icon">
-                <Icon size={20} strokeWidth={1.8} />
+                <Icon size={18} strokeWidth={1.9} />
               </span>
 
               {(!isCollapsed || isMobileOpen) && (
                 <>
                   <span className="rp-nav__details">
-                    <span className="rp-nav__title">
-                      {item.text}
-                    </span>
+                    <span className="rp-nav__title">{item.text}</span>
                     <span className="rp-nav__description">
                       {item.description}
                     </span>
@@ -167,7 +155,7 @@ const Sidebar = ({
 
                   <span className="rp-nav__arrow">
                     {index === 0 ? (
-                      <FiArrowUpRight size={16} />
+                      <FiArrowUpRight size={15} />
                     ) : (
                       <span className="rp-nav__dot" />
                     )}
@@ -178,32 +166,6 @@ const Sidebar = ({
           );
         })}
       </nav>
-
-      {/* Photography inspiration card */}
-      {(!isCollapsed || isMobileOpen) && (
-        <div className="rp-inspiration">
-          <img
-            className="rp-inspiration__image"
-            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=85"
-            alt="Beautiful landscape photography"
-            loading="lazy"
-          />
-
-          <div className="rp-inspiration__overlay" />
-
-          <div className="rp-inspiration__content">
-            <span className="rp-inspiration__label">
-              THE ART OF
-            </span>
-            <h3>Capturing Moments.</h3>
-            <p>Every frame tells a story.</p>
-          </div>
-
-          <div className="rp-inspiration__icon">
-            <FiCamera size={19} />
-          </div>
-        </div>
-      )}
 
       {/* Footer */}
       {(!isCollapsed || isMobileOpen) && (

@@ -4,6 +4,7 @@ import "./Navbar.css";
 import logo from "../../assets/logo-bg.png";
 
 const serviceItems = [
+  { name: "Bridal Photoshoot", path: "/service/bridal" },
    { name: "Pre-wedding & Post wedding Shoot", path: "/service/wedding" },
   { name: "Engagement Shoot", path: "/service/maternity" },
   { name: "Wedding Shoot", path: "/service/birthday" },

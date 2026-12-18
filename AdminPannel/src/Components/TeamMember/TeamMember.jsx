@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import API, { IMG_URL } from "../../api/axios";
 import "./TeamMember.css";
+
 const ITEMS_PER_PAGE = 6;
 const emptyForm = {
   name: "",
@@ -14,8 +15,8 @@ const emptyForm = {
   email: "",
   phone: "",
 };
+
 const TeamMember = () => {
-  // ========================= STATE =========================
   const [members, setMembers] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
@@ -30,10 +31,11 @@ const TeamMember = () => {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [statusUpdatingId, setStatusUpdatingId] = useState(null);
+
   const fileInputRef = useRef(null);
   const noticeTimer = useRef(null);
   const previewRef = useRef("");
-  // ========================= NOTIFICATIONS =========================
+
   const notify = useCallback((message, type = "success") => {
     clearTimeout(noticeTimer.current);
     setNotice({ message, type });
@@ -41,6 +43,7 @@ const TeamMember = () => {
       setNotice(null);
     }, 3500);
   }, []);
+
   useEffect(() => {
     return () => {
       clearTimeout(noticeTimer.current);
@@ -49,7 +52,7 @@ const TeamMember = () => {
       }
     };
   }, []);
-  // ========================= PHOTO URL =========================
+
   const getPhotoUrl = useCallback((photo) => {
     if (!photo) return "";
     if (/^(https?:|blob:|data:)/i.test(photo)) {
@@ -57,6 +60,7 @@ const TeamMember = () => {
     }
     return `${IMG_URL}${photo.startsWith("/") ? "" : "/"}${photo}`;
   }, []);
+
   const clearPreview = () => {
     if (previewRef.current.startsWith("blob:")) {
       URL.revokeObjectURL(previewRef.current);
@@ -64,7 +68,7 @@ const TeamMember = () => {
     previewRef.current = "";
     setPhotoPreview("");
   };
-  // ========================= FETCH MEMBERS =========================
+
   const fetchMembers = useCallback(async (showLoader = true) => {
     try {
       if (showLoader) setLoading(true);
@@ -86,17 +90,19 @@ const TeamMember = () => {
       if (showLoader) setLoading(false);
     }
   }, [notify]);
+
   useEffect(() => {
     fetchMembers();
     return () => clearTimeout(noticeTimer.current);
   }, [fetchMembers]);
-  // ========================= FORM HELPERS =========================
+
   const updateField = (field, value) => {
     setForm((previous) => ({
       ...previous,
       [field]: value,
     }));
   };
+
   const resetForm = () => {
     setForm(emptyForm);
     setEditingId(null);
@@ -106,26 +112,18 @@ const TeamMember = () => {
       fileInputRef.current.value = "";
     }
   };
-  // ========================= PHOTO SELECTION =========================
+
   const readPhoto = (file) => {
     if (!file) return;
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
     if (!allowedTypes.includes(file.type)) {
       notify("Please upload a JPG, PNG, or WebP image.", "error");
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
       notify("Photo size must not exceed 5 MB.", "error");
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
     clearPreview();
@@ -134,6 +132,7 @@ const TeamMember = () => {
     setPhotoFile(file);
     setPhotoPreview(preview);
   };
+
   const removePhotoSelection = () => {
     setPhotoFile(null);
     clearPreview();
@@ -141,14 +140,16 @@ const TeamMember = () => {
       fileInputRef.current.value = "";
     }
   };
-  // ========================= ADD / UPDATE MEMBER =========================
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (saving) return;
+
     const name = form.name.trim();
     const designation = form.designation.trim();
     const email = form.email.trim().toLowerCase();
     const phone = form.phone.trim();
+
     if (!name || !designation || !email || !phone) {
       notify("Please complete all required fields.", "error");
       return;
@@ -161,15 +162,16 @@ const TeamMember = () => {
       notify("Please enter a valid phone number.", "error");
       return;
     }
+
     const duplicateEmail = members.some(
       (member) =>
-        member.email?.toLowerCase() === email &&
-        member._id !== editingId
+        member.email?.toLowerCase() === email && member._id !== editingId
     );
     if (duplicateEmail) {
       notify("This email address already exists.", "error");
       return;
     }
+
     try {
       setSaving(true);
       const formData = new FormData();
@@ -177,17 +179,19 @@ const TeamMember = () => {
       formData.append("designation", designation);
       formData.append("email", email);
       formData.append("phone", phone);
-      // Send the actual file, not a Base64 preview.
       if (photoFile) {
         formData.append("photo", photoFile);
       }
+
       const response = editingId
         ? await API.put(`/team-members/${editingId}`, formData)
         : await API.post("/team-members", formData);
+
       const savedMember = response.data?.data;
       if (!savedMember?._id) {
         throw new Error("The API did not return the saved team member.");
       }
+
       if (editingId) {
         setMembers((previous) =>
           previous.map((member) =>
@@ -215,7 +219,7 @@ const TeamMember = () => {
       setSaving(false);
     }
   };
-  // ========================= EDIT MEMBER =========================
+
   const handleEdit = (member) => {
     setForm({
       name: member.name || "",
@@ -234,12 +238,9 @@ const TeamMember = () => {
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  // ========================= DELETE MEMBER =========================
+
   const confirmDelete = async () => {
     if (!deleteTarget || deleting) return;
     try {
@@ -249,61 +250,53 @@ const TeamMember = () => {
       setMembers((previous) =>
         previous.filter((member) => member._id !== deletedId)
       );
-      if (editingId === deletedId) {
-        resetForm();
-      }
+      if (editingId === deletedId) resetForm();
       setDeleteTarget(null);
       notify("Team member deleted successfully.");
     } catch (error) {
       console.error("Delete team member:", error);
       notify(
-        error.response?.data?.message ||
-          "Unable to delete team member.",
+        error.response?.data?.message || "Unable to delete team member.",
         "error"
       );
     } finally {
       setDeleting(false);
     }
   };
-  // ========================= STATUS UPDATE =========================
+
   const toggleStatus = async (id) => {
     if (statusUpdatingId) return;
     const selected = members.find((member) => member._id === id);
     if (!selected) return;
-    const nextStatus =
-      selected.status === "Active" ? "Inactive" : "Active";
+    const nextStatus = selected.status === "Active" ? "Inactive" : "Active";
+
     try {
       setStatusUpdatingId(id);
-      const response = await API.patch(
-        `/team-members/${id}/status`,
-        { status: nextStatus }
-      );
+      const response = await API.patch(`/team-members/${id}/status`, {
+        status: nextStatus,
+      });
       const updatedMember = response.data?.data;
       if (!updatedMember?._id) {
         throw new Error("The API did not return the updated member.");
       }
       setMembers((previous) =>
-        previous.map((member) =>
-          member._id === id ? updatedMember : member
-        )
+        previous.map((member) => (member._id === id ? updatedMember : member))
       );
       notify(`${selected.name} marked ${nextStatus.toLowerCase()}.`);
     } catch (error) {
       console.error("Update member status:", error);
       notify(
-        error.response?.data?.message ||
-          "Unable to update member status.",
+        error.response?.data?.message || "Unable to update member status.",
         "error"
       );
     } finally {
       setStatusUpdatingId(null);
     }
   };
-  // ========================= COUNTS / SEARCH / FILTER =========================
-  const activeCount = members.filter(
-    (member) => member.status === "Active"
-  ).length;
+
+  const activeCount = members.filter((m) => m.status === "Active").length;
   const inactiveCount = members.length - activeCount;
+
   const filteredMembers = useMemo(() => {
     const query = search.trim().toLowerCase();
     return members.filter((member) => {
@@ -317,12 +310,11 @@ const TeamMember = () => {
           member.email,
           member.phone,
           member.status,
-        ].some((value) =>
-          String(value || "").toLowerCase().includes(query)
-        );
+        ].some((value) => String(value || "").toLowerCase().includes(query));
       return matchesStatus && matchesSearch;
     });
   }, [members, search, activeFilter]);
+
   const totalPages = Math.max(
     1,
     Math.ceil(filteredMembers.length / ITEMS_PER_PAGE)
@@ -333,22 +325,22 @@ const TeamMember = () => {
     startIndex,
     startIndex + ITEMS_PER_PAGE
   );
+
   useEffect(() => {
     setCurrentPage(1);
   }, [search, activeFilter]);
+
   useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages);
-    }
+    if (currentPage > totalPages) setCurrentPage(totalPages);
   }, [currentPage, totalPages]);
-  // ========================= REFRESH =========================
+
   const refreshMembers = () => {
     setSearch("");
     setActiveFilter("All");
     setCurrentPage(1);
     fetchMembers();
   };
-  // ========================= CSV EXPORT =========================
+
   const exportCSV = () => {
     const escapeCSV = (value) =>
       `"${String(value ?? "").replace(/"/g, '""')}"`;
@@ -363,8 +355,7 @@ const TeamMember = () => {
       ]),
     ];
     const csv =
-      "\uFEFF" +
-      rows.map((row) => row.map(escapeCSV).join(",")).join("\r\n");
+      "\uFEFF" + rows.map((row) => row.map(escapeCSV).join(",")).join("\r\n");
     const url = URL.createObjectURL(
       new Blob([csv], { type: "text/csv;charset=utf-8;" })
     );
@@ -377,7 +368,7 @@ const TeamMember = () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("Team members exported successfully.");
   };
-  // ========================= INITIALS =========================
+
   const initials = (name = "") =>
     name
       .trim()
@@ -386,7 +377,7 @@ const TeamMember = () => {
       .map((word) => word[0])
       .join("")
       .toUpperCase();
-  // ========================= RENDER =========================
+
   return (
     <div className="TeamMember">
       {notice && (
@@ -407,18 +398,17 @@ const TeamMember = () => {
           </button>
         </div>
       )}
+
       <div className="TeamMember-layout">
-        {/* ================= ADD / EDIT FORM ================= */}
         <aside className="TeamMember-formCard">
           <div className="TeamMember-formHeading">
             <div className="TeamMember-headingIcon">♟</div>
             <div>
-              <h2>
-                {editingId ? "Edit Team Member" : "Add New Team Member"}
-              </h2>
+              <h2>{editingId ? "Edit Team Member" : "Add New Team Member"}</h2>
               <p>Manage your team details</p>
             </div>
           </div>
+
           <form className="TeamMember-form" onSubmit={handleSubmit}>
             <div className="TeamMember-field">
               <label htmlFor="TeamMember-name">
@@ -438,6 +428,7 @@ const TeamMember = () => {
                 />
               </div>
             </div>
+
             <div className="TeamMember-field">
               <label htmlFor="TeamMember-designation">
                 Designation <span>*</span>
@@ -447,16 +438,15 @@ const TeamMember = () => {
                 <input
                   id="TeamMember-designation"
                   type="text"
-                  placeholder="e.g. Teacher, Admin"
+                  placeholder="e.g. Photographer, Editor"
                   value={form.designation}
-                  onChange={(e) =>
-                    updateField("designation", e.target.value)
-                  }
+                  onChange={(e) => updateField("designation", e.target.value)}
                   maxLength={80}
                   required
                 />
               </div>
             </div>
+
             <div className="TeamMember-field">
               <label htmlFor="TeamMember-email">
                 Email <span>*</span>
@@ -475,6 +465,7 @@ const TeamMember = () => {
                 />
               </div>
             </div>
+
             <div className="TeamMember-field">
               <label htmlFor="TeamMember-phone">
                 Phone <span>*</span>
@@ -493,6 +484,7 @@ const TeamMember = () => {
                 />
               </div>
             </div>
+
             <div className="TeamMember-field">
               <label htmlFor="TeamMember-photo">
                 Upload Photo <small>(Optional)</small>
@@ -526,9 +518,7 @@ const TeamMember = () => {
                 ) : (
                   <span className="TeamMember-uploadIcon">⇧</span>
                 )}
-                <strong>
-                  {photoPreview ? "Change photo" : "Click to upload"}
-                </strong>
+                <strong>{photoPreview ? "Change photo" : "Click to upload"}</strong>
                 {!photoPreview && <span>or drag and drop</span>}
                 <small>PNG, JPG, JPEG, WebP (Max 5MB)</small>
               </button>
@@ -542,6 +532,7 @@ const TeamMember = () => {
                 </button>
               )}
             </div>
+
             <div className="TeamMember-formActions">
               <button
                 type="submit"
@@ -567,12 +558,13 @@ const TeamMember = () => {
               )}
             </div>
           </form>
+
           <div className="TeamMember-formNote">
             <span>✦</span>
             Keep your team information accurate and up to date.
           </div>
         </aside>
-        {/* ================= TEAM MEMBERS TABLE ================= */}
+
         <main className="TeamMember-mainCard">
           <div className="TeamMember-topHeader">
             <div className="TeamMember-titleGroup">
@@ -582,6 +574,7 @@ const TeamMember = () => {
                 <p>Manage your team members</p>
               </div>
             </div>
+
             <div className="TeamMember-searchWrap">
               <span>⌕</span>
               <input
@@ -602,6 +595,7 @@ const TeamMember = () => {
               )}
             </div>
           </div>
+
           <div className="TeamMember-toolbar">
             <div
               className="TeamMember-tabs"
@@ -627,6 +621,7 @@ const TeamMember = () => {
                 </button>
               ))}
             </div>
+
             <div className="TeamMember-toolbarActions">
               <button
                 type="button"
@@ -647,6 +642,7 @@ const TeamMember = () => {
               </button>
             </div>
           </div>
+
           <div className="TeamMember-tableWrap">
             <table className="TeamMember-table">
               <thead>
@@ -706,12 +702,8 @@ const TeamMember = () => {
                         <td className="TeamMember-mutedCell">
                           {member.designation}
                         </td>
-                        <td className="TeamMember-emailCell">
-                          {member.email}
-                        </td>
-                        <td className="TeamMember-phoneCell">
-                          {member.phone}
-                        </td>
+                        <td className="TeamMember-emailCell">{member.email}</td>
+                        <td className="TeamMember-phoneCell">{member.phone}</td>
                         <td>
                           <button
                             type="button"
@@ -764,10 +756,7 @@ const TeamMember = () => {
                             <p>
                               Try another search or choose a different status.
                             </p>
-                            <button
-                              type="button"
-                              onClick={refreshMembers}
-                            >
+                            <button type="button" onClick={refreshMembers}>
                               Clear filters
                             </button>
                           </div>
@@ -779,15 +768,13 @@ const TeamMember = () => {
               </tbody>
             </table>
           </div>
+
           <div className="TeamMember-pagination">
             <p>
               Showing{" "}
               <strong>
                 {filteredMembers.length ? startIndex + 1 : 0}–
-                {Math.min(
-                  startIndex + ITEMS_PER_PAGE,
-                  filteredMembers.length
-                )}
+                {Math.min(startIndex + ITEMS_PER_PAGE, filteredMembers.length)}
               </strong>{" "}
               of <strong>{filteredMembers.length}</strong> team members
             </p>
@@ -799,23 +786,22 @@ const TeamMember = () => {
               >
                 ‹ <span>Previous</span>
               </button>
-              {Array.from(
-                { length: totalPages },
-                (_, index) => index + 1
-              ).map((page) => (
-                <button
-                  type="button"
-                  key={page}
-                  className={`TeamMember-pageNumber ${
-                    safePage === page ? "is-active" : ""
-                  }`}
-                  onClick={() => setCurrentPage(page)}
-                  aria-label={`Page ${page}`}
-                  aria-current={safePage === page ? "page" : undefined}
-                >
-                  {page}
-                </button>
-              ))}
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                (page) => (
+                  <button
+                    type="button"
+                    key={page}
+                    className={`TeamMember-pageNumber ${
+                      safePage === page ? "is-active" : ""
+                    }`}
+                    onClick={() => setCurrentPage(page)}
+                    aria-label={`Page ${page}`}
+                    aria-current={safePage === page ? "page" : undefined}
+                  >
+                    {page}
+                  </button>
+                )
+              )}
               <button
                 type="button"
                 disabled={safePage === totalPages}
@@ -825,6 +811,7 @@ const TeamMember = () => {
               </button>
             </div>
           </div>
+
           <div className="TeamMember-bottomActions">
             <span>
               <span className="TeamMember-liveDot" />
@@ -836,7 +823,7 @@ const TeamMember = () => {
           </div>
         </main>
       </div>
-      {/* ================= DELETE CONFIRMATION ================= */}
+
       {deleteTarget && (
         <div
           className="TeamMember-modalOverlay"
@@ -854,13 +841,10 @@ const TeamMember = () => {
             aria-describedby="TeamMember-deleteDescription"
           >
             <div className="TeamMember-deleteIcon">!</div>
-            <h2 id="TeamMember-deleteTitle">
-              Delete Team Member?
-            </h2>
+            <h2 id="TeamMember-deleteTitle">Delete Team Member?</h2>
             <p id="TeamMember-deleteDescription">
-              Are you sure you want to remove{" "}
-              <strong>{deleteTarget.name}</strong> from your team? This action
-              cannot be undone.
+              Are you sure you want to remove <strong>{deleteTarget.name}</strong>{" "}
+              from your team? This action cannot be undone.
             </p>
             <div className="TeamMember-modalActions">
               <button
@@ -886,4 +870,5 @@ const TeamMember = () => {
     </div>
   );
 };
+
 export default TeamMember;

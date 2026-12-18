@@ -48,18 +48,153 @@
 .Gallary-field { display:flex; flex-direction:column; gap:10px; width:100%; min-width:0; }
 .Gallary-field > label, .Gallary-subcategory-label-row > label { color:#20202b; font-size:14px; font-weight:650; }
 .Gallary-required { color:#e3483e; }
-.Gallary-input { display:block; width:100%; max-width:100%; min-width:0; height:51px; padding:0 16px; color:#29252b; background:#fff; border:1px solid #dedbd8; border-radius:11px; outline:none; font-size:14px; transition:border-color .2s,box-shadow .2s; }
+.Gallary-input { display:block; width:100%; max-width:100%; min-width:0; height:51px; padding:0 16px; color:#29252b; background:#fff; border:1px solid #dedbd8; border-radius:11px; outline:none; font-size:14px; transition:border-color .2s,box-shadow .2s,background .2s; }
 .Gallary-input::placeholder { color:#9a928b; }
 .Gallary-input:focus { border-color:#c19a70; box-shadow:0 0 0 3px rgba(173,121,68,.1); }
+
+/* Premium Custom Dropdown */
 .Gallary-select-wrap { position:relative; width:100%; min-width:0; }
-.Gallary-select { appearance:none; padding-right:42px; cursor:pointer; }
-.Gallary-select-chevron { position:absolute; top:50%; right:15px; color:#6f665e; pointer-events:none; transform:translateY(-50%); }
+.Gallary-select-trigger {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-height:51px;
+  padding:0 15px;
+  color:#29252b;
+  background:linear-gradient(180deg,#ffffff,#fcfaf7);
+  border:1px solid #dedbd8;
+  border-radius:11px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .2s,box-shadow .2s,background .2s,transform .15s;
+}
+.Gallary-select-trigger:hover {
+  border-color:#cbb092;
+  background:#fffdf9;
+}
+.Gallary-select-trigger:focus-visible,
+.Gallary-select-trigger.is-open {
+  border-color:var(--Gallary-gold);
+  box-shadow:0 0 0 3px rgba(173,121,68,.14);
+  outline:none;
+}
+.Gallary-select-value {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:14px;
+  font-weight:550;
+}
+.Gallary-select-value.is-placeholder {
+  color:#9a928b;
+  font-weight:450;
+}
+.Gallary-select-dot {
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#c49a6c,#8f5b2c);
+  box-shadow:0 0 0 3px rgba(173,121,68,.14);
+}
+.Gallary-select-chevron {
+  flex-shrink:0;
+  color:#7a6652;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),color .2s;
+}
+.Gallary-select-trigger.is-open .Gallary-select-chevron {
+  transform:rotate(180deg);
+  color:var(--Gallary-gold-dark);
+}
+.Gallary-select-menu {
+  position:absolute;
+  top:calc(100% + 7px);
+  left:0;
+  right:0;
+  z-index:80;
+  max-height:276px;
+  padding:6px;
+  overflow-y:auto;
+  background:#fff;
+  border:1px solid #e6d7c5;
+  border-top:2px solid var(--Gallary-gold);
+  border-radius:14px;
+  box-shadow:0 18px 42px rgba(34,23,12,.14),0 2px 8px rgba(143,91,44,.08);
+  animation:Gallary-dropdown-in .18s cubic-bezier(.22,1,.36,1) both;
+  scrollbar-width:thin;
+  scrollbar-color:#d6be9f transparent;
+}
+.Gallary-select-option {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  padding:11px 13px;
+  color:#342d27;
+  background:transparent;
+  border:0;
+  border-radius:10px;
+  text-align:left;
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .15s,color .15s,transform .15s;
+}
+.Gallary-select-option-left {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.Gallary-select-option-dot {
+  flex:0 0 6px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#d5c4b0;
+  transition:background .15s,transform .15s;
+}
+.Gallary-select-option:hover {
+  color:var(--Gallary-gold-dark);
+  background:#fbf4ec;
+  transform:translateX(2px);
+}
+.Gallary-select-option:hover .Gallary-select-option-dot {
+  background:var(--Gallary-gold);
+  transform:scale(1.2);
+}
+.Gallary-select-option.is-selected {
+  color:var(--Gallary-gold-dark);
+  background:linear-gradient(90deg,#f9f1e7,#fdf9f5);
+  font-weight:650;
+}
+.Gallary-select-option.is-selected .Gallary-select-option-dot {
+  background:var(--Gallary-gold-dark);
+  box-shadow:0 0 0 3px rgba(173,121,68,.18);
+}
+.Gallary-select-check {
+  flex-shrink:0;
+  color:var(--Gallary-gold-dark);
+}
+@keyframes Gallary-dropdown-in {
+  from { opacity:0; transform:translateY(-6px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
 .Gallary-subcategory-field { padding:15px; background:linear-gradient(135deg,#fffaf5,#fff); border:1px solid #efe2d4; border-radius:12px; animation:Gallary-subcategory-in .24s ease both; }
 .Gallary-subcategory-label-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px; }
 .Gallary-dynamic-label { color:#a17a53; font-size:10px; font-weight:650; }
 .Gallary-subcategory-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
-.Gallary-subcategory-chip { padding:5px 9px; color:#80684f; background:#f7f1eb; border:1px solid #eee2d5; border-radius:20px; font-size:10px; line-height:1.3; }
-.Gallary-subcategory-chip-active { color:#fff; background:#a8753f; border-color:#a8753f; }
+.Gallary-subcategory-chip { padding:5px 10px; color:#80684f; background:#f7f1eb; border:1px solid #eee2d5; border-radius:20px; font-size:10.5px; line-height:1.3; cursor:pointer; transition:all .16s ease; }
+.Gallary-subcategory-chip:hover { border-color:#d4b38d; background:#f2e7da; }
+.Gallary-subcategory-chip-active { color:#fff; background:linear-gradient(135deg,#b7834d,#99632f); border-color:#a8753f; box-shadow:0 3px 8px rgba(155,100,48,.16); }
 @keyframes Gallary-subcategory-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
 
 /* Image upload */
@@ -197,6 +332,7 @@
   .Gallary-form { gap:19px; margin-top:19px; }
   .Gallary-field > label, .Gallary-subcategory-label-row > label { font-size:13px; }
   .Gallary-input { height:47px; padding:0 13px; font-size:13px; }
+  .Gallary-select-trigger { min-height:47px; padding:0 13px; font-size:13px; }
   .Gallary-subcategory-field { padding:12px; }
   .Gallary-upload-box { min-height:165px; }
   .Gallary-upload-preview { height:165px; }

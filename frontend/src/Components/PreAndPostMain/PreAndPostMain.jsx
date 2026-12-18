@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
 import "./PreAndPostMain.css";
 
-import maternity1 from "../../assets/birthday.jpeg";
-import maternity2 from "../../assets/birthday-1.jpeg";
-import maternity3 from "../../assets/prewedding-2.jpeg";
-import maternity4 from "../../assets/prewedding.jpeg";
-import maternity5 from "../../assets/prewedding-3.jpeg";
+import slide1 from "../../assets/pre-1.webp";
+import slide2 from "../../assets/pre-2.webp";
+import slide3 from "../../assets/pre-3.webp";
+import slide4 from "../../assets/pre-4.webp";
+import slide5 from "../../assets/pre-5.webp";
+import slide6 from "../../assets/pre-6.webp";
+import slide7 from "../../assets/pre-7.webp";
+import slide8 from "../../assets/pre-8.webp";
+import slide9 from "../../assets/pre-10.webp";
+import slide10 from "../../assets/pre-12.webp";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -13,7 +18,18 @@ const COMPANY = "Rainbow Photogrraphy";
 const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
-const slides = [maternity1, maternity2, maternity3, maternity4, maternity5];
+const slides = [
+  slide1,
+  slide2,
+  slide3,
+  slide4,
+  slide5,
+  slide6,
+  slide7,
+  slide8,
+  slide9,
+  slide10,
+];
 
 const highlights = [
   "Scenic outdoor & destination locations",
@@ -171,7 +187,7 @@ const PreAndPostMain = ({ onSubmit }) => {
       <div className="pre-and-post-main__slides" aria-hidden="true">
         {slides.map((src, index) => (
           <div
-            key={src}
+            key={`${src}-${index}`}
             className={`pre-and-post-main__slide ${
               index === active ? "pre-and-post-main__slide--active" : ""
             }`}
@@ -521,7 +537,7 @@ const PreAndPostMain = ({ onSubmit }) => {
             {slides.map((src, index) => (
               <button
                 type="button"
-                key={src}
+                key={`${src}-${index}`}
                 role="tab"
                 aria-selected={index === active}
                 aria-label={`Show photo ${index + 1}`}

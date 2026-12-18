@@ -1,24 +1,21 @@
-
-/* =========================================
-   TEAM MEMBER ADMIN PANEL
-========================================= */
-
+/* Rainbow Photogrraphy — TEAM MEMBER MANAGEMENT */
 .TeamMember {
-  --TeamMember-gold: #b77936;
-  --TeamMember-gold-dark: #96561f;
-  --TeamMember-ink: #172747;
-  --TeamMember-muted: #7d8290;
-  --TeamMember-border: #eee7e1;
+  --TeamMember-gold: #ad7944;
+  --TeamMember-gold-dark: #8f5b2c;
+  --TeamMember-gold-light: #f5ece2;
+  --TeamMember-ink: #171827;
+  --TeamMember-muted: #82786f;
+  --TeamMember-border: #efedea;
 
   width: 100%;
-  min-height: 100vh;
-  padding: 20px;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  padding: 24px;
+  overflow-x: clip;
   color: var(--TeamMember-ink);
-  background:
-    radial-gradient(ellipse at top left, #fff3e6, transparent 36%),
-    #fcfaf8;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  font-size: 13px;
+  background: #fbfaf9;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
   box-sizing: border-box;
 }
 
@@ -29,8 +26,13 @@
 }
 
 .TeamMember button,
-.TeamMember input {
+.TeamMember input,
+.TeamMember select {
   font: inherit;
+}
+
+.TeamMember img {
+  max-width: 100%;
 }
 
 .TeamMember button {
@@ -39,49 +41,49 @@
 
 .TeamMember button:focus-visible,
 .TeamMember input:focus-visible {
-  outline: 3px solid rgba(183, 121, 54, 0.22);
-  outline-offset: 3px;
+  outline: 3px solid rgba(173, 121, 68, 0.2);
+  outline-offset: 2px;
 }
 
 /* LAYOUT */
 
 .TeamMember-layout {
   display: grid;
-  grid-template-columns: minmax(265px, 290px) minmax(0, 1fr);
+  grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
   align-items: start;
-  gap: 17px;
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
   max-width: 1900px;
   margin: 0 auto;
 }
 
 .TeamMember-formCard,
 .TeamMember-mainCard {
+  width: 100%;
   min-width: 0;
   background: #fff;
-  border: 1px solid rgba(231, 223, 215, 0.85);
-  border-radius: 15px;
-  box-shadow:
-    0 8px 30px rgba(74, 52, 29, 0.045),
-    0 2px 7px rgba(74, 52, 29, 0.025);
-  animation: TeamMember-cardEnter 0.4s ease both;
+  border: 1px solid var(--TeamMember-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(42, 31, 19, 0.035);
+  animation: TeamMember-cardEnter 0.35s ease both;
 }
 
 .TeamMember-formCard {
-  padding: 18px 15px 15px;
+  padding: 22px;
 }
 
 .TeamMember-mainCard {
-  padding: 18px;
+  padding: 22px;
   overflow: hidden;
-  animation-delay: 0.06s;
+  animation-delay: 0.05s;
 }
 
 @keyframes TeamMember-cardEnter {
   from {
     opacity: 0;
-    transform: translateY(9px);
+    transform: translateY(8px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -94,7 +96,7 @@
 .TeamMember-titleGroup {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   min-width: 0;
 }
 
@@ -103,48 +105,46 @@
 }
 
 .TeamMember-headingIcon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  color: #9d591e;
-  background: linear-gradient(145deg, #fff5e8, #f7e5d0);
-  border: 1px solid #f3e1cd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  color: #fff;
+  background: linear-gradient(145deg, #c49a6c, #99632f);
   border-radius: 12px;
-  font-size: 24px;
+  box-shadow: 0 7px 18px rgba(160, 109, 57, 0.15);
+  font-size: 21px;
   font-weight: 700;
 }
 
 .TeamMember-formHeading h2,
 .TeamMember-titleGroup h1 {
   margin: 0;
-  color: var(--TeamMember-ink);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  line-height: 1.45;
+  color: #1d1d2b;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.35px;
+}
+
+.TeamMember-titleGroup h1 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.6px;
 }
 
 .TeamMember-formHeading p,
 .TeamMember-titleGroup p {
   margin: 4px 0 0;
-  color: var(--TeamMember-muted);
-  font-size: 12px;
+  color: #746b64;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .TeamMember-formHeading p {
-  display: none;
-}
-
-.TeamMember-titleGroup h1 {
-  font-size: 21px;
-  letter-spacing: -0.65px;
-}
-
-.TeamMember-titleGroup p {
-  font-size: 13px;
+  font-size: 11.5px;
+  color: #92877d;
 }
 
 /* FORM */
@@ -152,30 +152,32 @@
 .TeamMember-form {
   display: flex;
   flex-direction: column;
-  gap: 19px;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 .TeamMember-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 
 .TeamMember-field > label {
-  color: #17243d;
-  font-size: 12px;
-  font-weight: 750;
-  line-height: 1.45;
+  color: #20202b;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
 .TeamMember-field > label > span {
-  color: #e64c52;
+  color: #e3483e;
 }
 
 .TeamMember-field > label > small {
-  color: #818593;
-  font-size: inherit;
+  color: #8d837c;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -184,42 +186,40 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
 }
 
 .TeamMember-inputIcon {
   position: absolute;
-  left: 13px;
+  left: 14px;
   z-index: 1;
-  color: #846b54;
-  font-size: 19px;
+  color: #8c5c2f;
+  font-size: 16px;
   pointer-events: none;
 }
 
 .TeamMember-inputWrap input {
   width: 100%;
   min-width: 0;
-  height: 46px;
-  padding: 0 12px 0 39px;
-  color: #26334a;
+  height: 50px;
+  padding: 0 14px 0 42px;
+  color: #29252b;
   background: #fff;
-  border: 1px solid #e8e3df;
-  border-radius: 10px;
+  border: 1px solid #dedbd8;
+  border-radius: 11px;
   outline: none;
-  font-size: 12.5px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .TeamMember-inputWrap input::placeholder {
-  color: #9295a0;
+  color: #9a928b;
 }
 
 .TeamMember-inputWrap input:focus {
-  border-color: #c48a4e;
+  border-color: #c19a70;
   background: #fffdfb;
-  box-shadow: 0 0 0 3px rgba(183, 121, 54, 0.09);
+  box-shadow: 0 0 0 3px rgba(173, 121, 68, 0.1);
 }
 
 /* PHOTO UPLOAD */
@@ -233,24 +233,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 8px;
   width: 100%;
-  min-height: 115px;
-  padding: 12px;
-  color: #465166;
-  background: #fffdfb;
-  border: 1.5px dashed #e2b17b;
-  border-radius: 11px;
+  min-height: 155px;
+  padding: 18px 14px;
+  color: #514a45;
+  background: linear-gradient(180deg, #fff, #fcfaf8);
+  border: 1.5px dashed #d9d2ca;
+  border-radius: 12px;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .TeamMember-uploadBox:hover {
-  background: #fff6eb;
-  border-color: var(--TeamMember-gold);
+  background: #fffaf4;
+  border-color: #b98a57;
 }
 
 .TeamMember-uploadBox:active {
@@ -258,49 +256,56 @@
 }
 
 .TeamMember-uploadIcon {
-  color: #172747;
-  font-size: 34px;
+  color: #171827;
+  font-size: 28px;
   line-height: 1.1;
 }
 
 .TeamMember-uploadBox strong {
-  margin-top: 3px;
-  color: #a96322;
-  font-size: 12px;
-  font-weight: 800;
+  color: #a55f20;
+  font-size: 13.5px;
+  font-weight: 700;
 }
 
 .TeamMember-uploadBox > span:not(.TeamMember-uploadIcon) {
-  font-size: 11px;
+  color: #625a54;
+  font-size: 12.5px;
 }
 
 .TeamMember-uploadBox small {
-  margin-top: 2px;
-  color: #92919a;
-  font-size: 10px;
+  color: #8d837c;
+  font-size: 11.5px;
 }
 
 .TeamMember-uploadBox.has-preview {
-  min-height: 155px;
+  min-height: 175px;
+  border-style: solid;
+  border-color: #e3d5c5;
+  background: #f8f5f1;
 }
 
 .TeamMember-uploadPreview {
-  width: 66px;
-  height: 66px;
+  width: 78px;
+  height: 78px;
   object-fit: cover;
-  border: 3px solid white;
+  border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 16px rgba(42, 31, 19, 0.14);
 }
 
 .TeamMember-removePhoto {
   align-self: flex-start;
-  padding: 5px 0;
-  color: #d6454c;
+  padding: 4px 0;
+  color: #a33c32;
   background: transparent;
   border: 0;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.TeamMember-removePhoto:hover {
+  text-decoration: underline;
 }
 
 /* FORM BUTTONS */
@@ -309,71 +314,75 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin-top: -3px;
 }
 
 .TeamMember-submitButton {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 10px;
   width: 100%;
-  min-height: 48px;
-  padding: 12px 15px;
+  min-height: 52px;
+  padding: 13px 18px;
   color: #fff;
-  background: linear-gradient(110deg, #c58b4c, #a96b2d);
-  border: 1px solid #b77936;
+  background: linear-gradient(105deg, #b7834d, #a8753f);
+  border: 1px solid #b27e49;
   border-radius: 10px;
-  box-shadow: 0 5px 13px rgba(169, 108, 46, 0.13);
+  box-shadow: 0 7px 15px rgba(155, 100, 48, 0.15);
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 750;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.TeamMember-submitButton:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(169, 108, 46, 0.22);
+.TeamMember-submitButton:hover:not(:disabled) {
+  background: linear-gradient(105deg, #a97540, #905c2f);
+  box-shadow: 0 8px 18px rgba(155, 100, 48, 0.22);
+  transform: translateY(-1px);
 }
 
-.TeamMember-submitButton:active {
-  transform: translateY(0);
-}
-
-.TeamMember-submitButton > span {
-  font-size: 19px;
+.TeamMember-submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .TeamMember-cancelButton {
-  min-height: 38px;
-  color: #5b6270;
-  background: #f7f7f7;
-  border: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  color: #6b5d4f;
+  background: #fff;
+  border: 1px solid #e7ded3;
   border-radius: 9px;
   cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.TeamMember-cancelButton:hover:not(:disabled) {
+  background: #fbf6f0;
 }
 
 .TeamMember-formNote {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   margin-top: 16px;
-  padding: 11px;
-  color: #8b6944;
-  background: #fff8f0;
-  border: 1px solid #f8ecde;
-  border-radius: 9px;
-  font-size: 10.5px;
-  line-height: 1.65;
+  padding: 12px 13px;
+  color: #8c5c2f;
+  background: #f8efe6;
+  border: 1px solid #efe2d4;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
 }
 
 .TeamMember-formNote > span {
   flex-shrink: 0;
-  color: var(--TeamMember-gold);
+  color: var(--TeamMember-gold-dark);
 }
 
 /* HEADER AND SEARCH */
@@ -382,39 +391,39 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 .TeamMember-titleGroup {
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .TeamMember-searchWrap {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: min(100%, 330px);
+  gap: 9px;
+  flex: 0 1 300px;
+  width: 100%;
   min-width: 0;
-  height: 47px;
+  height: 46px;
   padding: 0 13px;
-  color: #846b54;
+  color: #8f877f;
   background: #fff;
-  border: 1px solid #e8e2dd;
+  border: 1px solid #e1ddd9;
   border-radius: 11px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .TeamMember-searchWrap:focus-within {
-  border-color: #c48a4e;
-  box-shadow: 0 0 0 3px rgba(183, 121, 54, 0.08);
+  border-color: #c19a70;
+  box-shadow: 0 0 0 3px rgba(173, 121, 68, 0.1);
 }
 
 .TeamMember-searchWrap > span {
   flex-shrink: 0;
-  font-size: 25px;
+  font-size: 19px;
   line-height: 1;
 }
 
@@ -423,24 +432,25 @@
   min-width: 0;
   height: 100%;
   padding: 0;
-  color: var(--TeamMember-ink);
+  color: #39332e;
   background: transparent;
   border: 0;
   outline: none;
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.TeamMember-searchWrap input:focus-visible {
-  outline: none;
+.TeamMember-searchWrap input::placeholder {
+  color: #9a928b;
 }
 
 .TeamMember-searchWrap > button {
   padding: 3px;
-  color: #777;
+  color: #746b64;
   background: transparent;
   border: 0;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 18px;
+  line-height: 1;
 }
 
 /* STATUS FILTERS AND TOOLBAR */
@@ -449,48 +459,45 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .TeamMember-tabs,
 .TeamMember-toolbarActions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
 }
 
 .TeamMember-tab {
-  min-height: 43px;
-  padding: 0 18px;
-  color: #695a4d;
+  min-height: 40px;
+  padding: 0 16px;
+  color: #6b5d4f;
   white-space: nowrap;
   background: #fff;
-  border: 1px solid #ebe4de;
-  border-radius: 10px;
+  border: 1px solid #e8e0d7;
+  border-radius: 9px;
   cursor: pointer;
-  font-size: 12px;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .TeamMember-tab:hover {
-  border-color: #d6b18a;
+  color: var(--TeamMember-gold-dark);
+  background: #fbf6f0;
+  border-color: #d8b894;
 }
 
 .TeamMember-tab.is-active {
   color: #fff;
-  background: linear-gradient(110deg, #c18a4c, #a76a2c);
-  border-color: #b77936;
-  box-shadow: 0 4px 10px rgba(169, 108, 46, 0.12);
-}
-
-.TeamMember-toolbarActions {
-  flex-shrink: 0;
+  background: linear-gradient(135deg, #b7834d, #99632f);
+  border-color: #a8753f;
+  box-shadow: 0 3px 8px rgba(155, 100, 48, 0.15);
 }
 
 .TeamMember-iconButton,
@@ -498,66 +505,56 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-width: 44px;
-  height: 43px;
+  gap: 7px;
+  min-width: 40px;
+  height: 40px;
   padding: 0 13px;
-  color: #98571f;
+  color: #8f5b2c;
   background: #fff;
-  border: 1px solid #e9e2dc;
-  border-radius: 10px;
+  border: 1px solid #e8e0d7;
+  border-radius: 9px;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .TeamMember-iconButton {
-  font-size: 25px;
+  font-size: 18px;
 }
 
 .TeamMember-exportButton {
   color: #fff;
-  background: linear-gradient(110deg, #c18a4c, #a76a2c);
-  border-color: #b77936;
-  font-size: 12px;
-  font-weight: 750;
+  background: linear-gradient(105deg, #b7834d, #a8753f);
+  border-color: #b27e49;
 }
 
-.TeamMember-exportButton > span {
-  font-size: 19px;
-}
-
-.TeamMember-iconButton:hover {
-  background: #fff4e8;
-  border-color: #e0c09e;
+.TeamMember-iconButton:hover:not(:disabled) {
+  background: #fbf6f0;
+  border-color: #d8b894;
 }
 
 .TeamMember-exportButton:hover {
-  filter: brightness(1.05);
+  background: linear-gradient(105deg, #a97540, #905c2f);
   transform: translateY(-1px);
-}
-
-.TeamMember-iconButton:active {
-  transform: rotate(-30deg);
 }
 
 /* TABLE */
 
 .TeamMember-tableWrap {
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  border: 1px solid #eee8e3;
-  border-radius: 12px;
+  border: 1px solid #eeeae6;
+  border-radius: 11px;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #d8c0a7 #faf6f2;
 }
 
 .TeamMember-table {
   width: 100%;
-  min-width: 800px;
+  min-width: 780px;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -565,19 +562,15 @@
   text-align: left;
 }
 
-.TeamMember-table thead {
-  background: #fdfbf9;
-}
-
 .TeamMember-table th {
-  height: 53px;
-  padding: 12px 10px;
-  color: #17243d;
-  background: #fdfbf9;
-  border-right: 1px solid #eee8e3;
-  border-bottom: 1px solid #eee8e3;
-  font-size: 11px;
-  font-weight: 800;
+  height: 50px;
+  padding: 0 12px;
+  color: #24232e;
+  background: #f8f7f5;
+  border-right: 1px solid #f0ece8;
+  border-bottom: 1px solid #e9e5e0;
+  font-size: 12.5px;
+  font-weight: 750;
   white-space: nowrap;
 }
 
@@ -587,63 +580,39 @@
 }
 
 .TeamMember-table td {
-  height: 67px;
-  padding: 11px 9px;
-  color: #30394d;
-  border-right: 1px solid #f0ebe6;
-  border-bottom: 1px solid #f0ebe6;
+  height: 76px;
+  padding: 10px 11px;
+  color: #332d27;
+  background: #fff;
+  border-right: 1px solid #f0ece8;
+  border-bottom: 1px solid #efebe7;
   vertical-align: middle;
-  font-size: 11px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
-.TeamMember-table tbody tr {
-  transition: background 0.2s ease;
-}
-
-.TeamMember-table tbody tr:hover {
-  background: #fffbf6;
+.TeamMember-table tbody tr:hover td {
+  background: #fffdfb;
 }
 
 .TeamMember-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.TeamMember-numberCol {
-  width: 8%;
-}
-
-.TeamMember-photoCol {
-  width: 11%;
-}
-
-.TeamMember-nameCol {
-  width: 16%;
-}
-
-.TeamMember-designationCol {
-  width: 17%;
-}
-
-.TeamMember-emailCol {
-  width: 19%;
-}
-
-.TeamMember-phoneCol {
-  width: 13%;
-}
-
-.TeamMember-statusCol {
-  width: 10%;
-}
-
-.TeamMember-actionCol {
-  width: 13%;
-}
+.TeamMember-numberCol { width: 7%; }
+.TeamMember-photoCol { width: 10%; }
+.TeamMember-nameCol { width: 16%; }
+.TeamMember-designationCol { width: 17%; }
+.TeamMember-emailCol { width: 20%; }
+.TeamMember-phoneCol { width: 12%; }
+.TeamMember-statusCol { width: 9%; }
+.TeamMember-actionCol { width: 9%; text-align: center; }
 
 .TeamMember-numberCell {
   text-align: center;
-  font-weight: 700;
+  color: #171725;
+  font-size: 13px;
+  font-weight: 650;
 }
 
 /* AVATARS */
@@ -651,153 +620,135 @@
 .TeamMember-avatar {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   margin: 0 auto;
   object-fit: cover;
-  color: #83542b;
-  background: #f4e4d3;
+  color: #8c5c2f;
+  background: #f8efe6;
   border: 2px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.09);
-  font-size: 11px;
-  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(42, 31, 19, 0.1);
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.TeamMember-avatar--1 {
-  color: #426c7d;
-  background: #e0eff3;
-}
-
-.TeamMember-avatar--2 {
-  color: #a05854;
-  background: #f8e7e3;
-}
-
-.TeamMember-avatar--3 {
-  color: #68638b;
-  background: #ece9fa;
-}
+.TeamMember-avatar--1 { color: #426c7d; background: #e0eff3; }
+.TeamMember-avatar--2 { color: #a05854; background: #f8e7e3; }
+.TeamMember-avatar--3 { color: #68638b; background: #ece9fa; }
 
 .TeamMember-nameText {
   display: block;
-  color: #192742;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1.55;
+  color: #1d1d2b;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .TeamMember-mutedCell {
-  color: #535b6b !important;
-  line-height: 1.6;
+  color: #746b64 !important;
+  line-height: 1.5;
 }
 
 .TeamMember-emailCell,
 .TeamMember-phoneCell {
-  color: #424b5d;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+  color: #514a45;
+  line-height: 1.5;
 }
 
-/* ACTIVE / INACTIVE STATUS */
+/* STATUS BADGES */
 
 .TeamMember-statusBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 30px;
-  padding: 6px 9px;
+  min-height: 29px;
+  padding: 5px 10px;
   border: 1px solid transparent;
-  border-radius: 30px;
+  border-radius: 20px;
   white-space: nowrap;
   cursor: pointer;
-  font-size: 10px;
-  font-weight: 750;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  font-size: 11px;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.TeamMember-statusBadge:hover {
+.TeamMember-statusBadge:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 
 .TeamMember-statusBadge > span {
-  flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
 .TeamMember-statusBadge.is-active {
-  color: #168336;
-  background: #e6f8e8;
+  color: #386b48;
+  background: #f0f8f0;
+  border-color: #d4e9d6;
 }
 
 .TeamMember-statusBadge.is-active > span {
-  background: #19a741;
+  background: #2e8b57;
 }
 
 .TeamMember-statusBadge.is-inactive {
-  color: #cf2838;
-  background: #ffe9e9;
+  color: #a33c32;
+  background: #fff4f2;
+  border-color: #f6d3cf;
 }
 
 .TeamMember-statusBadge.is-inactive > span {
-  background: #e3263d;
+  background: #d94841;
 }
 
-/* EDIT AND DELETE BUTTONS */
+/* ACTION BUTTONS */
 
 .TeamMember-rowActions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .TeamMember-actionButton {
-  display: grid;
-  place-items: center;
-  flex: 0 0 33px;
-  width: 33px;
-  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 9px;
   cursor: pointer;
-  font-size: 21px;
-  line-height: 1;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  font-size: 16px;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .TeamMember-actionButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 9px rgba(0, 0, 0, 0.07);
+  transform: translateY(-1px);
 }
 
 .TeamMember-editButton {
-  color: #9c591f;
-  background: #fff0de;
-  border-color: #f8e5cf;
+  color: #a36c36;
+  background: #f7efe7;
 }
 
 .TeamMember-editButton:hover {
-  background: #ffe2c0;
+  background: #efe0ce;
 }
 
 .TeamMember-deleteButton {
-  color: #e13c45;
-  background: #ffebeb;
-  border-color: #ffdddd;
+  color: #d94841;
+  background: #fff0ef;
 }
 
 .TeamMember-deleteButton:hover {
-  background: #ffdada;
+  background: #ffe0dd;
 }
 
 /* EMPTY STATE */
@@ -807,68 +758,73 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 240px;
-  padding: 30px 15px;
+  gap: 9px;
+  min-height: 200px;
+  padding: 25px;
+  color: #82786f;
   text-align: center;
 }
 
 .TeamMember-emptyState > span {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  color: var(--TeamMember-gold);
-  background: #fff2e3;
+  width: 50px;
+  height: 50px;
+  color: var(--TeamMember-gold-dark);
+  background: var(--TeamMember-gold-light);
   border-radius: 50%;
-  font-size: 31px;
+  font-size: 22px;
 }
 
 .TeamMember-emptyState strong {
-  margin-top: 13px;
-  color: var(--TeamMember-ink);
+  color: #3a322b;
   font-size: 14px;
 }
 
 .TeamMember-emptyState p {
-  margin: 7px 0 14px;
-  color: var(--TeamMember-muted);
+  margin: 0;
   font-size: 12px;
+  line-height: 1.5;
 }
 
 .TeamMember-emptyState button {
-  padding: 9px 15px;
+  padding: 10px 16px;
   color: #fff;
-  background: var(--TeamMember-gold);
+  background: linear-gradient(105deg, #b7834d, #a8753f);
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 650;
 }
 
-/* PAGINATION: 6 RECORDS PER PAGE */
+/* PAGINATION */
 
 .TeamMember-pagination {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding-top: 19px;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 18px;
 }
 
 .TeamMember-pagination > p {
   margin: 0;
-  color: #4e576c;
+  color: #82786f;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 .TeamMember-pagination > p strong {
-  color: #24314b;
-  font-weight: 800;
+  color: #342d27;
+  font-weight: 700;
 }
 
 .TeamMember-paginationControls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -876,192 +832,186 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 39px;
-  height: 39px;
+  gap: 5px;
+  min-width: 36px;
+  height: 36px;
   padding: 0 10px;
-  color: #777d8b;
+  color: #6b5d4f;
   background: #fff;
-  border: 1px solid #eee7e1;
-  border-radius: 10px;
+  border: 1px solid #e8e0d7;
+  border-radius: 9px;
   cursor: pointer;
   font-size: 12px;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
+  font-weight: 650;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .TeamMember-paginationControls button:hover:not(:disabled) {
   color: var(--TeamMember-gold-dark);
-  border-color: #d8b48c;
+  background: #fbf6f0;
+  border-color: #d8b894;
 }
 
 .TeamMember-paginationControls button:disabled {
-  opacity: 0.48;
+  color: #b9b1a8;
+  background: #f8f7f5;
+  border-color: #eeeae6;
   cursor: not-allowed;
+  opacity: 0.75;
 }
 
 .TeamMember-paginationControls .TeamMember-pageNumber.is-active {
   color: #fff;
-  background: linear-gradient(110deg, #c18a4c, #a76a2c);
-  border-color: #b77936;
+  background: linear-gradient(135deg, #b7834d, #99632f);
+  border-color: #a8753f;
+  box-shadow: 0 3px 8px rgba(155, 100, 48, 0.15);
 }
 
 .TeamMember-bottomActions {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid #f0ebe6;
+  border-top: 1px solid #efebe7;
 }
 
 .TeamMember-bottomActions > span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #747a89;
-  font-size: 11px;
+  color: #746b64;
+  font-size: 12px;
 }
 
 .TeamMember-liveDot {
   width: 8px;
   height: 8px;
-  background: #32b653;
+  background: #386b48;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #e8f8eb;
+  box-shadow: 0 0 0 3px #f0f8f0;
 }
 
 .TeamMember-storageNote {
-  color: #99909a !important;
+  color: #9a9086 !important;
 }
 
-/* TOAST NOTIFICATIONS */
+/* TOAST */
 
 .TeamMember-toast {
   position: fixed;
-  z-index: 1100;
+  z-index: 1400;
   top: 22px;
   right: 22px;
   display: flex;
   align-items: center;
   gap: 11px;
   max-width: min(420px, calc(100vw - 32px));
-  padding: 14px 15px;
-  color: #285438;
-  background: #fff;
-  border: 1px solid #e1eee3;
+  padding: 13px 16px;
+  color: #386b48;
+  background: #f0f8f0;
+  border: 1px solid #d4e9d6;
   border-radius: 12px;
-  box-shadow: 0 12px 35px rgba(24, 36, 30, 0.14);
+  box-shadow: 0 12px 30px rgba(42, 31, 19, 0.12);
   animation: TeamMember-toastEnter 0.25s ease both;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .TeamMember-toast--error {
-  color: #a52c34;
-  border-color: #f3dada;
+  color: #a33c32;
+  background: #fff4f2;
+  border-color: #f6d3cf;
 }
 
 .TeamMember-toastIcon {
   display: grid;
   place-items: center;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
   color: #fff;
-  background: #35a658;
+  background: #386b48;
   border-radius: 50%;
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .TeamMember-toast--error .TeamMember-toastIcon {
-  background: #db4a52;
+  background: #d94841;
 }
 
 .TeamMember-toast > button {
   margin-left: auto;
-  padding: 0 0 0 8px;
-  color: #777;
+  padding: 2px;
+  color: inherit;
   background: transparent;
   border: 0;
   cursor: pointer;
-  font-size: 21px;
+  font-size: 19px;
+  line-height: 1;
 }
 
 @keyframes TeamMember-toastEnter {
-  from {
-    opacity: 0;
-    transform: translateY(-9px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* DELETE CONFIRMATION MODAL */
+/* DELETE MODAL */
 
 .TeamMember-modalOverlay {
   position: fixed;
-  z-index: 1000;
+  z-index: 1200;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(18, 25, 41, 0.47);
+  background: rgba(27, 22, 18, 0.48);
   backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  animation: TeamMember-overlayEnter 0.2s ease both;
 }
 
 .TeamMember-deleteModal {
   width: 100%;
-  max-width: 420px;
-  padding: 30px 27px 25px;
+  max-width: 400px;
+  padding: 28px;
   text-align: center;
   background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 17px;
-  box-shadow: 0 25px 80px rgba(10, 18, 33, 0.23);
-  animation: TeamMember-modalEnter 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  border: 1px solid #eee5db;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(24, 17, 10, 0.2);
 }
 
 .TeamMember-deleteIcon {
   display: grid;
   place-items: center;
-  width: 57px;
-  height: 57px;
-  margin: 0 auto 17px;
-  color: #d8434b;
-  background: #fff0ef;
-  border: 1px solid #ffdedb;
-  border-radius: 50%;
-  font-size: 29px;
-  font-weight: 800;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 15px;
+  color: #d7443e;
+  background: #fff0ee;
+  border-radius: 15px;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .TeamMember-deleteModal h2 {
   margin: 0;
-  color: #17243d;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+  color: #27232a;
+  font-size: 19px;
+  font-weight: 750;
 }
 
 .TeamMember-deleteModal p {
-  margin: 12px 0 23px;
-  color: #747b89;
-  font-size: 12.5px;
-  line-height: 1.8;
+  margin: 10px 0 22px;
+  color: #82786f;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .TeamMember-deleteModal p strong {
-  color: #30384b;
+  color: #342d27;
 }
 
 .TeamMember-modalActions {
@@ -1072,270 +1022,85 @@
 
 .TeamMember-modalActions button {
   flex: 1;
-  min-height: 43px;
-  padding: 10px 13px;
+  min-height: 42px;
+  padding: 0 17px;
   border-radius: 9px;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 750;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.TeamMember-modalActions button:hover {
-  transform: translateY(-1px);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .TeamMember-modalCancel {
-  color: #555f70;
+  color: #5f554b;
   background: #fff;
-  border: 1px solid #e4e6ea;
-}
-
-.TeamMember-modalCancel:hover {
-  background: #f7f8fa;
+  border: 1px solid #e7ded3;
 }
 
 .TeamMember-modalDelete {
   color: #fff;
-  background: linear-gradient(110deg, #e85a5f, #d83d47);
-  border: 1px solid #d83d47;
-  box-shadow: 0 4px 10px rgba(216, 61, 71, 0.14);
+  background: #d94841;
+  border: 1px solid #d94841;
 }
 
 .TeamMember-modalDelete:hover {
-  box-shadow: 0 7px 15px rgba(216, 61, 71, 0.22);
+  background: #bd3832;
 }
 
-@keyframes TeamMember-overlayEnter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes TeamMember-modalEnter {
-  from {
-    opacity: 0;
-    transform: translateY(15px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* LARGE DESKTOPS */
-
-@media (min-width: 1500px) {
-  .TeamMember {
-    padding: 25px;
-  }
-
-  .TeamMember-layout {
-    grid-template-columns: minmax(300px, 330px) minmax(0, 1fr);
-    gap: 21px;
-  }
-
-  .TeamMember-formCard,
-  .TeamMember-mainCard {
-    padding: 22px;
-  }
-
-  .TeamMember-table th {
-    padding: 15px 13px;
-    font-size: 12px;
-  }
-
-  .TeamMember-table td {
-    padding: 14px 12px;
-    font-size: 12px;
-  }
-
-  .TeamMember-nameText {
-    font-size: 12px;
-  }
-}
-
-/* LAPTOPS */
+/* RESPONSIVE */
 
 @media (max-width: 1200px) {
   .TeamMember {
-    padding: 14px;
-  }
-
-  .TeamMember-layout {
-    grid-template-columns: minmax(245px, 275px) minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .TeamMember-formCard,
-  .TeamMember-mainCard {
-    padding: 14px;
-  }
-
-  .TeamMember-topHeader {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 13px;
-  }
-
-  .TeamMember-searchWrap {
-    width: 100%;
-    max-width: none;
-  }
-
-  .TeamMember-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .TeamMember-tabs {
-    flex-wrap: wrap;
-  }
-
-  .TeamMember-toolbarActions {
-    align-self: flex-end;
-  }
-
-  .TeamMember-table {
-    min-width: 800px;
-  }
-
-  .TeamMember-tab {
-    padding: 0 12px;
-  }
-}
-
-/* TABLETS */
-
-@media (max-width: 760px) {
-  .TeamMember {
-    padding: 12px;
+    padding: 20px 16px;
   }
 
   .TeamMember-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .TeamMember-topHeader {
+    align-items: stretch;
+    flex-direction: column;
     gap: 14px;
   }
 
-  .TeamMember-formCard,
-  .TeamMember-mainCard {
-    padding: 16px;
-    border-radius: 12px;
-  }
-
-  .TeamMember-formHeading p {
-    display: block;
-  }
-
-  .TeamMember-form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-  }
-
-  .TeamMember-formHeading,
-  .TeamMember-formNote,
-  .TeamMember-field:nth-of-type(5),
-  .TeamMember-formActions {
-    grid-column: 1 / -1;
-  }
-
-  .TeamMember-formHeading {
-    margin-bottom: 0;
-  }
-
-  .TeamMember-formNote {
-    margin-top: 0;
-  }
-
-  .TeamMember-topHeader {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .TeamMember-titleGroup h1 {
-    font-size: 18px;
-  }
-
   .TeamMember-searchWrap {
-    width: min(48%, 300px);
-  }
-
-  .TeamMember-toolbar {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .TeamMember-tabs {
-    flex-wrap: wrap;
-  }
-
-  .TeamMember-toolbarActions {
-    align-self: auto;
-    margin-left: auto;
-  }
-
-  .TeamMember-table {
-    min-width: 800px;
+    flex: 1 1 auto;
+    max-width: 100%;
   }
 }
 
-/* MOBILE PHONES */
-
-@media (max-width: 520px) {
+@media (max-width: 768px) {
   .TeamMember {
-    padding: 9px;
+    padding: 16px 12px 24px;
   }
 
   .TeamMember-formCard,
   .TeamMember-mainCard {
-    padding: 13px;
-  }
-
-  .TeamMember-form {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .TeamMember-formHeading,
-  .TeamMember-formNote,
-  .TeamMember-field:nth-of-type(5),
-  .TeamMember-formActions {
-    grid-column: 1;
-  }
-
-  .TeamMember-headingIcon {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-    font-size: 22px;
-  }
-
-  .TeamMember-formHeading h2,
-  .TeamMember-titleGroup h1 {
-    font-size: 15px;
-  }
-
-  .TeamMember-topHeader {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .TeamMember-searchWrap {
-    width: 100%;
-    max-width: none;
+    padding: 16px 14px;
+    border-radius: 12px;
   }
 
   .TeamMember-toolbar {
     align-items: stretch;
     flex-direction: column;
-    gap: 10px;
+  }
+
+  .TeamMember-toolbarActions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 540px) {
+  .TeamMember {
+    padding: 12px 10px 22px;
+  }
+
+  .TeamMember-headingIcon {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
   }
 
   .TeamMember-tabs {
@@ -1345,68 +1110,19 @@
   }
 
   .TeamMember-tab {
-    min-width: 0;
-    min-height: 39px;
-    padding: 0 4px;
-    font-size: 10.5px;
-  }
-
-  .TeamMember-toolbarActions {
-    justify-content: flex-end;
-    margin-left: 0;
-  }
-
-  .TeamMember-table {
-    min-width: 800px;
+    padding: 0 8px;
+    font-size: 11.5px;
   }
 
   .TeamMember-pagination {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
-  }
-
-  .TeamMember-paginationControls {
-    width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .TeamMember-paginationControls button {
-    min-width: 34px;
-    height: 36px;
-  }
-
-  .TeamMember-paginationControls button:first-child,
-  .TeamMember-paginationControls button:last-child {
-    padding: 0 9px;
-  }
-
-  .TeamMember-bottomActions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .TeamMember-deleteModal {
-    padding: 26px 18px 20px;
-    border-radius: 14px;
-  }
-
-  .TeamMember-deleteModal h2 {
-    font-size: 18px;
   }
 
   .TeamMember-modalActions {
     flex-direction: column-reverse;
   }
-
-  .TeamMember-toast {
-    top: 12px;
-    right: 12px;
-  }
 }
-
-/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .TeamMember *,
