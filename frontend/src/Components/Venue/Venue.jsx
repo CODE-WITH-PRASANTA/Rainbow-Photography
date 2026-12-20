@@ -15,7 +15,7 @@ const Venue = () => {
     () => [
       { id: 1, tag: "VENUE", title: "THE ORCHARD", icon: ringIcon },
       { id: 2, tag: "DINING", title: "LUNCH TOGETHER", icon: diningIcon },
-      { id: 3, tag: "AFTER PARTY", title: "PHOTOGRAPHY", icon: cameraIcon },
+      { id: 3, tag: "AFTER PARTY", title: "Photogrraphy,", icon: cameraIcon },
       { id: 4, tag: "DINING", title: "CATERING SERVICES", icon: diningIcon },
       { id: 5, tag: "VENUE", title: "THE WEDDING", icon: ringIcon },
       { id: 6, tag: "AFTER PARTY", title: "PHOTOGRAPHER", icon: cameraIcon },

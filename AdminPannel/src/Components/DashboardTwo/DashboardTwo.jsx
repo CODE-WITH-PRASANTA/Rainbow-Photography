@@ -47,7 +47,7 @@ const dashboardtwoInitialEnquiries = [
   {
     id: 1,
     name: "Rohan Mehta",
-    service: "Wedding Photography",
+    service: "Wedding Photogrraphy,",
     time: "2 hours ago",
     status: "New",
     initials: "RM",
@@ -69,7 +69,7 @@ const dashboardtwoInitialEnquiries = [
   {
     id: 3,
     name: "Amit Kumar",
-    service: "Event Photography",
+    service: "Event Photogrraphy,",
     time: "1 day ago",
     status: "New",
     initials: "AK",

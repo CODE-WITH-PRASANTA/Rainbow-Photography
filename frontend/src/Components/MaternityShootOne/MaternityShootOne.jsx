@@ -223,7 +223,7 @@ const MaternityShootOne = ({ onSubmit }) => {
           </span>
 
           <h1 className="maternity-shoot-one__title" id="maternity-shoot-one-title">
-            Engagement &amp; Couple <span>Photography</span>
+            Engagement &amp; Couple <span>Photogrraphy,</span>
           </h1>
 
           <p className="maternity-shoot-one__tagline">

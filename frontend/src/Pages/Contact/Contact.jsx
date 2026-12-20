@@ -10,8 +10,6 @@ const Contact = () => {
           <ContactHome/>
           <GetInMail/>
           <GoogleMap/>
-
-
         </div>
   )
 }

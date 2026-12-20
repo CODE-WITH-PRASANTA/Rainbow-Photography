@@ -216,7 +216,7 @@ const PreAndPostMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="pre-and-post-main__title" id="pre-and-post-main-title">
-            Pre &amp; Post Wedding <span>Photography</span>
+            Pre &amp; Post Wedding <span>Photogrraphy,</span>
           </h1>
 
           <p className="pre-and-post-main__tagline">
@@ -323,7 +323,7 @@ const PreAndPostMain = ({ onSubmit }) => {
                 </h2>
 
                 <p className="pre-and-post-main__success-text">
-                  Your enquiry has been received. Our wedding photography expert will call you shortly to discuss your concepts and plan the ideal shoot.
+                  Your enquiry has been received. Our wedding Photogrraphy, expert will call you shortly to discuss your concepts and plan the ideal shoot.
                 </p>
 
                 <button

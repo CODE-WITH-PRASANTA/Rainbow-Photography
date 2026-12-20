@@ -223,7 +223,7 @@ const BridalShootOne = ({ onSubmit }) => {
           </span>
 
           <h1 className="bridal-shoot-one__title" id="bridal-shoot-one-title">
-            Bridal &amp; Wedding <span>Photography</span>
+            Bridal &amp; Wedding <span>Photogrraphy,</span>
           </h1>
 
           <p className="bridal-shoot-one__tagline">

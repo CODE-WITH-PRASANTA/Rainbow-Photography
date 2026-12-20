@@ -99,7 +99,7 @@ const features = [
     id: 2,
     icon: <BadgeIcon />,
     title: "Transparent & Honest Pricing",
-    text: "We believe luxury wedding films and photography should remain accessible—offering clear, customized packages without hidden charges.",
+    text: "We believe luxury wedding films and Photogrraphy, should remain accessible—offering clear, customized packages without hidden charges.",
   },
   {
     id: 3,
@@ -118,7 +118,7 @@ const BirthdayWhyChoose = () => {
           <h2 className="BirthdayWhyChooseHeading">Why Choose Us?</h2>
           <span className="BirthdayWhyChooseDivider" />
           <p className="BirthdayWhyChooseSubheading">
-            Timeless wedding photography, cinematic films, and honest pricing
+            Timeless wedding Photogrraphy,, cinematic films, and honest pricing
             crafted to preserve your big day for generations.
           </p>
         </div>

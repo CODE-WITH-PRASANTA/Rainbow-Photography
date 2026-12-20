@@ -214,7 +214,7 @@ const BabyShootPackage = () => {
         <header className="BabyShootPackage__header">
           <span className="BabyShootPackage__eyebrow">{BRAND}</span>
           <h2 className="BabyShootPackage__title" id="BabyShootPackage-title">
-            Haldi &amp; Mehendi Photography{' '}
+            Haldi &amp; Mehendi Photogrraphy,{' '}
             <span className="BabyShootPackage__title-accent">Package</span>
           </h2>
           <span className="BabyShootPackage__divider" aria-hidden="true" />

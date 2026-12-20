@@ -216,7 +216,7 @@ const BabyShootMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="baby-shoot-main__title" id="baby-shoot-main-title">
-            Haldi &amp; Mehendi <span>Photography</span>
+            Haldi &amp; Mehendi <span>Photogrraphy,</span>
           </h1>
 
           <p className="baby-shoot-main__tagline">

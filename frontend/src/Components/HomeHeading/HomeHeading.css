@@ -1,100 +1,352 @@
-/* ========================= */
-/* ROOT */
-/* ========================= */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap');
 
-.HomeHeading{
-  width:100%;
-  overflow:hidden;
-  background:#f5f5f5;
-  padding: clamp(30px,6vw,80px) 0;
-  position:relative;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap');
 
- border-top:1px solid #272727;
-border-bottom:1px solid #272727;
+/* =====================================
+   RAINBOW Photogrraphy,
+   PREMIUM LUXURY MARQUEE
+===================================== */
+
+.HomeHeading {
+  --gold: #b98a5a;
+  --gold-light: #e8cfa8;
+  --gold-bright: #f5e5c8;
+  --dark: #100a07;
+
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  padding: clamp(35px, 5vw, 65px) 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(185, 138, 90, 0.16),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #1b100a 0%,
+      #100a07 55%,
+      #0a0705 100%
+    );
+
+  border-top: 1px solid rgba(232, 207, 168, 0.5);
+  border-bottom: 1px solid rgba(185, 138, 90, 0.5);
+
+  box-shadow:
+    inset 0 8px 25px rgba(0, 0, 0, 0.25),
+    inset 0 -8px 25px rgba(0, 0, 0, 0.25);
 }
 
-/* ========================= */
-/* TRACK (animation) */
-/* ========================= */
+/* =====================================
+   GOLDEN LIGHT EFFECT
+===================================== */
 
-.HomeHeading__track{
-  display:flex;
-  align-items:center;
-  gap: clamp(20px,6vw,30px);
+.HomeHeading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
 
-  width:max-content;
+  background:
+    radial-gradient(
+      circle at 10% 50%,
+      rgba(232, 207, 168, 0.08),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 90% 50%,
+      rgba(185, 138, 90, 0.08),
+      transparent 20%
+    );
 
-  animation: HomeHeading-scroll 28s linear infinite;
+  pointer-events: none;
+  z-index: -1;
 }
 
-/* infinite scroll */
-@keyframes HomeHeading-scroll{
-  from{
+/* =====================================
+   ANIMATION TRACK
+===================================== */
+
+.HomeHeading__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+
+  will-change: transform;
+
+  animation: HomeHeading-scroll 30s linear infinite;
+}
+
+/* Pause on hover */
+
+.HomeHeading:hover .HomeHeading__track {
+  animation-play-state: paused;
+}
+
+/* Smooth seamless movement */
+
+@keyframes HomeHeading-scroll {
+  from {
     transform: translateX(0);
   }
-  to{
+
+  to {
     transform: translateX(-50%);
   }
 }
 
-/* ========================= */
-/* ITEM */
-/* ========================= */
+/* =====================================
+   GROUP
+===================================== */
 
-.HomeHeading__item{
-  display:flex;
-  align-items:center;
-  gap: clamp(20px,2.5vw,40px);
+.HomeHeading__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  gap: clamp(35px, 5vw, 75px);
+
+  padding-right: clamp(35px, 5vw, 75px);
 }
 
-/* ========================= */
-/* TEXT */
-/* ========================= */
+/* =====================================
+   INDIVIDUAL ITEM
+===================================== */
 
-.HomeHeading__text{
-  font-family: "Cinzel", serif;   /* ⭐ same elegant wedding font */
-  font-weight:400;
-  text-transform:uppercase;
+.HomeHeading__item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 
-  font-size: clamp(28px,5vw,72px);
-  letter-spacing: clamp(2px,0.6vw,6px);
-
-  color:#111;
-  white-space:nowrap;
+  gap: clamp(25px, 3vw, 45px);
 }
 
-/* ========================= */
-/* FLOWER */
-/* ========================= */
+/* =====================================
+   PREMIUM GOLD TYPOGRAPHY
+===================================== */
 
-.HomeHeading__flower{
-  width: 80px;
-  height:auto;
-  
+.HomeHeading__text {
+  font-family: "Cinzel", serif;
+
+  font-size: clamp(34px, 5.5vw, 76px);
+
+  font-weight: 500;
+
+  letter-spacing: clamp(3px, 0.8vw, 9px);
+
+  line-height: 1.3;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  margin: 0;
+
+  background: linear-gradient(
+    180deg,
+    #fff9ed 0%,
+    #e8cfa8 30%,
+    #b98a5a 65%,
+    #f1d6ad 100%
+  );
+
+  background-size: 100% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(
+    0 3px 12px rgba(185, 138, 90, 0.2)
+  );
+
+  transition: filter 0.4s ease;
 }
 
-/* ========================= */
-/* RESPONSIVE */
-/* ========================= */
+.HomeHeading__item:hover .HomeHeading__text {
+  filter: drop-shadow(
+    0 0 18px rgba(232, 207, 168, 0.5)
+  );
+}
 
-@media (max-width:768px){
+/* =====================================
+   FLOWER DECORATION
+===================================== */
 
-  .HomeHeading__track{
-    animation-duration:22s;
+.HomeHeading__flower {
+  display: block;
+
+  width: clamp(48px, 5.5vw, 78px);
+
+  height: auto;
+
+  object-fit: contain;
+
+  opacity: 0.85;
+
+  filter:
+    sepia(0.8)
+    saturate(0.9)
+    brightness(1.2)
+    drop-shadow(
+      0 0 8px rgba(185, 138, 90, 0.35)
+    );
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.4s ease;
+}
+
+.HomeHeading__item:hover .HomeHeading__flower {
+  transform: rotate(35deg) scale(1.12);
+  opacity: 1;
+}
+
+/* =====================================
+   TOP AND BOTTOM GOLD DETAILS
+===================================== */
+
+.HomeHeading::after {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  transform: translateX(-50%);
+
+  width: 35%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 207, 168, 0.7),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* =====================================
+   LARGE LAPTOP
+===================================== */
+
+@media (max-width: 1200px) {
+
+  .HomeHeading {
+    padding: 48px 0;
   }
 
+  .HomeHeading__track {
+    animation-duration: 26s;
+  }
+
+  .HomeHeading__text {
+    font-size: clamp(38px, 5vw, 65px);
+  }
 }
 
-@media (max-width:480px){
+/* =====================================
+   TABLET
+===================================== */
 
-  .HomeHeading{
-    padding:40px 0;
+@media (max-width: 768px) {
+
+  .HomeHeading {
+    padding: 42px 0;
   }
 
-  .HomeHeading__track{
-    gap:60px;
-    animation-duration:18s;
+  .HomeHeading__track {
+    animation-duration: 23s;
   }
 
+  .HomeHeading__group {
+    gap: 30px;
+    padding-right: 30px;
+  }
+
+  .HomeHeading__item {
+    gap: 24px;
+  }
+
+  .HomeHeading__text {
+    font-size: 42px;
+    letter-spacing: 4px;
+  }
+
+  .HomeHeading__flower {
+    width: 48px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .HomeHeading {
+    padding: 35px 0;
+  }
+
+  .HomeHeading__track {
+    animation-duration: 19s;
+  }
+
+  .HomeHeading__group {
+    gap: 22px;
+    padding-right: 22px;
+  }
+
+  .HomeHeading__item {
+    gap: 17px;
+  }
+
+  .HomeHeading__text {
+    font-size: 29px;
+    letter-spacing: 2px;
+  }
+
+  .HomeHeading__flower {
+    width: 38px;
+  }
+}
+
+/* =====================================
+   EXTRA SMALL DEVICES
+===================================== */
+
+@media (max-width: 360px) {
+
+  .HomeHeading {
+    padding: 30px 0;
+  }
+
+  .HomeHeading__text {
+    font-size: 25px;
+    letter-spacing: 1.5px;
+  }
+
+  .HomeHeading__flower {
+    width: 32px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .HomeHeading__track {
+    animation: none;
+  }
+
+  .HomeHeading__text,
+  .HomeHeading__flower {
+    transition: none;
+  }
 }

@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 20px;
-  background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000');
+  /* background-image is now set dynamically in JSX */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

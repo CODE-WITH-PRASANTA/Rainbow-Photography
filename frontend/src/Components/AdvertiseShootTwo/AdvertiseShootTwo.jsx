@@ -92,14 +92,14 @@ const formatGalleryPhoto = (item) => {
 
   return {
     id: item._id || item.id,
-    title: item.title || item.name || "Reception Photography",
+    title: item.title || item.name || "Reception Photogrraphy,",
     image: getImageUrl(image),
     category: item.category || "",
     subCategory: item.subCategory || item.subcategory || "",
     alt:
       item.title ||
       item.name ||
-      "Wedding reception photography",
+      "Wedding reception Photogrraphy,",
   };
 };
 
@@ -459,7 +459,7 @@ const AdvertiseShootTwo = () => {
             className="AdvertiseShootTwo__title"
             id="AdvertiseShootTwo-title"
           >
-            Wedding Reception Photography Portfolio
+            Wedding Reception Photogrraphy, Portfolio
           </h2>
 
           <span

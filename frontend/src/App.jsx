@@ -78,8 +78,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/gallery" element={<Galary />} />
-        <Route path="/package" element={<Pricing />} />
+        <Route path="/showcase" element={<Galary />} />
+        <Route path="/pricing" element={<Pricing />} />
 
         <Route path="/faq" element={<MainFaq />} />
         <Route path="/contact" element={<Contact />} />

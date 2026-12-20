@@ -29,7 +29,7 @@ const INITIAL_PROFILES = [
   {
     id: "prf-1",
     fullName: "Rainbow Admin",
-    email: "admin@rainbowphotography.com",
+    email: "admin@rainbowPhotogrraphy,.com",
     role: "Studio Director & Cinematographer",
     location: "Bhubaneswar, Odisha",
     bio: "Passionate visual storyteller with over 8 years preserving destination weddings and candid memories.",
@@ -40,7 +40,7 @@ const INITIAL_PROFILES = [
   {
     id: "prf-2",
     fullName: "Priya Sharma",
-    email: "priya@rainbowphotography.com",
+    email: "priya@rainbowPhotogrraphy,.com",
     role: "Senior Portrait & Baby Shoot Specialist",
     location: "Cuttack, Odisha",
     bio: "Specializing in natural lighting, newborn portraits, and outdoor couple pre-wedding stories.",
@@ -255,10 +255,10 @@ const Myprofile = () => {
                 />
               </div>
 
-              {/* PHOTOGRAPHY STYLE / ROLE */}
+              {/* Photogrraphy, STYLE / ROLE */}
               <div className="myprofile-form-group">
                 <label htmlFor="role" className="myprofile-label">
-                  Photography Role / Shoot Style
+                  Photogrraphy, Role / Shoot Style
                 </label>
                 <input
                   id="role"

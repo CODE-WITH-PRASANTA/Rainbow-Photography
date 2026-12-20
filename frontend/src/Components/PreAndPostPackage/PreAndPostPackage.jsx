@@ -259,7 +259,7 @@ const PreAndPostPackage = () => {
         <SectionHead
           kicker="About Us"
           title={`Why Couples Choose ${BRAND}`}
-          text={`${BRAND} is a professional photography and cinematic film studio. With more than 6200 shoots behind us, we know how to turn real emotions into frames you will treasure. We keep our prices fair so premium memories are affordable for everyone, and your photos stay safe in our cloud gallery for at least a year.`}
+          text={`${BRAND} is a professional Photogrraphy, and cinematic film studio. With more than 6200 shoots behind us, we know how to turn real emotions into frames you will treasure. We keep our prices fair so premium memories are affordable for everyone, and your photos stay safe in our cloud gallery for at least a year.`}
         />
 
         <ul className="PreAndPostPackage__highlights">

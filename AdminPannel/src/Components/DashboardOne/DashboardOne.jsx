@@ -21,7 +21,7 @@ const dashboardoneStats = [
     description: "this month",
     icon: Image,
     decoration: Image,
-    detail: "128 images are currently available in your photography gallery.",
+    detail: "128 images are currently available in your Photogrraphy, gallery.",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const dashboardoneStats = [
     description: "this month",
     icon: Box,
     decoration: Box,
-    detail: "8 photography packages are currently active.",
+    detail: "8 Photogrraphy, packages are currently active.",
   },
   {
     id: 3,
@@ -66,7 +66,7 @@ const DashboardOne = () => {
   return (
     <section
       className="dashboardone"
-      aria-label="Photography studio statistics"
+      aria-label="Photogrraphy, studio statistics"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           setActiveMenu(null);

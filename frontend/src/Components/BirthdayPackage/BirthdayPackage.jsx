@@ -138,7 +138,7 @@ const BirthdayPackage = () => {
         <header className="BirthdayPackage__header">
           <span className="BirthdayPackage__eyebrow">{BRAND}</span>
           <h2 className="BirthdayPackage__title" id="BirthdayPackage-title">
-            Wedding Photography{' '}
+            Wedding Photogrraphy,{' '}
             <span className="BirthdayPackage__title-accent">Package</span>
           </h2>
           <span className="BirthdayPackage__divider" aria-hidden="true" />

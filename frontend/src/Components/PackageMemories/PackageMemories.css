@@ -1,8 +1,20 @@
+
+/* =========================================
+   RAINBOW Photogrraphy,
+   PACKAGE MEMORIES
+   ESPRESSO BLACK & CHAMPAGNE GOLD THEME
+========================================= */
+
 .PackageMemories {
-  --PackageMemories-gold: #bd792e;
-  --PackageMemories-dark-gold: #965514;
-  --PackageMemories-cream: #fcf7ee;
-  --PackageMemories-ink: #201d1b;
+  --PackageMemories-gold: #c9a16a;
+  --PackageMemories-light-gold: #e8c994;
+  --PackageMemories-dark-gold: #987044;
+  --PackageMemories-cream: #f5eee5;
+  --PackageMemories-ink: #f5eee5;
+
+  --PackageMemories-bg: #100906;
+  --PackageMemories-bg-light: #1a100b;
+  --PackageMemories-bg-deep: #0b0705;
 
   position: relative;
   isolation: isolate;
@@ -20,7 +32,20 @@
   overflow: hidden;
 
   color: var(--PackageMemories-ink);
-  background: var(--PackageMemories-cream);
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(104, 66, 37, 0.15),
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #1a100b 0%,
+      #100906 45%,
+      #0b0705 100%
+    );
+
   box-sizing: border-box;
 }
 
@@ -30,7 +55,9 @@
   box-sizing: border-box;
 }
 
-/* Premium background */
+/* =========================================
+   PREMIUM BACKGROUND
+========================================= */
 
 .PackageMemories__background {
   position: absolute;
@@ -40,16 +67,16 @@
   background:
     radial-gradient(
       ellipse at center,
-      rgba(255, 255, 255, 0.98) 0%,
-      rgba(255, 252, 246, 0.94) 40%,
+      rgba(105, 68, 39, 0.16) 0%,
+      rgba(36, 22, 14, 0.2) 40%,
       transparent 75%
     ),
     linear-gradient(
       115deg,
-      #f6ebd8 0%,
-      #fffdf8 38%,
-      #fcf7ee 65%,
-      #f3e5ce 100%
+      #1c110b 0%,
+      #120a06 38%,
+      #100906 65%,
+      #0b0705 100%
     );
 }
 
@@ -60,23 +87,25 @@
   height: 350px;
   border-radius: 50%;
   filter: blur(90px);
-  opacity: 0.22;
+  opacity: 0.19;
   pointer-events: none;
 }
 
 .PackageMemories__glow--left {
   top: 10%;
   left: -180px;
-  background: #d5a55d;
+  background: #a87943;
 }
 
 .PackageMemories__glow--right {
   right: -180px;
   bottom: 5%;
-  background: #e8c48d;
+  background: #d0a66d;
 }
 
-/* Wedding photographs */
+/* =========================================
+   WEDDING PHOTOGRAPHS
+========================================= */
 
 .PackageMemories__photo {
   position: relative;
@@ -104,20 +133,21 @@
   width: 100%;
   padding: 7px;
 
-  border: 1px solid rgba(177, 117, 41, 0.8);
+  border: 1px solid rgba(201, 161, 106, 0.8);
   border-radius: 9px;
 
   background: linear-gradient(
     145deg,
-    #fff9ec,
-    #d8b477 35%,
-    #fff7e6 65%,
-    #b77b32
+    #e8c994,
+    #987044 35%,
+    #d7b783 65%,
+    #76502e
   );
 
   box-shadow:
-    0 24px 50px rgba(83, 55, 27, 0.16),
-    0 5px 14px rgba(83, 55, 27, 0.08);
+    0 24px 50px rgba(0, 0, 0, 0.45),
+    0 5px 14px rgba(201, 161, 106, 0.12),
+    0 0 18px rgba(201, 161, 106, 0.06);
 
   transition:
     box-shadow 0.5s ease,
@@ -129,7 +159,7 @@
   z-index: -1;
   inset: -15px;
 
-  border: 1px solid rgba(183, 122, 45, 0.55);
+  border: 1px solid rgba(201, 161, 106, 0.55);
   border-radius: 11px;
 
   content: "";
@@ -145,7 +175,7 @@
   z-index: -1;
   inset: -23px;
 
-  border: 1px solid rgba(203, 166, 108, 0.25);
+  border: 1px solid rgba(201, 161, 106, 0.22);
   border-radius: 15px;
 
   content: "";
@@ -154,14 +184,15 @@
 
 .PackageMemories__photo:hover .PackageMemories__photo-border {
   box-shadow:
-    0 30px 65px rgba(83, 55, 27, 0.22),
-    0 8px 20px rgba(83, 55, 27, 0.1);
+    0 30px 65px rgba(0, 0, 0, 0.55),
+    0 8px 20px rgba(201, 161, 106, 0.18),
+    0 0 25px rgba(201, 161, 106, 0.1);
 }
 
 .PackageMemories__photo:hover
   .PackageMemories__photo-border::before {
   inset: -10px;
-  border-color: var(--PackageMemories-gold);
+  border-color: var(--PackageMemories-light-gold);
 }
 
 .PackageMemories__photo-inner {
@@ -169,7 +200,7 @@
   height: clamp(390px, 37vw, 550px);
   overflow: hidden;
   border-radius: 5px;
-  background: #eadcc4;
+  background: #1a100b;
 }
 
 .PackageMemories__image {
@@ -191,7 +222,7 @@
   display: block;
   margin-top: 25px;
 
-  color: #a17b4b;
+  color: var(--PackageMemories-gold);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 400;
@@ -199,7 +230,9 @@
   text-align: center;
 }
 
-/* Central content */
+/* =========================================
+   CENTRAL CONTENT
+========================================= */
 
 .PackageMemories__content {
   position: relative;
@@ -234,7 +267,7 @@
 
   margin-bottom: 22px;
 
-  color: var(--PackageMemories-gold);
+  color: var(--PackageMemories-gold-light);
 }
 
 .PackageMemories__camera span {
@@ -261,7 +294,7 @@
 .PackageMemories__title {
   margin: 0;
 
-  color: #211e1c;
+  color: #f5eee5;
   font-family: "Bodoni MT", Didot, "Times New Roman", serif;
   font-size: clamp(37px, 3.2vw, 64px);
   font-weight: 400;
@@ -271,7 +304,8 @@
 
 .PackageMemories__title span {
   display: inline-block;
-  color: var(--PackageMemories-dark-gold);
+
+  color: var(--PackageMemories-light-gold);
 
   font-family: "Brush Script MT", "Segoe Script", cursive;
   font-size: 1.06em;
@@ -290,16 +324,17 @@
   max-width: 390px;
   margin: 17px auto 19px;
 
-  color: var(--PackageMemories-gold);
+  color: var(--PackageMemories-gold-light);
 }
 
 .PackageMemories__heart-divider span {
   flex: 1;
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent,
-    #c28a43,
+    #c9a16a,
     transparent
   );
 }
@@ -314,7 +349,7 @@
 .PackageMemories__subtitle {
   margin: 0 0 20px;
 
-  color: #72675b;
+  color: var(--PackageMemories-gold);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(10px, 0.85vw, 14px);
   font-weight: 400;
@@ -326,14 +361,16 @@
   max-width: 530px;
   margin: 0 auto;
 
-  color: #665e56;
+  color: #d2c5b6;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(14px, 1vw, 17px);
   font-weight: 400;
   line-height: 1.8;
 }
 
-/* Explore packages button */
+/* =========================================
+   EXPLORE PACKAGES BUTTON
+========================================= */
 
 .PackageMemories__button {
   display: inline-flex;
@@ -345,22 +382,25 @@
   margin-top: 30px;
   padding: 16px 29px;
 
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 229, 190, 0.55);
   border-radius: 50px;
 
   background: linear-gradient(
     120deg,
-    #d59a43,
-    #a96317
+    #e8c994,
+    #c9a16a 55%,
+    #987044
   );
 
   box-shadow:
-    0 10px 22px rgba(149, 91, 26, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 10px 22px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(201, 161, 106, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
-  color: #fffaf0;
+  color: #1a100b;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(14px, 1vw, 17px);
+  font-weight: 600;
   text-decoration: none;
 
   transition:
@@ -374,17 +414,19 @@
 
   background: linear-gradient(
     120deg,
-    #e0ab58,
-    #995410
+    #f1d9b1,
+    #d7b783 55%,
+    #b98a52
   );
 
   box-shadow:
-    0 15px 30px rgba(149, 91, 26, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 15px 30px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(201, 161, 106, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .PackageMemories__button:focus-visible {
-  outline: 3px solid var(--PackageMemories-dark-gold);
+  outline: 3px solid var(--PackageMemories-light-gold);
   outline-offset: 5px;
 }
 
@@ -402,13 +444,15 @@
 .PackageMemories__signature {
   margin: 24px 0 0;
 
-  color: #a78b68;
+  color: var(--PackageMemories-gold);
   font-family: "Brush Script MT", "Segoe Script", cursive;
   font-size: 20px;
   font-style: italic;
 }
 
-/* Floating botanical decorations */
+/* =========================================
+   FLOATING BOTANICAL DECORATIONS
+========================================= */
 
 .PackageMemories__botanical {
   position: absolute;
@@ -430,7 +474,9 @@
   height: auto;
   overflow: visible;
 
-  filter: drop-shadow(0 5px 7px rgba(140, 95, 36, 0.1));
+  filter: drop-shadow(
+    0 5px 7px rgba(201, 161, 106, 0.2)
+  );
 }
 
 .PackageMemories__botanical--left {
@@ -446,7 +492,9 @@
   animation-delay: 0.7s, 2s;
 }
 
-/* Golden particles */
+/* =========================================
+   GOLDEN PARTICLES
+========================================= */
 
 .PackageMemories__particle {
   position: absolute;
@@ -456,8 +504,12 @@
   height: 5px;
 
   border-radius: 50%;
-  background: #c9954c;
-  box-shadow: 0 0 12px rgba(198, 138, 55, 0.35);
+
+  background: #e8c994;
+
+  box-shadow:
+    0 0 8px rgba(232, 201, 148, 0.65),
+    0 0 16px rgba(201, 161, 106, 0.35);
 
   pointer-events: none;
 
@@ -489,7 +541,9 @@
   animation-delay: 2.2s;
 }
 
-/* Image entrance from opposite sides */
+/* =========================================
+   IMAGE ENTRANCE ANIMATIONS
+========================================= */
 
 @keyframes PackageMemories-photo-enter {
   0% {
@@ -579,7 +633,9 @@
   }
 }
 
-/* Laptop */
+/* =========================================
+   LAPTOP
+========================================= */
 
 @media (max-width: 1200px) {
   .PackageMemories {
@@ -614,7 +670,9 @@
   }
 }
 
-/* Tablet */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 900px) {
   .PackageMemories {
@@ -670,7 +728,9 @@
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 560px) {
   .PackageMemories {
@@ -796,7 +856,9 @@
   }
 }
 
-/* Extra-small mobile */
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
 
 @media (max-width: 360px) {
   .PackageMemories {
@@ -817,7 +879,9 @@
   }
 }
 
-/* Accessibility */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .PackageMemories__photo,
@@ -834,7 +898,7 @@
     transform: none;
   }
 
-  .PackageMemories__photo-frame,
+  .PackageMemories__photo-border,
   .PackageMemories__image,
   .PackageMemories__button {
     transition: none;

@@ -121,7 +121,7 @@ const GetInTouchNOW = () => {
                   >
                     <option value="event">Event</option>
                     <option value="marriage">Marriage</option>
-                    <option value="photography">Photography</option>
+                    <option value="Photogrraphy,">Photogrraphy,</option>
                     <option value="caterings">Caterings</option>
                     <option value="bridal_makeup">Bridal Makeup</option>
                     <option value="other">Other</option>

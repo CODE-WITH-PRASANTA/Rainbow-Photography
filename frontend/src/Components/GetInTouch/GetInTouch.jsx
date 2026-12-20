@@ -8,7 +8,7 @@ import headingFlower from "../../assets/TwinFlower-1.webp";
 
 /* ================= CONSTANTS ================= */
 
-const EMAIL = "Rainbowphotography555@gmail.com";
+const EMAIL = "RainbowPhotogrraphy,555@gmail.com";
 const PHONE_DISPLAY = "+91 7375971966";
 const PHONE_LINK = "+917375971966";
 const ADDRESS = "Charampa, Bhadrak, Odisha - 756101";

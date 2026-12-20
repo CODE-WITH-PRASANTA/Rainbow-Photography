@@ -216,7 +216,7 @@ const PricingMain = () => {
         </h2>
 
         <p className="PricingMain__subtitle">
-          Transparent, all-inclusive wedding cinema and photography packages
+          Transparent, all-inclusive wedding cinema and Photogrraphy, packages
           crafted to preserve your once-in-a-lifetime moments forever.
         </p>
       </header>

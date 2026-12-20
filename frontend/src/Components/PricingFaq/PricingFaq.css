@@ -1,16 +1,17 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* =========================================
-   PRICING FAQ — Rainbow Photogrraphy
+   PRICING FAQ — DARK ESPRESSO & CHAMPAGNE GOLD
 ========================================= */
 
 .PricingFaq {
-  --PricingFaq-gold: #c58a3a;
-  --PricingFaq-gold-dark: #9c641f;
-  --PricingFaq-gold-light: #f0d3a4;
-  --PricingFaq-ink: #242321;
-  --PricingFaq-muted: #6b6762;
-  --PricingFaq-cream: #fbf5e9;
+  --PricingFaq-gold: #c49a65;
+  --PricingFaq-gold-dark: #a87942;
+  --PricingFaq-gold-light: #e5c99b;
+  --PricingFaq-ink: #f5ecdf;
+  --PricingFaq-muted: #c4b6a5;
+  --PricingFaq-cream: #100b08;
 
   position: relative;
   isolation: isolate;
@@ -29,24 +30,28 @@
   box-sizing: border-box;
 }
 
-/* Background layers */
+/* =========================================
+   BACKGROUND LAYERS
+========================================= */
+
 .PricingFaq__background {
   position: absolute;
   z-index: -5;
   inset: 0;
+
   background:
     radial-gradient(
-      ellipse at 45% 45%,
-      rgba(255, 255, 255, 0.98) 0%,
-      rgba(255, 252, 245, 0.96) 43%,
-      rgba(250, 239, 220, 0.84) 100%
+      ellipse at 50% 40%,
+      rgba(67, 42, 25, 0.42) 0%,
+      rgba(31, 19, 12, 0.45) 42%,
+      transparent 78%
     ),
     linear-gradient(
       115deg,
-      #f0dfc4 0%,
-      #fffaf1 26%,
-      #fffdf9 56%,
-      #f4e5ce 100%
+      #1b100a 0%,
+      #100b08 35%,
+      #160e09 68%,
+      #24150c 100%
     );
 }
 
@@ -56,24 +61,27 @@
   width: 340px;
   height: 380px;
   border-radius: 50%;
-  filter: blur(95px);
-  opacity: 0.2;
+  filter: blur(100px);
+  opacity: 0.16;
   pointer-events: none;
 }
 
 .PricingFaq__glow--left {
   top: 10%;
   left: -200px;
-  background: #d6a75e;
+  background: #b77b3e;
 }
 
 .PricingFaq__glow--right {
   right: -180px;
   bottom: 0;
-  background: #d6b27d;
+  background: #d2a66d;
 }
 
-/* Main container */
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
 .PricingFaq__container {
   position: relative;
   z-index: 2;
@@ -86,7 +94,10 @@
   margin: 0 auto;
 }
 
-/* Left side content */
+/* =========================================
+   LEFT SIDE CONTENT
+========================================= */
+
 .PricingFaq__intro {
   position: sticky;
   top: 40px;
@@ -102,7 +113,7 @@
   color: var(--PricingFaq-gold);
   font-family: 'Inter', sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.26em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -146,10 +157,10 @@
   flex-direction: column;
   align-items: flex-start;
   margin: 0;
-  color: #1a1a1a;
+  color: #f5eee4;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(38px, 4vw, 58px);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-align: left;
@@ -157,7 +168,7 @@
 
 .PricingFaq__title span {
   margin-top: 6px;
-  color: var(--PricingFaq-gold-dark);
+  color: var(--PricingFaq-gold-light);
   font-style: italic;
   font-weight: 400;
   font-family: "Playfair Display", Georgia, serif;
@@ -169,7 +180,7 @@
   color: var(--PricingFaq-muted);
   font-family: 'Inter', sans-serif;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.9;
   text-align: left;
 }
 
@@ -179,7 +190,7 @@
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 26px;
-  color: #55524e;
+  color: #e4d5c2;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -189,7 +200,7 @@
 }
 
 .PricingFaq__contact-link span {
-  color: var(--PricingFaq-gold-dark);
+  color: var(--PricingFaq-gold-light);
   font-weight: 700;
 }
 
@@ -197,19 +208,22 @@
   width: 17px;
   height: 17px;
   margin-left: 4px;
-  color: var(--PricingFaq-gold-dark);
+  color: var(--PricingFaq-gold);
   transition: transform 0.3s ease;
 }
 
 .PricingFaq__contact-link:hover {
-  color: var(--PricingFaq-gold-dark);
+  color: var(--PricingFaq-gold-light);
 }
 
 .PricingFaq__contact-link:hover svg {
   transform: translateX(5px);
 }
 
-/* Right side list */
+/* =========================================
+   RIGHT SIDE FAQ LIST
+========================================= */
+
 .PricingFaq__list {
   display: flex;
   flex-direction: column;
@@ -218,19 +232,35 @@
   min-width: 0;
 }
 
-/* Accordion item */
+/* =========================================
+   ACCORDION ITEM
+========================================= */
+
 .PricingFaq__item {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid rgba(197, 138, 58, 0.35);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.65);
-  box-shadow: 0 4px 14px rgba(129, 91, 39, 0.03);
-  backdrop-filter: blur(6px);
+
+  border: 1px solid rgba(196, 154, 101, 0.27);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    125deg,
+    rgba(49, 32, 21, 0.82),
+    rgba(25, 17, 12, 0.92)
+  );
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(229, 201, 155, 0.04);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
   opacity: 0;
   animation: PricingFaq-item-enter 0.7s ease-out forwards;
   animation-delay: calc(0.18s + var(--PricingFaq-item-index) * 0.1s);
+
   transition:
     border-color 0.3s ease,
     background-color 0.3s ease,
@@ -239,23 +269,38 @@
 
 .PricingFaq__item--open {
   border-color: var(--PricingFaq-gold);
-  background: rgba(255, 253, 248, 0.98);
-  box-shadow: 0 10px 30px rgba(129, 91, 39, 0.09);
+
+  background: linear-gradient(
+    125deg,
+    rgba(61, 40, 25, 0.96),
+    rgba(34, 23, 15, 0.98)
+  );
+
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.28),
+    0 0 20px rgba(196, 154, 101, 0.06),
+    inset 0 1px 0 rgba(229, 201, 155, 0.08);
 }
 
-/* Question button */
+/* =========================================
+   QUESTION BUTTON
+========================================= */
+
 .PricingFaq__question {
   position: relative;
   display: grid;
   grid-template-columns: 44px 38px minmax(0, 1fr) 24px;
   align-items: center;
   gap: 14px;
+
   width: 100%;
   min-height: 82px;
   padding: 18px 24px;
+
   border: none;
   color: var(--PricingFaq-ink);
   background: transparent;
+
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -267,25 +312,33 @@
   border-radius: 12px;
 }
 
-/* Plus toggle icon */
+/* =========================================
+   PLUS TOGGLE ICON
+========================================= */
+
 .PricingFaq__plus {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  border: 1px solid rgba(255, 235, 201, 0.35);
   border-radius: 50%;
+
   background: linear-gradient(
     145deg,
-    #e9b66e,
-    #ca8d3e 55%,
-    #b6792d
+    #e0bf8c,
+    #bd8b52 55%,
+    #966332
   );
+
   box-shadow:
-    0 4px 12px rgba(165, 107, 34, 0.18),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    0 5px 15px rgba(0, 0, 0, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease,
@@ -297,7 +350,7 @@
   width: 16px;
   height: 2px;
   border-radius: 3px;
-  background: #ffffff;
+  background: #fffaf0;
   transition: transform 0.3s ease;
 }
 
@@ -308,51 +361,68 @@
 .PricingFaq__item--open .PricingFaq__plus {
   background: linear-gradient(
     145deg,
-    #bd853b,
-    #9b621f
+    #d9b47c,
+    #a97842
   );
-  box-shadow: 0 5px 14px rgba(165, 107, 34, 0.24);
+
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, 0.3),
+    0 0 12px rgba(196, 154, 101, 0.15);
 }
 
 .PricingFaq__item--open .PricingFaq__plus span:last-child {
   transform: rotate(0deg);
 }
 
-/* Number */
+/* =========================================
+   QUESTION NUMBER
+========================================= */
+
 .PricingFaq__number {
   display: flex;
   align-items: center;
   align-self: stretch;
   justify-content: flex-start;
-  border-right: 1px solid rgba(197, 138, 58, 0.4);
-  color: var(--PricingFaq-gold-dark);
+
+  border-right: 1px solid rgba(196, 154, 101, 0.4);
+
+  color: var(--PricingFaq-gold-light);
   font-family: 'Playfair Display', serif;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
 }
 
-/* Question title */
+/* =========================================
+   QUESTION TITLE
+========================================= */
+
 .PricingFaq__question-text {
   position: relative;
   z-index: 1;
-  color: #242220;
+
+  color: #f3e8d9;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(16px, 1.35vw, 20px);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.45;
+
   transition: color 0.3s ease;
 }
 
 .PricingFaq__item--open .PricingFaq__question-text {
-  color: var(--PricingFaq-gold-dark);
+  color: var(--PricingFaq-gold-light);
 }
 
-/* Chevron */
+/* =========================================
+   CHEVRON
+========================================= */
+
 .PricingFaq__chevron {
   display: flex;
   align-items: center;
   justify-content: center;
+
   color: var(--PricingFaq-gold);
   transition: transform 0.35s ease;
 }
@@ -365,14 +435,18 @@
 
 .PricingFaq__item--open .PricingFaq__chevron {
   transform: rotate(180deg);
-  color: var(--PricingFaq-gold-dark);
+  color: var(--PricingFaq-gold-light);
 }
 
-/* Expandable content */
+/* =========================================
+   EXPANDABLE ANSWER
+========================================= */
+
 .PricingFaq__answer-wrapper {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
+
   transition:
     grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.5, 1),
     opacity 0.3s ease;
@@ -391,24 +465,31 @@
 .PricingFaq__answer {
   margin: 0 28px 0 120px;
   padding: 0 0 24px;
-  color: var(--PricingFaq-muted);
+
+  color: #c8b9a7;
   font-family: 'Inter', sans-serif;
   font-size: 14.5px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 .PricingFaq__item--open .PricingFaq__answer {
   animation: PricingFaq-answer-enter 0.35s ease-out both;
 }
 
-/* Decorative leaves */
+/* =========================================
+   DECORATIVE LEAVES
+========================================= */
+
 .PricingFaq__botanical {
   position: absolute;
   z-index: -1;
+
   width: clamp(95px, 12vw, 180px);
+
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.55;
   transform-origin: center;
+
   animation: PricingFaq-leaf-float 8s ease-in-out infinite;
 }
 
@@ -417,7 +498,8 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 4px 7px rgba(121, 82, 32, 0.06));
+
+  filter: drop-shadow(0 4px 8px rgba(196, 154, 101, 0.12));
 }
 
 .PricingFaq__botanical--left {
@@ -441,21 +523,31 @@
   transform: scaleX(-1) rotate(-10deg);
 }
 
-/* Bottom ornament */
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
 .PricingFaq__bottom-ornament {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
+
   margin: 45px auto 0;
+
   color: var(--PricingFaq-gold);
-  opacity: 0.65;
+  opacity: 0.75;
 }
 
 .PricingFaq__bottom-ornament span {
   width: 45px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, currentColor);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    currentColor
+  );
 }
 
 .PricingFaq__bottom-ornament span:last-child {
@@ -468,12 +560,16 @@
   height: 17px;
 }
 
-/* Keyframes */
+/* =========================================
+   KEYFRAMES
+========================================= */
+
 @keyframes PricingFaq-intro-enter {
   from {
     opacity: 0;
     transform: translateY(22px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -485,6 +581,7 @@
     opacity: 0;
     transform: translateY(22px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -496,6 +593,7 @@
     opacity: 0;
     transform: translateY(-5px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -506,35 +604,53 @@
   0%, 100% {
     transform: translateY(0) rotate(-2deg);
   }
+
   25% {
     transform: translateY(-8px) rotate(1deg);
   }
+
   50% {
     transform: translateY(-14px) rotate(3deg);
   }
+
   75% {
     transform: translateY(-6px) rotate(0deg);
   }
 }
 
-/* Hover effects */
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
 @media (hover: hover) and (pointer: fine) {
   .PricingFaq__item:hover {
-    border-color: var(--PricingFaq-gold);
-    background: rgba(255, 253, 248, 0.95);
-    box-shadow: 0 7px 22px rgba(129, 91, 39, 0.07);
+    border-color: rgba(216, 181, 130, 0.8);
+
+    background: linear-gradient(
+      125deg,
+      rgba(58, 38, 24, 0.96),
+      rgba(30, 20, 13, 0.98)
+    );
+
+    box-shadow:
+      0 9px 26px rgba(0, 0, 0, 0.3),
+      0 0 15px rgba(196, 154, 101, 0.06);
   }
 
-  .PricingFaq__item:not(.PricingFaq__item--open):hover .PricingFaq__plus {
+  .PricingFaq__item:not(.PricingFaq__item--open):hover
+  .PricingFaq__plus {
     transform: scale(1.06);
   }
 
   .PricingFaq__question:hover .PricingFaq__question-text {
-    color: var(--PricingFaq-gold-dark);
+    color: var(--PricingFaq-gold-light);
   }
 }
 
-/* Tablet */
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 1024px) {
   .PricingFaq {
     padding: 65px 30px 45px;
@@ -575,7 +691,10 @@
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 768px) {
   .PricingFaq {
     padding: 55px 18px 36px;
@@ -660,7 +779,10 @@
   }
 }
 
-/* Small mobile */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 420px) {
   .PricingFaq__question {
     grid-template-columns: 32px 24px minmax(0, 1fr) 18px;
@@ -688,7 +810,10 @@
   }
 }
 
-/* Reduced motion preference */
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .PricingFaq__intro,
   .PricingFaq__item,

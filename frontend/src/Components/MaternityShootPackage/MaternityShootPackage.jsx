@@ -222,7 +222,7 @@ const MaternityShootPackage = () => {
         <header className="MaternityShootPackage__header">
           <span className="MaternityShootPackage__eyebrow">{BRAND}</span>
           <h2 className="MaternityShootPackage__title" id="MaternityShootPackage-title">
-            Engagement &amp; Couple Photography{' '}
+            Engagement &amp; Couple Photogrraphy,{' '}
             <span className="MaternityShootPackage__title-accent">Packages</span>
           </h2>
           <span className="MaternityShootPackage__divider" aria-hidden="true" />
@@ -395,7 +395,7 @@ const MaternityShootPackage = () => {
           <h3 className="MaternityShootPackage__custom-title">Customize Your Package</h3>
           <p className="MaternityShootPackage__custom-text">
             Every couple&rsquo;s story is unique. Let us know your engagement venue,
-            ceremony rituals, or shoot ideas, and we will tailor a custom photography
+            ceremony rituals, or shoot ideas, and we will tailor a custom Photogrraphy,
             and film package for you.
           </p>
           <a className="MaternityShootPackage__button MaternityShootPackage__button--solid" href={CONTACT_LINK}>

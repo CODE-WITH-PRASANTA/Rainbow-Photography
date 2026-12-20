@@ -47,7 +47,7 @@ const normalizeGalleryItem = (item, index) => ({
   ...item,
   id: item._id || item.id || `gallery-${index}`,
   title: item.title || `Photograph ${index + 1}`,
-  category: item.category || "Photography",
+  category: item.category || "Photogrraphy,",
   image: normalizeImageUrl(
     item.image || item.imageUrl || item.url
   ),

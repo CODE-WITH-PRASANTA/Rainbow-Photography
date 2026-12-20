@@ -23,7 +23,7 @@ const Home = () => {
       <HomeWedingClicks />
       <PricingMain/>
       <HomeScoring />
-      <HomeNews />
+      <HomeNews/>
       <GetInTouch/>
     </div>
   )

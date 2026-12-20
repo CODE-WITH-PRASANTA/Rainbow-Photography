@@ -1,23 +1,23 @@
+
 import React, { useEffect, useState, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../../assets/logo-bg.png";
+import logo from "../../assets/LOGO2-removebg-preview.webp";
 
 const serviceItems = [
   { name: "Bridal Photoshoot", path: "/service/bridal" },
-   { name: "Pre-wedding & Post wedding Shoot", path: "/service/wedding" },
+  { name: "Pre-wedding & Post wedding Shoot", path: "/service/wedding" },
   { name: "Engagement Shoot", path: "/service/maternity" },
   { name: "Wedding Shoot", path: "/service/birthday" },
   { name: "Haldi & Mehendi", path: "/service/baby-shoot" },
   { name: "Reception", path: "/service/advertise" },
- 
 ];
 
 const navItems = [
   { name: "Home", path: "/", end: true },
   { name: "About", path: "/about" },
-  { name: "Show Case", path: "/gallery" },
-  { name: "Pricing", path: "/package" },
+  { name: "Show Case", path: "/showcase" },
+  { name: "Pricing", path: "/pricing" },
   {
     name: "Service",
     path: "/service",
@@ -32,31 +32,38 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  
+
   const dropdownRef = useRef(null);
   const location = useLocation();
 
-  const isServiceActive = serviceItems.some(
-    (item) => location.pathname === item.path
-  ) || location.pathname === "/service";
+  const isServiceActive =
+    serviceItems.some((item) => location.pathname === item.path) ||
+    location.pathname === "/service";
 
   const closeMobileMenu = () => {
     setMobileOpen(false);
     setMobileServicesOpen(false);
   };
 
-  // Close desktop dropdown on outside click
+  // Close desktop dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
         setDesktopDropdownOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
-  // Lock body scroll and listen for Escape key
+  // Lock body scroll and handle Escape key
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
 
@@ -68,13 +75,14 @@ const Navbar = () => {
     };
 
     window.addEventListener("keydown", handleEscape);
+
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleEscape);
     };
   }, [mobileOpen]);
 
-  // Close menus on route change
+  // Close menus when route changes
   useEffect(() => {
     closeMobileMenu();
     setDesktopDropdownOpen(false);
@@ -82,19 +90,22 @@ const Navbar = () => {
 
   return (
     <>
+      {/* ================= NAVBAR ================= */}
+
       <header className="rp-navbar">
         <nav className="rp-nav-container" aria-label="Main navigation">
-          {/* Logo */}
+
+          {/* LOGO */}
           <NavLink
             to="/"
             className="rp-logo"
-            aria-label="Rainbow Photogrraphy home"
+            aria-label="Rainbow Photogrraphy, home"
             onClick={closeMobileMenu}
           >
-            <img src={logo} alt="Rainbow Photogrraphy" />
+            <img src={logo} alt="Rainbow Photogrraphy," />
           </NavLink>
 
-          {/* Desktop Navigation */}
+          {/* DESKTOP NAVIGATION */}
           <ul className="rp-nav-menu">
             {navItems.map((item) => {
               if (item.isDropdown) {
@@ -115,9 +126,12 @@ const Navbar = () => {
                       }`}
                       aria-haspopup="true"
                       aria-expanded={desktopDropdownOpen}
-                      onClick={() => setDesktopDropdownOpen(!desktopDropdownOpen)}
+                      onClick={() =>
+                        setDesktopDropdownOpen(!desktopDropdownOpen)
+                      }
                     >
                       <span>{item.name}</span>
+
                       <svg
                         className="rp-dropdown-chevron"
                         viewBox="0 0 24 24"
@@ -133,7 +147,7 @@ const Navbar = () => {
                       </svg>
                     </button>
 
-                    {/* Desktop Dropdown Menu */}
+                    {/* DESKTOP DROPDOWN */}
                     <div className="rp-dropdown-menu">
                       <div className="rp-dropdown-inner">
                         {item.children.map((subItem) => (
@@ -141,12 +155,18 @@ const Navbar = () => {
                             key={subItem.path}
                             to={subItem.path}
                             className={({ isActive }) =>
-                              `rp-dropdown-link ${isActive ? "active" : ""}`
+                              `rp-dropdown-link ${
+                                isActive ? "active" : ""
+                              }`
                             }
-                            onClick={() => setDesktopDropdownOpen(false)}
+                            onClick={() =>
+                              setDesktopDropdownOpen(false)
+                            }
                           >
                             <span className="rp-dropdown-bullet" />
-                            <span className="rp-dropdown-text">{subItem.name}</span>
+                            <span className="rp-dropdown-text">
+                              {subItem.name}
+                            </span>
                           </NavLink>
                         ))}
                       </div>
@@ -163,6 +183,7 @@ const Navbar = () => {
                     className={({ isActive }) =>
                       `rp-nav-link ${isActive ? "active" : ""}`
                     }
+                    onClick={closeMobileMenu}
                   >
                     {item.name}
                   </NavLink>
@@ -171,12 +192,16 @@ const Navbar = () => {
             })}
           </ul>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
-            className={`rp-menu-toggle ${mobileOpen ? "is-open" : ""}`}
+            className={`rp-menu-toggle ${
+              mobileOpen ? "is-open" : ""
+            }`}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-label={
+              mobileOpen ? "Close navigation" : "Open navigation"
+            }
             aria-expanded={mobileOpen}
             aria-controls="rp-mobile-navigation"
           >
@@ -187,27 +212,38 @@ const Navbar = () => {
         </nav>
       </header>
 
-      {/* Mobile Backdrop Overlay */}
+      {/* ================= MOBILE OVERLAY ================= */}
+
       <button
         type="button"
-        className={`rp-nav-overlay ${mobileOpen ? "visible" : ""}`}
+        className={`rp-nav-overlay ${
+          mobileOpen ? "visible" : ""
+        }`}
         onClick={closeMobileMenu}
         aria-label="Close navigation menu"
         tabIndex={mobileOpen ? 0 : -1}
         aria-hidden={!mobileOpen}
       />
 
-      {/* Mobile Drawer */}
+      {/* ================= MOBILE SIDEBAR ================= */}
+
       <aside
         id="rp-mobile-navigation"
-        className={`rp-mobile-menu ${mobileOpen ? "is-open" : ""}`}
+        className={`rp-mobile-menu ${
+          mobileOpen ? "is-open" : ""
+        }`}
         aria-label="Mobile navigation"
         aria-hidden={!mobileOpen}
-        inert={!mobileOpen ? "" : undefined}
+        inert={!mobileOpen}
       >
+        {/* MOBILE HEADER */}
         <div className="rp-mobile-header">
-          <NavLink to="/" onClick={closeMobileMenu} className="rp-mobile-logo">
-            <img src={logo} alt="Rainbow Photogrraphy" />
+          <NavLink
+            to="/"
+            onClick={closeMobileMenu}
+            className="rp-mobile-logo"
+          >
+            <img src={logo} alt="Rainbow Photogrraphy," />
           </NavLink>
 
           <button
@@ -220,25 +256,37 @@ const Navbar = () => {
           </button>
         </div>
 
-        <p className="rp-mobile-caption">CAPTURE YOUR MOMENTS</p>
+        <p className="rp-mobile-caption">
+          CAPTURE YOUR MOMENTS
+        </p>
 
+        {/* MOBILE LINKS */}
         <ul className="rp-mobile-links">
           {navItems.map((item, index) => {
             const formattedIndex = String(index + 1).padStart(2, "0");
 
             if (item.isDropdown) {
               return (
-                <li key={item.name} className="rp-mobile-accordion-item">
+                <li
+                  key={item.name}
+                  className="rp-mobile-accordion-item"
+                >
                   <button
                     type="button"
                     className={`rp-mobile-link rp-mobile-accordion-btn ${
                       isServiceActive ? "active" : ""
                     } ${mobileServicesOpen ? "expanded" : ""}`}
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                    onClick={() =>
+                      setMobileServicesOpen(!mobileServicesOpen)
+                    }
                     aria-expanded={mobileServicesOpen}
                   >
-                    <span className="rp-mobile-number">{formattedIndex}</span>
+                    <span className="rp-mobile-number">
+                      {formattedIndex}
+                    </span>
+
                     <span>{item.name}</span>
+
                     <span
                       className={`rp-mobile-arrow rp-accordion-icon ${
                         mobileServicesOpen ? "rotate" : ""
@@ -249,7 +297,7 @@ const Navbar = () => {
                     </span>
                   </button>
 
-                  {/* Collapsible Mobile Sub-items */}
+                  {/* MOBILE SERVICE ACCORDION */}
                   <div
                     className={`rp-mobile-sublist-wrapper ${
                       mobileServicesOpen ? "open" : ""
@@ -262,10 +310,15 @@ const Navbar = () => {
                             to={subItem.path}
                             onClick={closeMobileMenu}
                             className={({ isActive }) =>
-                              `rp-mobile-sublink ${isActive ? "active" : ""}`
+                              `rp-mobile-sublink ${
+                                isActive ? "active" : ""
+                              }`
                             }
                           >
-                            <span className="rp-sublink-bullet">✦</span>
+                            <span className="rp-sublink-bullet">
+                              ✦
+                            </span>
+
                             <span>{subItem.name}</span>
                           </NavLink>
                         </li>
@@ -283,12 +336,21 @@ const Navbar = () => {
                   end={item.end}
                   onClick={closeMobileMenu}
                   className={({ isActive }) =>
-                    `rp-mobile-link ${isActive ? "active" : ""}`
+                    `rp-mobile-link ${
+                      isActive ? "active" : ""
+                    }`
                   }
                 >
-                  <span className="rp-mobile-number">{formattedIndex}</span>
+                  <span className="rp-mobile-number">
+                    {formattedIndex}
+                  </span>
+
                   <span>{item.name}</span>
-                  <span className="rp-mobile-arrow" aria-hidden="true">
+
+                  <span
+                    className="rp-mobile-arrow"
+                    aria-hidden="true"
+                  >
                     ↗
                   </span>
                 </NavLink>
@@ -297,10 +359,13 @@ const Navbar = () => {
           })}
         </ul>
 
+        {/* MOBILE FOOTER */}
         <div className="rp-mobile-footer">
           <span className="rp-footer-line" />
+
           <p>Every picture tells a story.</p>
-          <span>Rainbow Photogrraphy</span>
+
+          <span>Rainbow Photogrraphy,</span>
         </div>
       </aside>
     </>

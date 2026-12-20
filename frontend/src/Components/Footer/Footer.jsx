@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
-import logo from "../../assets/LOGO2-removebg-preview.png";
+import logo from "../../assets/LOGO2-removebg-preview.webp";
 import bubbles from "../../assets/icon-bubbles.webp";
 import leafLeft from "../../assets/icon-leaves-12.webp";
 import leafRight from "../../assets/icon-leaves-13.webp";
@@ -20,7 +20,7 @@ import {
 import { FaFacebookF, FaGoogle, FaInstagram, FaXTwitter } from "react-icons/fa6";
 
 /* ---------- EDIT YOUR DETAILS HERE ---------- */
-const EMAIL = "Rainbowphotography555@gmail.com.com";
+const EMAIL = "Rainbowphotography555@gmail.com";
 const PHONE_DISPLAY = "+91 7375971966";
 const PHONE_LINK = "+917375971966";
 const ADDRESS = "Charampa, Bhadrak, Odisha - 756101";
@@ -33,7 +33,7 @@ const quickLinks = [
   { label: "About Us", to: "/about" },
   { label: "Show Case", to: "/showcase" },
   { label: "Pricing", to: "/pricing" },
-  { label: "Service", to: "/service" },
+  { label: "Service", to: "/service/bridal" },
   { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ];

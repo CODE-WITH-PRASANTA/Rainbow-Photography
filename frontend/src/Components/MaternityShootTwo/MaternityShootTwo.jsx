@@ -42,8 +42,8 @@ const normalizeGalleryItem = (item) => {
     image: normalizeImageUrl(item.image),
     category: category?.id || "",
     categoryLabel: item.subCategory || "",
-    title: item.title || item.subCategory || "Engagement photography",
-    alt: item.title || `${item.subCategory || "Engagement"} photography`,
+    title: item.title || item.subCategory || "Engagement Photogrraphy,",
+    alt: item.title || `${item.subCategory || "Engagement"} Photogrraphy,`,
   };
 };
 
@@ -280,7 +280,7 @@ const MaternityShootTwo = () => {
             className="MaternityShootTwo__title"
             id="MaternityShootTwo-title"
           >
-            Engagement &amp; Couple Photography Portfolio
+            Engagement &amp; Couple Photogrraphy, Portfolio
           </h2>
 
           <span
@@ -290,7 +290,7 @@ const MaternityShootTwo = () => {
 
           <p className="MaternityShootTwo__subtitle">
             Celebrate the beginning of your forever with our romantic engagement
-            and ring-ceremony photography portfolio.
+            and ring-ceremony Photogrraphy, portfolio.
           </p>
         </header>
 

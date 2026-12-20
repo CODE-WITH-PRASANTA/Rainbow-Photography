@@ -1,0 +1,252 @@
+
+/* =========================================
+   ABOUT BREADCRUMB - RAINBOW PHOTOGRAPHY
+========================================= */
+
+.about-hero-section {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  min-height: 230px;
+  max-height: 230px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background-size: cover;
+  background-position: center 38%;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   DARK OVERLAY
+========================================= */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    rgba(12, 8, 5, 0.68) 0%,
+    rgba(15, 10, 7, 0.48) 50%,
+    rgba(8, 7, 6, 0.72) 100%
+  );
+
+  z-index: 1;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1200px;
+
+  text-align: center;
+  color: #ffffff;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+
+  margin: 0 0 10px;
+
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+
+  color: #ffffff;
+
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  flex-wrap: wrap;
+
+  font-family: 'Poppins', sans-serif;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  letter-spacing: 0.8px;
+}
+
+/* Breadcrumb links */
+
+.breadcrumb-item {
+  color: #ffffff;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.breadcrumb-item:hover {
+  color: #e5bd78;
+  opacity: 1;
+}
+
+/* Active breadcrumb */
+
+.breadcrumb-item.active {
+  color: #e5bd78;
+
+  pointer-events: none;
+}
+
+/* Separator */
+
+.breadcrumb-separator {
+  display: flex;
+  align-items: center;
+
+  color: #d9ac70;
+  opacity: 0.9;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .about-hero-section {
+    height: 250px;
+    min-height: 250px;
+    max-height: 250px;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .about-hero-section {
+    height: 220px;
+    min-height: 220px;
+    max-height: 220px;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+  .about-hero-section {
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+
+    padding: 18px;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+  }
+
+  .breadcrumb {
+    font-size: 0.82rem;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .about-hero-section {
+    height: 170px;
+    min-height: 170px;
+    max-height: 170px;
+
+    padding: 14px 12px;
+
+    background-position: center center;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+
+    margin-bottom: 8px;
+
+    letter-spacing: 0.8px;
+  }
+
+  .breadcrumb {
+    gap: 7px;
+    font-size: 0.75rem;
+    letter-spacing: 0.4px;
+  }
+
+  .breadcrumb-separator svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .about-hero-section {
+    height: 155px;
+    min-height: 155px;
+    max-height: 155px;
+  }
+
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.72rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumb-item {
+    transition: none;
+  }
+}

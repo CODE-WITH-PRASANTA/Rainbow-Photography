@@ -260,7 +260,7 @@ const BirthdaySpecialTwo = () => {
           image: item.image,
           category: item.category,
           subCategory: item.subCategory,
-          alt: item.title || `${item.subCategory} wedding photography`,
+          alt: item.title || `${item.subCategory} wedding Photogrraphy,`,
         }));
 
       setPhotos(weddingPhotos);
@@ -434,7 +434,7 @@ const BirthdaySpecialTwo = () => {
             className="BirthdaySpecialTwo__title"
             id="BirthdaySpecialTwo-title"
           >
-            Wedding Photography Portfolio
+            Wedding Photogrraphy, Portfolio
           </h2>
 
           <span
@@ -445,7 +445,7 @@ const BirthdaySpecialTwo = () => {
           <p className="BirthdaySpecialTwo__subtitle">
             Relive every sacred vow, joyful mehendi dance, vibrant
             haldi ritual, and grand reception moment through our
-            timeless wedding photography.
+            timeless wedding Photogrraphy,.
           </p>
 
         </header>

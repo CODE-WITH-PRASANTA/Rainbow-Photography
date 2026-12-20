@@ -1,4 +1,4 @@
-// WonderfullCopule.jsx
+
 import React, { useEffect } from "react";
 import "./WonderfullCopule.css";
 
@@ -15,7 +15,10 @@ const WonderfullCopule = () => {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add(`${base}__show`);
+          if (e.isIntersecting) {
+            e.target.classList.add(`${base}__show`);
+            io.unobserve(e.target);
+          }
         });
       },
       { threshold: 0.15 }
@@ -23,11 +26,11 @@ const WonderfullCopule = () => {
 
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [base]);
+  }, []);
 
   return (
     <section className={base} aria-labelledby="featured-story-title">
-      {/* Decorative right floral */}
+
       <img
         src={floral}
         alt=""
@@ -36,25 +39,29 @@ const WonderfullCopule = () => {
         loading="lazy"
       />
 
-      {/* Watermark branding */}
       <div className={`${base}__watermark`} aria-hidden="true">
         RAINBOW
       </div>
 
       <div className={`${base}__container`}>
         <div className={`${base}__grid`}>
+
           {/* LEFT COLUMN */}
           <div className={`${base}__left ${base}__animate`}>
+
             <div className={`${base}__imgSmall`}>
               <img
                 src={event1}
-                alt="Romantic portrait of an intimate wedding couple by Rainbow Photogrraphy"
+                alt="Romantic wedding couple photographed by Rainbow Photogrraphy,"
                 loading="lazy"
               />
             </div>
 
             <div className={`${base}__quote`}>
-              <span className={`${base}__tag`}>FEATURED LOVE STORY</span>
+              <span className={`${base}__tag`}>
+                FEATURED LOVE STORY
+              </span>
+
               <p>
                 TWO SOULS, ONE HEARTBEAT.
                 <br />
@@ -66,29 +73,44 @@ const WonderfullCopule = () => {
               <a
                 href="#portfolio"
                 className={`${base}__btn`}
-                aria-label="Explore more featured wedding stories and gallery"
+                aria-label="Explore featured wedding gallery"
               >
                 <span>VIEW GALLERY</span>
+                <span className={`${base}__btnArrow`}>↗</span>
               </a>
             </div>
           </div>
 
           {/* RIGHT COLUMN */}
           <div className={`${base}__right`}>
+
             <div className={`${base}__text ${base}__animate`}>
-              <h2 id="featured-story-title" className={`${base}__heading`}>
-                Framing Pure Emotion, Lighting & Love
+              <span className={`${base}__eyebrow`}>
+                THE ART OF STORYTELLING
+              </span>
+
+              <h2
+                id="featured-story-title"
+                className={`${base}__heading`}
+              >
+                Framing Pure Emotion,
+                <span> Lighting & Love</span>
               </h2>
 
               <p className={`${base}__desc`}>
-                From the gentle morning prep jitters to the triumphant sacred vows,
-                Rainbow Photogrraphy preserves every subtle nuance with delicate artistic care.
-                We craft evocative, cinematic visual heirlooms where natural light, genuine
-                unscripted laughter, and timeless romance shine effortlessly.
+                From the gentle morning preparation to the beautiful
+                sacred vows, Rainbow Photogrraphy, preserves every
+                subtle nuance with delicate artistic care. We craft
+                evocative, cinematic visual heirlooms where natural
+                light, genuine unscripted laughter, and timeless
+                romance shine effortlessly.
               </p>
 
               <div className={`${base}__time`}>
-                <span className={`${base}__clock`} aria-hidden="true">
+                <span
+                  className={`${base}__clock`}
+                  aria-hidden="true"
+                >
                   <svg viewBox="0 0 24 24" width="20" height="20">
                     <path
                       d="M12 8v5l3 2"
@@ -108,6 +130,7 @@ const WonderfullCopule = () => {
                     />
                   </svg>
                 </span>
+
                 <span className={`${base}__timeText`}>
                   DESTINATION & ROYAL WEDDING SPECIALISTS
                 </span>
@@ -117,10 +140,11 @@ const WonderfullCopule = () => {
             <div className={`${base}__imgLarge ${base}__animate`}>
               <img
                 src={event2}
-                alt="Cinematic outdoor wedding celebration captured by Rainbow Photogrraphy"
+                alt="Cinematic outdoor wedding celebration captured by Rainbow Photogrraphy,"
                 loading="lazy"
               />
             </div>
+
           </div>
         </div>
       </div>

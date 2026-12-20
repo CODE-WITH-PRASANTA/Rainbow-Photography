@@ -1,29 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 
 /* ==========================================================
-   BridalShootTwo
-   ========================================================== */
+   BridalShootTwo - Luxury Dark Brown & Champagne Gold Theme
+========================================================== */
 
 .BridalShootTwo {
-  --bst2-gold: #d9ac45;
-  --bst2-gold-light: #f7e2a1;
-  --bst2-gold-dark: #a97a1e;
-  --bst2-gold-text: #2b1c04;
-  --bst2-gold-gradient: linear-gradient(135deg, #f7e2a1 0%, #e0b44e 38%, #c18f2b 70%, #a97a1e 100%);
-  --bst2-gold-glow: rgba(217, 172, 69, 0.4);
-  --bst2-ink: #16120e;
-  --bst2-muted: #6f675d;
-  --bst2-bg: #fbf8f3;
+  --bst2-gold: #c49a65;
+  --bst2-gold-light: #f1d5a5;
+  --bst2-gold-dark: #936a3c;
+  --bst2-gold-text: #24150c;
+
+  --bst2-gold-gradient:
+    linear-gradient(135deg,
+      #f2d9ac 0%,
+      #d9b47d 35%,
+      #bb8951 70%,
+      #936a3c 100%);
+
+  --bst2-gold-glow: rgba(196, 154, 101, 0.28);
+
+  --bst2-ink: #f5eee5;
+  --bst2-muted: #c7b9a9;
+
+  --bst2-bg: #100b08;
+  --bst2-surface: #1c120d;
+  --bst2-border: rgba(196, 154, 101, 0.45);
+
   --bst2-ease: cubic-bezier(0.22, 0.8, 0.25, 1);
 
   position: relative;
   width: 100%;
-  padding: clamp(48px, 7vw, 96px) clamp(14px, 3vw, 40px) clamp(56px, 7vw, 100px);
+  padding: clamp(48px, 7vw, 96px)
+    clamp(14px, 3vw, 40px)
+    clamp(56px, 7vw, 100px);
+
   background:
-    radial-gradient(1200px 500px at 50% -10%, rgba(217, 172, 69, 0.12), transparent 70%),
-    var(--bst2-bg);
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(151, 103, 55, 0.19),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 0% 50%,
+      rgba(102, 65, 36, 0.12),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #100b08, #1a100b 55%, #0e0907);
+
   color: var(--bst2-ink);
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Poppins', sans-serif;
   overflow: hidden;
 }
 
@@ -65,25 +91,30 @@
   font-weight: 600;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--bst2-gold-dark);
+  color: var(--bst2-gold-light);
   animation: BridalShootTwo-rise 0.8s var(--bst2-ease) both;
 }
 
 .BridalShootTwo__title {
   max-width: 18em;
   margin: 0;
-  font-size: clamp(1.9rem, 4.4vw, 3.5rem);
-  font-weight: 700;
+
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
+
+  color: #f7eee3;
   text-wrap: balance;
+
   animation: BridalShootTwo-rise 0.8s var(--bst2-ease) 0.08s both;
 }
 
 .BridalShootTwo__divider {
   display: block;
-  width: 72px;
-  height: 3px;
+  width: 90px;
+  height: 1px;
   margin: 20px 0 18px;
   border-radius: 3px;
   background: var(--bst2-gold-gradient);
@@ -94,8 +125,9 @@
   max-width: 40em;
   margin: 0;
   font-size: clamp(0.95rem, 1.3vw, 1.12rem);
-  line-height: 1.7;
+  line-height: 1.8;
   color: var(--bst2-muted);
+
   animation: BridalShootTwo-rise 0.8s var(--bst2-ease) 0.16s both;
 }
 
@@ -108,6 +140,7 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding: 6px 4px 14px;
+
   animation: BridalShootTwo-rise 0.8s var(--bst2-ease) 0.24s both;
 }
 
@@ -122,10 +155,15 @@
   gap: 2px;
   margin: 0 auto;
   padding: 6px;
-  border: 1px solid rgba(169, 122, 30, 0.2);
+
+  border: 1px solid var(--bst2-border);
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(60, 40, 10, 0.08);
+
+  background: rgba(36, 24, 17, 0.95);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .BridalShootTwo__indicator {
@@ -133,39 +171,56 @@
   top: 6px;
   bottom: 6px;
   left: 0;
+
   border-radius: 999px;
-  background: linear-gradient(135deg, #2c2620 0%, #14110e 100%);
-  box-shadow: 0 8px 18px rgba(20, 17, 14, 0.3),
-    inset 0 0 0 1px rgba(217, 172, 69, 0.55);
-  transition: transform 0.55s var(--bst2-ease), width 0.55s var(--bst2-ease);
+
+  background: var(--bst2-gold-gradient);
+
+  box-shadow:
+    0 6px 18px rgba(196, 154, 101, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  transition:
+    transform 0.55s var(--bst2-ease),
+    width 0.55s var(--bst2-ease);
+
   pointer-events: none;
 }
 
 .BridalShootTwo__tab {
   position: relative;
   z-index: 1;
+
   flex: 0 0 auto;
   padding: 11px clamp(16px, 2vw, 26px);
+
   border: 0;
   border-radius: 999px;
+
   background: transparent;
-  color: #4a433b;
+  color: #d3c3b1;
+
   font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
+
   cursor: pointer;
-  transition: color 0.35s ease;
+
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
 }
 
 .BridalShootTwo__tab:hover {
-  color: var(--bst2-gold-dark);
+  color: var(--bst2-gold-light);
 }
 
 .BridalShootTwo__tab.is-active,
 .BridalShootTwo__tab.is-active:hover {
-  color: #ffffff;
+  color: #24150c;
+  font-weight: 600;
 }
 
 /* ---------- Status ---------- */
@@ -176,6 +231,7 @@
   align-items: center;
   gap: 16px;
   padding: 56px 16px;
+
   text-align: center;
   color: var(--bst2-muted);
 }
@@ -185,6 +241,7 @@
   place-items: center;
   min-height: 240px;
   padding: 20px;
+
   font-size: 0.88rem;
   color: var(--bst2-muted);
 }
@@ -199,11 +256,15 @@
 .BridalShootTwo__item {
   display: block;
   margin: 0 0 clamp(14px, 1.8vw, 26px);
+
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
+
   animation: BridalShootTwo-reveal 0.9s var(--bst2-ease) both;
   animation-delay: var(--delay, 0ms);
 }
+
+/* ---------- Gallery cards ---------- */
 
 .BridalShootTwo__card {
   position: relative;
@@ -211,37 +272,62 @@
   width: 100%;
   min-height: 220px;
   padding: 0;
-  border: 0;
-  border-radius: 18px;
+
+  border: 1px solid rgba(196, 154, 101, 0.18);
+  border-radius: 12px;
   overflow: hidden;
+
   cursor: zoom-in;
-  background: linear-gradient(110deg, #ece6dc 8%, #f6f1e8 18%, #ece6dc 33%);
+
+  background: linear-gradient(
+    110deg,
+    #21170f 8%,
+    #302115 18%,
+    #21170f 33%
+  );
+
   background-size: 200% 100%;
-  box-shadow: 0 14px 34px rgba(60, 40, 10, 0.12);
+
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(196, 154, 101, 0.05);
+
   isolation: isolate;
-  transition: transform 0.6s var(--bst2-ease), box-shadow 0.6s var(--bst2-ease);
+
+  transition:
+    transform 0.6s var(--bst2-ease),
+    box-shadow 0.6s var(--bst2-ease);
+
   animation: BridalShootTwo-shimmer 1.4s linear infinite;
 }
 
 .BridalShootTwo__card.is-loaded {
   min-height: 0;
   animation: none;
-  background: #ece6dc;
+  background: #1c120d;
 }
 
 .BridalShootTwo__card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 26px 54px rgba(60, 40, 10, 0.22),
-    0 0 0 1px rgba(217, 172, 69, 0.55);
+
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(196, 154, 101, 0.55),
+    0 0 25px rgba(196, 154, 101, 0.12);
 }
 
 .BridalShootTwo__image {
   display: block;
   width: 100%;
   height: auto;
+
   opacity: 0;
   transform: scale(1.04);
-  transition: opacity 0.8s ease, transform 1.2s var(--bst2-ease);
+
+  transition:
+    opacity 0.8s ease,
+    transform 1.2s var(--bst2-ease);
+
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -255,16 +341,26 @@
   transform: scale(1.07);
 }
 
-/* Hover overlay */
+/* ---------- Hover overlay ---------- */
+
 .BridalShootTwo__overlay {
   position: absolute;
   inset: 0;
+
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+
   padding: 18px;
-  background: linear-gradient(0deg, rgba(14, 10, 6, 0.78) 0%, rgba(14, 10, 6, 0) 52%);
+
+  background: linear-gradient(
+    0deg,
+    rgba(12, 7, 4, 0.9) 0%,
+    rgba(12, 7, 4, 0.35) 35%,
+    transparent 75%
+  );
+
   opacity: 0;
   transition: opacity 0.5s ease;
 }
@@ -276,16 +372,22 @@
 
 .BridalShootTwo__tag {
   padding: 7px 16px;
+
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(247, 226, 161, 0.55);
-  color: #ffffff;
+  background: rgba(27, 17, 11, 0.7);
+
+  border: 1px solid rgba(241, 213, 165, 0.6);
+
+  color: #f8ead3;
+
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+
   transform: translateY(12px);
   transition: transform 0.55s var(--bst2-ease);
 }
@@ -293,13 +395,19 @@
 .BridalShootTwo__zoom {
   display: grid;
   place-items: center;
+
   width: 42px;
   height: 42px;
+
   border-radius: 50%;
+
   background: var(--bst2-gold-gradient);
   color: var(--bst2-gold-text);
+
   box-shadow: 0 8px 20px var(--bst2-gold-glow);
+
   transform: translateY(12px) scale(0.8);
+
   transition: transform 0.55s var(--bst2-ease) 0.05s;
 }
 
@@ -313,7 +421,7 @@
   transform: translateY(0) scale(1);
 }
 
-/* ---------- Footer / Load more ---------- */
+/* ---------- Empty state ---------- */
 
 .BridalShootTwo__empty {
   padding: 60px 0;
@@ -321,65 +429,91 @@
   color: var(--bst2-muted);
 }
 
+/* ---------- Footer / Load more ---------- */
+
 .BridalShootTwo__footer {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
+
   margin-top: clamp(12px, 2vw, 24px);
 }
 
 .BridalShootTwo__count {
   margin: 0;
+
   font-size: 0.85rem;
   letter-spacing: 0.08em;
-  color: var(--bst2-muted);
+
+  color: #c6b49e;
 }
+
+/* ---------- Premium Gold Button ---------- */
 
 .BridalShootTwo__button {
   position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   padding: 15px 46px;
-  border: 1px solid rgba(255, 238, 190, 0.6);
-  border-radius: 6px;
+
+  border: 1px solid rgba(255, 230, 187, 0.65);
+  border-radius: 999px;
   overflow: hidden;
+
   background: var(--bst2-gold-gradient);
   background-size: 160% 160%;
   background-position: 0% 50%;
-  color: var(--bst2-gold-text);
+
+  color: #29190d;
+
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.03em;
+
   cursor: pointer;
-  box-shadow: 0 12px 28px var(--bst2-gold-glow),
+
+  box-shadow:
+    0 12px 28px var(--bst2-gold-glow),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: background-position 0.5s ease, transform 0.3s ease,
+
+  transition:
+    background-position 0.5s ease,
+    transform 0.3s ease,
     box-shadow 0.3s ease;
 }
 
 .BridalShootTwo__button::after {
   content: '';
+
   position: absolute;
   top: 0;
   left: -75%;
+
   width: 50%;
   height: 100%;
+
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0) 0%,
+    transparent 0%,
     rgba(255, 255, 255, 0.55) 50%,
-    rgba(255, 255, 255, 0) 100%
+    transparent 100%
   );
+
   transform: skewX(-20deg);
   pointer-events: none;
 }
 
 .BridalShootTwo__button:hover {
   background-position: 100% 50%;
-  transform: translateY(-2px);
-  box-shadow: 0 18px 38px rgba(217, 172, 69, 0.55),
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 38px rgba(196, 154, 101, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
@@ -398,55 +532,75 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
+
   display: grid;
   place-items: center;
-  padding: clamp(56px, 8vh, 80px) clamp(12px, 6vw, 96px);
-  background: rgba(10, 7, 4, 0.93);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+
+  padding: clamp(56px, 8vh, 80px)
+    clamp(12px, 6vw, 96px);
+
+  background: rgba(10, 6, 3, 0.96);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
   animation: BridalShootTwo-fade 0.35s ease both;
 }
 
 .BridalShootTwo__lightbox-figure {
   position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
+
   max-width: 100%;
   max-height: 100%;
+
   margin: 0;
+
   animation: BridalShootTwo-zoom 0.55s var(--bst2-ease) both;
 }
 
 .BridalShootTwo__lightbox-image {
   display: block;
+
   max-width: 100%;
   max-height: calc(100vh - 170px);
   max-height: calc(100dvh - 170px);
+
   width: auto;
   height: auto;
-  border-radius: 14px;
+
+  border-radius: 10px;
+
   object-fit: contain;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(217, 172, 69, 0.4);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(196, 154, 101, 0.45);
 }
 
 .BridalShootTwo__lightbox-caption {
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #ffffff;
+
+  color: #f5eee5;
   font-size: 0.85rem;
 }
 
 .BridalShootTwo__lightbox-tag {
   padding: 6px 16px;
-  border: 1px solid rgba(247, 226, 161, 0.6);
+
+  border: 1px solid rgba(241, 213, 165, 0.6);
   border-radius: 999px;
+
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+
   color: var(--bst2-gold-light);
 }
 
@@ -455,23 +609,36 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* ---------- Lightbox controls ---------- */
+
 .BridalShootTwo__lightbox-close,
 .BridalShootTwo__lightbox-nav {
   position: absolute;
   z-index: 2;
+
   display: grid;
   place-items: center;
+
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  border: 1px solid rgba(241, 213, 165, 0.45);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+
+  background: rgba(39, 26, 17, 0.85);
+
+  color: #f2d9ac;
+
   cursor: pointer;
+
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease,
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
     border-color 0.3s ease;
 }
 
@@ -496,8 +663,11 @@
 .BridalShootTwo__lightbox-close:hover,
 .BridalShootTwo__lightbox-nav:hover {
   background: var(--bst2-gold-gradient);
-  border-color: rgba(255, 238, 190, 0.6);
-  color: var(--bst2-gold-text);
+
+  border-color: rgba(255, 238, 190, 0.7);
+
+  color: #24150c;
+
   transform: scale(1.08);
 }
 
@@ -508,8 +678,8 @@
 .BridalShootTwo__button:focus-visible,
 .BridalShootTwo__lightbox-close:focus-visible,
 .BridalShootTwo__lightbox-nav:focus-visible {
-  outline: 3px solid var(--bst2-gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--bst2-gold-light);
+  outline-offset: 4px;
 }
 
 /* ---------- Animations ---------- */
@@ -519,6 +689,7 @@
     opacity: 0;
     transform: translate3d(0, 22px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -530,6 +701,7 @@
     opacity: 0;
     transform: scaleX(0);
   }
+
   to {
     opacity: 1;
     transform: scaleX(1);
@@ -541,6 +713,7 @@
     opacity: 0;
     transform: translate3d(0, 34px, 0) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -557,6 +730,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -567,6 +741,7 @@
     opacity: 0;
     transform: scale(0.92) translate3d(0, 14px, 0);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translate3d(0, 0, 0);
@@ -575,7 +750,7 @@
 
 /* ==========================================================
    Responsive
-   ========================================================== */
+========================================================== */
 
 @media (min-width: 1800px) {
   .BridalShootTwo__container {
@@ -590,6 +765,10 @@
 }
 
 @media (max-width: 767px) {
+  .BridalShootTwo {
+    padding: 55px 16px 65px;
+  }
+
   .BridalShootTwo__tab {
     padding: 10px 16px;
     font-size: 0.74rem;
@@ -598,7 +777,7 @@
 
   .BridalShootTwo__card {
     min-height: 160px;
-    border-radius: 14px;
+    border-radius: 10px;
   }
 
   .BridalShootTwo__overlay {
@@ -652,7 +831,12 @@
 @media (hover: none) {
   .BridalShootTwo__overlay {
     opacity: 1;
-    background: linear-gradient(0deg, rgba(14, 10, 6, 0.62) 0%, rgba(14, 10, 6, 0) 38%);
+
+    background: linear-gradient(
+      0deg,
+      rgba(14, 8, 4, 0.72) 0%,
+      transparent 45%
+    );
   }
 
   .BridalShootTwo__tag,

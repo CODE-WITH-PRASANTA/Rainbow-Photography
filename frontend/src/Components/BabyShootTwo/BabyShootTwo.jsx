@@ -74,7 +74,7 @@ const formatGalleryPhoto = (item) => {
 
   return {
     id: item._id || item.id,
-    title: item.title || item.name || "Haldi & Mehendi Photography",
+    title: item.title || item.name || "Haldi & Mehendi Photogrraphy,",
     image: getImageUrl(image),
     category: item.category || "",
     subCategory: item.subCategory || item.subcategory || "",
@@ -425,7 +425,7 @@ const BabyShootTwo = () => {
             className="BabyShootTwo__title"
             id="BabyShootTwo-title"
           >
-            Haldi &amp; Mehendi Photography Portfolio
+            Haldi &amp; Mehendi Photogrraphy, Portfolio
           </h2>
 
           <span

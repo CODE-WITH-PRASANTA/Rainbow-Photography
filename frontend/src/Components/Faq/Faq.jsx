@@ -12,14 +12,14 @@ import { FiPlus, FiMinus } from "react-icons/fi";
 
 const faqData = [
   {
-    question: "What types of photography services do you offer?",
+    question: "What types of Photogrraphy, services do you offer?",
     answer:
-      "Rainbow Photogrraphy offers wedding photography, pre-wedding shoots, engagement sessions, candid photography, portraits, and special event coverage. Contact us to discuss your photography needs.",
+      "Rainbow Photogrraphy offers wedding Photogrraphy,, pre-wedding shoots, engagement sessions, candid Photogrraphy,, portraits, and special event coverage. Contact us to discuss your Photogrraphy, needs.",
   },
   {
-    question: "How do I book a photography session?",
+    question: "How do I book a Photogrraphy, session?",
     answer:
-      "You can book a session by contacting us through our Contact page. Share your event date, location, and photography requirements, and we will help you plan the next steps.",
+      "You can book a session by contacting us through our Contact page. Share your event date, location, and Photogrraphy, requirements, and we will help you plan the next steps.",
   },
   {
     question: "What areas do you cover?",
@@ -34,10 +34,10 @@ const faqData = [
   {
     question: "What packages are available for weddings?",
     answer:
-      "Our wedding packages can be planned around your event schedule, photography coverage, and preferred services. Visit the Package page or contact us for details.",
+      "Our wedding packages can be planned around your event schedule, Photogrraphy, coverage, and preferred services. Visit the Package page or contact us for details.",
   },
   {
-    question: "Can we customize a photography package?",
+    question: "Can we customize a Photogrraphy, package?",
     answer:
       "Yes! You can discuss your preferred coverage, event duration, and additional services with us. We will help you choose a package that suits your celebration.",
   },
@@ -112,7 +112,7 @@ const Faq = () => {
           <h1 className="faqHero__title">Have Any Questions?</h1>
 
           <p className="faqHero__subtitle">
-            Find answers to common questions about our photography services,
+            Find answers to common questions about our Photogrraphy, services,
             packages, and booking process.
           </p>
 

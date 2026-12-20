@@ -84,7 +84,7 @@ const dashboardthreeQuickActions = [
   {
     id: "package",
     title: "Create Package",
-    description: "Add new photography package",
+    description: "Add new Photogrraphy, package",
     icon: Box,
     className: "dashboardthree-action-package",
   },

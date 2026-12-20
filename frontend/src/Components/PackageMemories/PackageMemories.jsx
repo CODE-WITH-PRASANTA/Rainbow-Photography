@@ -102,13 +102,13 @@ const PackageMemories = () => {
         </div>
 
         <p className="PackageMemories__subtitle">
-          YOUR WEDDING PHOTOGRAPHY AWAITS
+          YOUR WEDDING Photogrraphy, AWAITS
         </p>
 
         <p className="PackageMemories__description">
           Every love story deserves to be remembered beautifully.
           We capture the joy, emotions, and unforgettable moments
-          of your wedding through artistic photography and
+          of your wedding through artistic Photogrraphy, and
           cinematic films. From candid smiles to timeless portraits,
           every detail is preserved with creativity and care.
           Let us turn your wedding memories into a timeless story

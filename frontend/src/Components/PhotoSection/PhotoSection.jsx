@@ -102,7 +102,7 @@ const PhotoSection = () => {
         .map((item, index) => ({
           id: item._id || item.id || `photo-${index}`,
           src: getImageUrl(item),
-          title: item.title || item.name || "Wedding Photography",
+          title: item.title || item.name || "Wedding Photogrraphy,",
           category:
             item.category ||
             item.categoryName ||
@@ -194,7 +194,7 @@ const PhotoSection = () => {
   return (
     <section className="gallery-wrapper">
       <header className="gallery-header">
-        <h2 className="gallery-title">Wedding Photography</h2>
+        <h2 className="gallery-title">Wedding Photogrraphy,</h2>
 
         <p className="gallery-subtitle">
           Capturing the most beautiful moments with elegance & emotion.

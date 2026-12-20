@@ -1,6 +1,6 @@
+
 /* ==========================================================
-   Rainbow Photogrraphy — COMPACT PREMIUM FOOTER
-   Deep forest green + champagne gold
+   Rainbow Photogrraphy, — PREMIUM BLACK & GOLD FOOTER
 ========================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap");
@@ -9,10 +9,10 @@
   --gold: #d4b26a;
   --gold-light: #ecd59a;
   --gold-soft: rgba(212, 178, 106, 0.35);
-  --green-deep: #0d2b1d;
-  --green-mid: #2d4d3a;
-  --text-soft: #cfd3cf;
-  --line: rgba(255, 255, 255, 0.1);
+  --black-deep: #080808;
+  --black-mid: #151515;
+  --text-soft: #c9c5bb;
+  --line: rgba(212, 178, 106, 0.18);
 
   position: relative;
   isolation: isolate;
@@ -20,10 +20,19 @@
   padding-top: 30px;
   color: #fff;
   font-family: "Poppins", sans-serif;
+
   background:
-    radial-gradient(ellipse 55% 45% at 88% 8%, rgba(212, 178, 106, 0.12), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 8% 95%, rgba(45, 77, 58, 0.55), transparent 70%),
-    #101a14;
+    radial-gradient(
+      ellipse 55% 45% at 88% 8%,
+      rgba(212, 178, 106, 0.13),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 8% 95%,
+      rgba(212, 178, 106, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(135deg, #080808, #151515 55%, #090909);
 }
 
 .premium-footer *,
@@ -32,7 +41,8 @@
   box-sizing: border-box;
 }
 
-/* gold glow line across the very top */
+/* ---------- GOLD TOP LINE ---------- */
+
 .premium-footer::before {
   content: "";
   position: absolute;
@@ -41,17 +51,32 @@
   right: 0;
   height: 3px;
   z-index: 3;
-  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    var(--gold-light),
+    var(--gold),
+    transparent
+  );
+
   box-shadow: 0 0 28px 2px rgba(212, 178, 106, 0.45);
 }
 
-/* ---------- Background layers (never block clicks) ---------- */
+/* ---------- BACKGROUND LAYERS ---------- */
+
 .footer-overlay {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 30, 20, 0.3), rgba(5, 20, 14, 0.65));
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.75)
+  );
 }
 
 .footer-bubbles {
@@ -60,7 +85,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.4;
+  opacity: 0.3;
   z-index: 0;
   pointer-events: none;
 }
@@ -69,10 +94,11 @@
 .footer-leaf-right {
   position: absolute;
   z-index: 0;
-  opacity: 0.3;
+  opacity: 0.25;
   pointer-events: none;
   max-width: none;
   height: auto;
+  filter: sepia(1) saturate(0.7);
 }
 
 .footer-leaf-left {
@@ -88,14 +114,16 @@
 }
 
 /* ==========================================================
-   ORNAMENT (the one memorable moment)
+   ORNAMENT
 ========================================================== */
+
 .footer-ornament {
   position: relative;
   z-index: 2;
   max-width: 1320px;
   margin: 0 auto 34px;
   padding: 0 24px;
+
   display: flex;
   align-items: center;
   gap: 18px;
@@ -118,18 +146,23 @@
   position: relative;
   width: 46px;
   height: 46px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border-radius: 50%;
   font-size: 20px;
   color: var(--gold-light);
-  background: linear-gradient(145deg, #3a6149, #17291f);
+
+  background: linear-gradient(145deg, #29231a, #090909);
   border: 1px solid var(--gold);
-  box-shadow: 0 0 24px rgba(212, 178, 106, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  box-shadow:
+    0 0 24px rgba(212, 178, 106, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
-/* slowly turning dashed ring, like a lens aperture */
 .orn-badge::before {
   content: "";
   position: absolute;
@@ -140,20 +173,25 @@
 }
 
 @keyframes footer-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==========================================================
    MAIN GRID
 ========================================================== */
+
 .footer-container {
   position: relative;
   z-index: 2;
   max-width: 1320px;
   margin: 0 auto;
+
   display: grid;
   grid-template-columns: 1.1fr 1fr 1.6fr 1.1fr;
   gap: 32px;
+
   padding: 0 24px 40px;
 }
 
@@ -161,15 +199,18 @@
   min-width: 0;
 }
 
-/* ---------- Headings ---------- */
+/* ---------- HEADINGS ---------- */
+
 .footer-col h3 {
   position: relative;
   margin: 0 0 26px;
+
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 25px;
   font-weight: 600;
   letter-spacing: 0.4px;
   line-height: 1.2;
+  color: var(--gold-light);
 }
 
 .footer-col h3::after {
@@ -177,34 +218,43 @@
   position: absolute;
   left: 0;
   bottom: -9px;
+
   width: 60px;
   height: 2px;
+
   background: linear-gradient(90deg, var(--gold), transparent);
-  box-shadow: 0 0 10px rgba(212, 178, 106, 0.6);
+  box-shadow: 0 0 10px rgba(212, 178, 106, 0.5);
 }
 
-/* ---------- Brand ---------- */
+/* ---------- BRAND ---------- */
+
 .footer-logo {
   display: block;
   width: 150px;
   height: auto;
   margin-bottom: 12px;
-  filter: drop-shadow(0 0 22px rgba(212, 178, 106, 0.25)) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+
+  filter:
+    drop-shadow(0 0 22px rgba(212, 178, 106, 0.2))
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
 }
 
 .footer-brand p {
   margin: 0;
   max-width: 320px;
+
   color: var(--text-soft);
   font-size: 14.5px;
   line-height: 1.8;
 }
 
-/* ---------- Quick links (two columns to save height) ---------- */
+/* ---------- QUICK LINKS ---------- */
+
 .footer-links ul {
   list-style: none;
   margin: 0;
   padding: 0;
+
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 20px;
@@ -212,17 +262,19 @@
 
 .footer-links li {
   padding: 7px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(212, 178, 106, 0.12);
 }
 
 .footer-links a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+
   color: var(--text-soft);
   font-size: 14.5px;
   text-decoration: none;
   white-space: nowrap;
+
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
@@ -232,24 +284,33 @@
 }
 
 .footer-links a:hover {
-  color: var(--gold);
+  color: var(--gold-light);
   transform: translateX(4px);
 }
 
-/* ---------- Contact (glass pills) ---------- */
+/* ---------- CONTACT ---------- */
+
 .contact-item {
   display: flex;
   align-items: center;
+
   margin-bottom: 12px;
   padding: 6px 14px 6px 6px;
+
   color: #fff;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(212, 178, 106, 0.15);
   border-radius: 60px;
+
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .contact-item:last-child {
@@ -257,31 +318,39 @@
 }
 
 .contact-item:hover {
-  background: rgba(212, 178, 106, 0.09);
-  border-color: rgba(212, 178, 106, 0.55);
+  background: rgba(212, 178, 106, 0.1);
+  border-color: rgba(212, 178, 106, 0.65);
   transform: translateY(-2px);
 }
 
 .icon-circle {
   flex-shrink: 0;
+
   width: 38px;
   height: 38px;
   margin-right: 12px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border-radius: 50%;
   font-size: 16px;
-  color: var(--gold);
-  background: linear-gradient(145deg, #3a6149, #1f3a2b);
-  border: 1px solid rgba(212, 178, 106, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 10px rgba(0, 0, 0, 0.35);
+  color: var(--gold-light);
+
+  background: linear-gradient(145deg, #29231a, #0a0a0a);
+  border: 1px solid rgba(212, 178, 106, 0.4);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+
   transition: background 0.3s ease, color 0.3s ease;
 }
 
 .contact-item:hover .icon-circle {
   background: var(--gold);
-  color: var(--green-deep);
+  color: #080808;
 }
 
 .contact-text {
@@ -300,7 +369,10 @@
   color: var(--gold-light);
 }
 
-/* ---------- Newsletter ---------- */
+/* ==========================================================
+   NEWSLETTER
+========================================================== */
+
 .footer-newsletter > p:first-of-type {
   margin: 0 0 16px;
   color: var(--text-soft);
@@ -312,43 +384,63 @@
   display: flex;
   max-width: 400px;
   overflow: hidden;
-  background: #f7f3ea;
+
+  background: #171717;
   border: 1px solid var(--gold);
   border-radius: 50px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(212, 178, 106, 0.08);
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 4px rgba(212, 178, 106, 0.07);
+
   transition: box-shadow 0.3s ease;
 }
 
 .newsletter-input:focus-within {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 4px var(--gold-soft);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 4px var(--gold-soft);
 }
 
 .newsletter-input input {
   flex: 1;
   min-width: 0;
+
   padding: 13px 18px;
+
   border: none;
   outline: none;
+
   background: transparent;
-  color: #222;
+  color: #fff;
+
   font-family: inherit;
   font-size: 14px;
 }
 
 .newsletter-input input::placeholder {
-  color: #777;
+  color: #a9a49a;
 }
 
 .newsletter-input button {
   width: 56px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border: none;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  color: var(--green-deep);
+
+  background: linear-gradient(
+    135deg,
+    var(--gold-light),
+    var(--gold)
+  );
+
+  color: #080808;
   font-size: 18px;
   cursor: pointer;
+
   transition: filter 0.3s ease;
 }
 
@@ -366,16 +458,23 @@
 }
 
 @keyframes footer-pulse {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .newsletter-msg {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+
   margin: 10px 0 0;
   min-height: 20px;
+
   font-size: 13px;
   line-height: 1.5;
 }
@@ -385,28 +484,35 @@
   margin-top: 3px;
 }
 
-.newsletter-msg.success { color: var(--gold-light); }
-.newsletter-msg.error { color: #ff9c8f; }
+.newsletter-msg.success {
+  color: var(--gold-light);
+}
+
+.newsletter-msg.error {
+  color: #ff9c8f;
+}
 
 /* ==========================================================
    BOTTOM BAR
-   Right padding keeps icons clear of the floating
-   call / WhatsApp / scroll-top buttons.
 ========================================================== */
+
 .footer-bottom {
   position: relative;
   z-index: 2;
+
   border-top: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .footer-bottom-inner {
   max-width: 1320px;
   margin: 0 auto;
+
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 20px;
+
   padding: 14px 24px;
 }
 
@@ -422,7 +528,8 @@
 
 .developed-by a {
   position: relative;
-  color: var(--gold);
+
+  color: var(--gold-light);
   font-weight: 600;
   letter-spacing: 0.5px;
   text-decoration: none;
@@ -433,17 +540,23 @@
   position: absolute;
   left: 0;
   bottom: -3px;
+
   width: 100%;
   height: 1px;
+
   background: var(--gold);
+
   transform: scaleX(0);
   transform-origin: left;
+
   transition: transform 0.3s ease;
 }
 
 .developed-by a:hover::after {
   transform: scaleX(1);
 }
+
+/* ---------- SOCIAL ICONS ---------- */
 
 .social-icons {
   display: flex;
@@ -454,27 +567,34 @@
 .social-icons a {
   width: 38px;
   height: 38px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+
+  color: var(--gold-light);
   font-size: 14px;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.03);
+
+  background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(212, 178, 106, 0.55);
   border-radius: 50%;
+
   transition: all 0.3s ease;
 }
 
 .social-icons a:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--green-deep);
+  color: #080808;
+
   transform: translateY(-3px);
+
   box-shadow: 0 8px 18px rgba(212, 178, 106, 0.3);
 }
 
-/* ---------- Keyboard focus ---------- */
+/* ---------- KEYBOARD FOCUS ---------- */
+
 .premium-footer a:focus-visible,
 .premium-footer button:focus-visible,
 .newsletter-input input:focus-visible {
@@ -483,10 +603,9 @@
 }
 
 /* ==========================================================
-   RESPONSIVE
+   RESPONSIVE DESIGN
 ========================================================== */
 
-/* keep social icons clear of the floating buttons on mid-size screens */
 @media (max-width: 1540px) {
   .footer-bottom-inner {
     padding-right: 110px;
@@ -523,13 +642,23 @@
     grid-template-columns: 1fr;
     justify-items: center;
     gap: 12px;
-    padding: 18px 20px 96px; /* room so floating buttons never cover icons */
+
+    padding: 18px 20px 96px;
     text-align: center;
   }
 
-  .developed-by { order: 2; }
-  .social-icons { order: 1; justify-content: center; }
-  .copyright { order: 3; }
+  .developed-by {
+    order: 2;
+  }
+
+  .social-icons {
+    order: 1;
+    justify-content: center;
+  }
+
+  .copyright {
+    order: 3;
+  }
 }
 
 @media (max-width: 860px) {
@@ -595,7 +724,7 @@
 
   .footer-leaf-right {
     right: -380px;
-    opacity: 0.22;
+    opacity: 0.18;
   }
 }
 
@@ -667,6 +796,8 @@
     gap: 8px;
   }
 }
+
+/* ---------- REDUCED MOTION ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .premium-footer *,

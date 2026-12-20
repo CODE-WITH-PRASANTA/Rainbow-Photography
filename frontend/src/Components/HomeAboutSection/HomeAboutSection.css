@@ -1,294 +1,890 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
-/* ================= ROOT CONTAINER ================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* =========================================
+   RAINBOW Photogrraphy,
+   PREMIUM BLACK + DARK BROWN + GOLD THEME
+========================================= */
+
 .aboutWedding {
-  padding: clamp(60px, 8vw, 110px) 5%;
-  background: #fbfaf8;
+  --about-gold: #c49a63;
+  --about-gold-light: #edcf9d;
+  --about-gold-dark: #805b35;
+  --about-cream: #f4e8d5;
+  --about-text: #c7b9a6;
+  --about-bg: #100a07;
+
   position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(65px, 7vw, 105px) clamp(20px, 5vw, 75px);
   overflow: hidden;
+  box-sizing: border-box;
+
+  color: var(--about-cream);
+
+  background:
+    radial-gradient(
+      ellipse at 15% 25%,
+      rgba(157, 105, 57, 0.13),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(157, 105, 57, 0.12),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #1b100a 0%,
+      #100a07 50%,
+      #080605 100%
+    );
 }
+
+.aboutWedding *,
+.aboutWedding *::before,
+.aboutWedding *::after {
+  box-sizing: border-box;
+}
+
+/* Subtle decorative background */
+.aboutWedding::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(232, 190, 130, 0.55) 1px,
+      transparent 1.8px
+    );
+
+  background-size: 115px 115px;
+  opacity: 0.22;
+}
+
+/* Bottom golden line */
+.aboutWedding::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--about-gold),
+    var(--about-gold-light),
+    var(--about-gold),
+    transparent
+  );
+
+  box-shadow: 0 0 20px rgba(196, 154, 99, 0.4);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
 .aboutWedding__container {
-  max-width: 1240px;
+  width: 100%;
+  max-width: 1380px;
   margin: 0 auto;
+
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+
   align-items: center;
-  gap: clamp(36px, 6vw, 90px);
+  gap: clamp(45px, 6vw, 90px);
 }
 
-/* ================= CONTENT SECTION ================= */
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
 .aboutWedding__content {
+  position: relative;
+  z-index: 2;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  z-index: 2;
+
+  width: 100%;
+  min-width: 0;
 }
+
+/* Label */
 
 .aboutWedding__label {
-  font-family: 'Inter', sans-serif;
-  color: #c97132;
-  letter-spacing: 2px;
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 12px;
   display: inline-block;
+
+  margin-bottom: 14px;
+
+  font-family: "Inter", sans-serif;
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 600;
+
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+
+  color: var(--about-cream);
 }
+
+.aboutWedding__label span {
+  color: var(--about-gold);
+}
+
+/* Decorative ornament */
+
+.aboutWedding__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 180px;
+  margin-bottom: 22px;
+
+  color: var(--about-gold);
+}
+
+.aboutWedding__eyebrow span:first-child,
+.aboutWedding__eyebrow span:last-child {
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--about-gold)
+  );
+}
+
+.aboutWedding__eyebrow span:last-child {
+  transform: rotate(180deg);
+}
+
+.aboutWedding__eyebrowIcon {
+  font-size: 20px;
+}
+
+/* Heading */
 
 .aboutWedding__title {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
-  font-size: clamp(34px, 4.4vw, 56px);
-  line-height: 1.18;
-  letter-spacing: -0.5px;
-  color: #1a1a1a;
-  margin: 0 0 20px 0;
+  margin: 0 0 24px;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 58px);
+  font-weight: 500;
+
+  line-height: 1.2;
+  letter-spacing: -1px;
+
+  color: #fff8ee;
 }
 
+.aboutWedding__title span {
+  display: block;
+
+  font-style: italic;
+
+  background: linear-gradient(
+    120deg,
+    #f1d8ad 0%,
+    #c49a63 45%,
+    #f1d8ad 75%,
+    #997044 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+
 .aboutWedding__desc {
-  font-family: 'Inter', sans-serif;
-  color: #555555;
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 0 0 28px 0;
-  max-width: 530px;
+  max-width: 600px;
+
+  margin: 0 0 30px;
+
+  color: var(--about-text);
+
+  font-family: "Inter", sans-serif;
+  font-size: clamp(14px, 1.15vw, 16px);
+
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.1px;
+}
+
+/* =========================================
+   FEATURE BLOCKS
+========================================= */
+
+.aboutWedding__details {
+  width: 100%;
+  max-width: 600px;
 }
 
 .aboutWedding__block {
-  margin-bottom: 22px;
-  max-width: 510px;
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  margin-bottom: 23px;
+  padding: 0 0 20px;
+
+  border-bottom: 1px solid rgba(196, 154, 99, 0.18);
+}
+
+.aboutWedding__block:last-child {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+
+.aboutWedding__blockIcon {
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  border: 1px solid rgba(196, 154, 99, 0.5);
+  border-radius: 50%;
+
+  color: var(--about-gold-light);
+  font-size: 24px;
+
+  background: rgba(196, 154, 99, 0.08);
+
+  box-shadow: 0 0 18px rgba(196, 154, 99, 0.08);
 }
 
 .aboutWedding__block h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: #1f1f1f;
-  display: inline-block;
-  position: relative;
-  padding-bottom: 6px;
-  margin: 0 0 8px 0;
-}
+  margin: 0 0 8px;
 
-.aboutWedding__block h4::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 42px;
-  height: 2px;
-  background-color: #c97132;
+  color: var(--about-gold-light);
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(17px, 1.5vw, 21px);
+
+  font-weight: 500;
 }
 
 .aboutWedding__block p {
-  font-family: 'Inter', sans-serif;
-  color: #616161;
-  line-height: 1.7;
-  font-size: 15px;
   margin: 0;
+
+  color: var(--about-text);
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+
+  line-height: 1.75;
 }
 
-/* ================= BUTTON ================= */
+/* =========================================
+   GOLDEN BUTTON
+========================================= */
+
 .aboutWedding__btn {
-  margin-top: 14px;
-  background: #c97132;
-  color: #ffffff;
-  border: none;
-  padding: 15px 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  min-height: 54px;
+  padding: 14px 30px;
+
+  margin-top: 18px;
+
+  border: 1px solid #e5c18d;
   border-radius: 50px;
-  font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+
+  background: linear-gradient(
+    135deg,
+    #e7c28e 0%,
+    #b88952 45%,
+    #8d6238 100%
+  );
+
+  color: #fff9ef;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+
+  letter-spacing: 0.3px;
+
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 8px 20px rgba(201, 113, 50, 0.25);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(196, 154, 99, 0.18);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
 }
 
 .aboutWedding__btn:hover {
-  background: #a95821;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(201, 113, 50, 0.35);
+  transform: translateY(-4px);
+
+  filter: brightness(1.12);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(196, 154, 99, 0.4);
 }
 
 .aboutWedding__btn:active {
-  transform: translateY(0);
+  transform: translateY(-1px);
 }
 
-/* ================= MEDIA SECTION ================= */
+.aboutWedding__btnArrow {
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+
+  transition: transform 0.3s ease;
+}
+
+.aboutWedding__btn:hover .aboutWedding__btnArrow {
+  transform: translateX(6px);
+}
+
+.aboutWedding__btn:focus-visible {
+  outline: 2px solid var(--about-gold-light);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   RIGHT IMAGE SECTION
+========================================= */
+
 .aboutWedding__media {
   position: relative;
-  min-height: 600px;
+
   width: 100%;
+  max-width: 590px;
+
+  min-height: 570px;
+
+  margin: 0 auto;
 }
 
-/* Main backdrop image */
-.aboutWedding__imgWrap--main {
+/* =========================================
+   IMAGE WRAPPERS
+========================================= */
+
+.aboutWedding__imgWrap {
   position: absolute;
-  right: 0;
-  top: 10px;
-  width: 72%;
-  aspect-ratio: 4 / 5;
-  border-radius: 12px;
+
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+
+  padding: 4px;
+
+  border-radius: 17px;
+
+  background: linear-gradient(
+    135deg,
+    #f0d7aa,
+    #a77a47,
+    #5f4025,
+    #c49a63,
+    #ead0a5
+  );
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(196, 154, 99, 0.18);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
-/* Foreground candid image */
-.aboutWedding__imgWrap--people {
+.aboutWedding__imgWrap::after {
+  content: "";
+
   position: absolute;
-  left: 0;
-  bottom: 15px;
-  width: 58%;
-  aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.16);
-  border: 4px solid #ffffff;
+  inset: 12px;
+
   z-index: 2;
+
+  border: 1px solid rgba(239, 211, 171, 0.45);
+  border-radius: 10px;
+
+  pointer-events: none;
 }
 
 .aboutWedding__imgWrap img {
+  display: block;
+
   width: 100%;
   height: 100%;
+
+  border-radius: 13px;
+
   object-fit: cover;
-  display: block;
-  transition: transform 0.6s ease;
+  object-position: center;
+
+  transition: transform 0.8s ease;
 }
 
 .aboutWedding__imgWrap:hover img {
-  transform: scale(1.03);
+  transform: scale(1.055);
 }
 
-/* Optional stat badge */
-.aboutWedding__badge {
-  position: absolute;
-  right: 15px;
-  bottom: 25px;
-  background: #ffffff;
-  padding: 16px 22px;
-  border-radius: 10px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.aboutWedding__imgWrap:hover {
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(196, 154, 99, 0.35);
+}
+
+/* Main image */
+
+.aboutWedding__imgWrap--main {
+  top: 0;
+  right: 0;
+
+  width: 76%;
+  height: 440px;
+
+  z-index: 1;
+}
+
+/* Secondary image */
+
+.aboutWedding__imgWrap--people {
+  bottom: 0;
+  left: 0;
+
+  width: 59%;
+  height: 290px;
+
   z-index: 3;
 }
 
-.aboutWedding__badgeNumber {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
+/* Image overlay caption */
+
+.aboutWedding__imageOverlay {
+  position: absolute;
+  z-index: 3;
+
+  right: 18px;
+  bottom: 20px;
+  left: 18px;
+
+  pointer-events: none;
+}
+
+.aboutWedding__imageOverlay span {
+  display: inline-block;
+
+  color: #f0d6ad;
+
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+
   font-weight: 600;
-  color: #c97132;
+  letter-spacing: 2.5px;
+
+  text-shadow: 0 2px 10px #000;
+}
+
+/* =========================================
+   EXPERIENCE BADGE
+========================================= */
+
+.aboutWedding__badge {
+  position: absolute;
+
+  z-index: 5;
+
+  right: 0;
+  bottom: 32px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 150px;
+  min-height: 100px;
+
+  padding: 15px;
+
+  border: 1px solid rgba(237, 207, 157, 0.7);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #2a1b10,
+    #120b07
+  );
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(196, 154, 99, 0.18);
+}
+
+.aboutWedding__badgeNumber {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+
+  font-weight: 600;
+
   line-height: 1;
+
+  background: linear-gradient(
+    120deg,
+    #f1d8ad,
+    #c49a63,
+    #f1d8ad
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .aboutWedding__badgeText {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  color: #666;
-  margin-top: 4px;
-  letter-spacing: 0.3px;
+  margin-top: 8px;
+
+  color: var(--about-cream);
+
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-/* ================= DECORATIVE LEAVES ================= */
+/* =========================================
+   DECORATIVE LEAVES
+========================================= */
+
 .aboutWedding__leaf {
   position: absolute;
-  pointer-events: none;
+
   z-index: 4;
-  will-change: transform;
+
+  width: 115px;
+
+  pointer-events: none;
+
+  filter: drop-shadow(0 0 8px rgba(196, 154, 99, 0.2));
 }
 
 .aboutWedding__leaf--top {
-  top: -20px;
-  left: -20px;
-  width: 105px;
-  animation: aboutLeafFloatSlow 8s ease-in-out infinite;
+  top: -48px;
+  left: -30px;
+
+  animation: aboutLeafFloat 7s ease-in-out infinite;
 }
 
 .aboutWedding__leaf--side {
   right: -25px;
-  top: -20px;
-  width: 110px;
-  animation: aboutLeafFloat 7s ease-in-out infinite;
+  bottom: 110px;
+
+  animation: aboutLeafFloat 8s ease-in-out infinite reverse;
 }
 
 @keyframes aboutLeafFloat {
-  0% {
-    transform: translateY(0px) rotate(0deg);
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
   }
+
   50% {
-    transform: translateY(-16px) rotate(3deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translateY(-13px) rotate(4deg);
   }
 }
 
-@keyframes aboutLeafFloatSlow {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-24px) rotate(-3deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-}
+/* =========================================
+   LARGE DESKTOP
+========================================= */
 
-/* ================= RESPONSIVE DESIGN ================= */
-@media (max-width: 1024px) {
+@media (min-width: 1600px) {
+
   .aboutWedding__container {
-    grid-template-columns: 1fr;
-    gap: 50px;
+    max-width: 1480px;
+    gap: 100px;
   }
 
   .aboutWedding__media {
-    max-width: 600px;
-    margin: 0 auto;
-    min-height: 520px;
-  }
-}
-
-@media (max-width: 640px) {
-  .aboutWedding {
-    padding: 50px 20px;
-  }
-
-  .aboutWedding__media {
-    min-height: 440px;
+    max-width: 640px;
+    min-height: 620px;
   }
 
   .aboutWedding__imgWrap--main {
+    height: 490px;
+  }
+
+  .aboutWedding__imgWrap--people {
+    height: 320px;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .aboutWedding {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .aboutWedding__container {
+    gap: 45px;
+  }
+
+  .aboutWedding__media {
+    min-height: 510px;
+  }
+
+  .aboutWedding__imgWrap--main {
+    height: 390px;
+  }
+
+  .aboutWedding__imgWrap--people {
+    height: 255px;
+  }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .aboutWedding {
+    padding: 75px 6%;
+  }
+
+  .aboutWedding__container {
+    grid-template-columns: 1fr;
+    gap: 65px;
+  }
+
+  .aboutWedding__content {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .aboutWedding__title {
+    font-size: clamp(38px, 6vw, 55px);
+  }
+
+  .aboutWedding__media {
+    width: 100%;
+    max-width: 590px;
+    min-height: 560px;
+  }
+
+  .aboutWedding__imgWrap--main {
+    height: 430px;
+  }
+
+  .aboutWedding__imgWrap--people {
+    height: 285px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .aboutWedding {
+    padding: 55px 20px 65px;
+  }
+
+  .aboutWedding__container {
+    gap: 48px;
+  }
+
+  .aboutWedding__label {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .aboutWedding__eyebrow {
+    margin-bottom: 17px;
+  }
+
+  .aboutWedding__title {
+    font-size: clamp(33px, 9vw, 43px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .aboutWedding__desc {
+    font-size: 13px;
+    line-height: 1.85;
+    margin-bottom: 25px;
+  }
+
+  .aboutWedding__block {
+    gap: 13px;
+    margin-bottom: 18px;
+    padding-bottom: 17px;
+  }
+
+  .aboutWedding__blockIcon {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .aboutWedding__block h4 {
+    font-size: 17px;
+  }
+
+  .aboutWedding__block p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .aboutWedding__btn {
+    width: 100%;
+    max-width: 290px;
+
+    min-height: 51px;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+  }
+
+  .aboutWedding__media {
+    min-height: 430px;
+    max-width: 460px;
+  }
+
+  .aboutWedding__imgWrap--main {
+    width: 78%;
+    height: 335px;
+  }
+
+  .aboutWedding__imgWrap--people {
+    width: 62%;
+    height: 225px;
+  }
+
+  .aboutWedding__badge {
+    right: 0;
+    bottom: 17px;
+
+    min-width: 115px;
+    min-height: 78px;
+
+    padding: 10px;
+  }
+
+  .aboutWedding__badgeNumber {
+    font-size: 27px;
+  }
+
+  .aboutWedding__badgeText {
+    font-size: 8px;
+  }
+
+  .aboutWedding__leaf {
+    width: 80px;
+  }
+
+  .aboutWedding__leaf--top {
+    top: -25px;
+    left: -12px;
+  }
+
+  .aboutWedding__leaf--side {
+    right: -12px;
+    bottom: 90px;
+  }
+
+  .aboutWedding__imageOverlay {
+    right: 12px;
+    bottom: 15px;
+    left: 12px;
+  }
+
+  .aboutWedding__imageOverlay span {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .aboutWedding {
+    padding: 45px 15px 55px;
+  }
+
+  .aboutWedding__title {
+    font-size: 32px;
+  }
+
+  .aboutWedding__media {
+    min-height: 360px;
+  }
+
+  .aboutWedding__imgWrap--main {
+    height: 285px;
     width: 80%;
   }
 
   .aboutWedding__imgWrap--people {
+    height: 190px;
     width: 64%;
-    bottom: 0;
   }
 
   .aboutWedding__badge {
-    padding: 10px 16px;
-    right: 5px;
-    bottom: 10px;
+    min-width: 100px;
+    min-height: 70px;
   }
 
   .aboutWedding__badgeNumber {
-    font-size: 20px;
+    font-size: 23px;
   }
 
-  .aboutWedding__badgeText {
-    font-size: 11px;
+  .aboutWedding__leaf {
+    width: 65px;
   }
 
-  .aboutWedding__leaf--top {
-    width: 80px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aboutWedding *,
+  .aboutWedding *::before,
+  .aboutWedding *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 
-  .aboutWedding__leaf--side {
-    width: 80px;
-  }
 }

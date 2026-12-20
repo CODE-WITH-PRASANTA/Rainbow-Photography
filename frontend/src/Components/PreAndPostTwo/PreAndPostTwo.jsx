@@ -94,14 +94,14 @@ const formatGalleryPhoto = (item) => {
 
   return {
     id: item._id || item.id,
-    title: item.title || item.name || "Wedding Photography",
+    title: item.title || item.name || "Wedding Photogrraphy,",
     image: getImageUrl(image),
     category: item.category || "",
     subCategory: item.subCategory || item.subcategory || "",
     alt:
       item.title ||
       item.name ||
-      "Pre and post wedding photography",
+      "Pre and post wedding Photogrraphy,",
   };
 };
 

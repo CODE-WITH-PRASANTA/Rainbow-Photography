@@ -50,7 +50,7 @@ const Topbar = ({ toggleSidebar }) => {
 
   const [currentProfile, setCurrentProfile] = useState({
     name: "Admin User",
-    email: "admin@rainbowphotography.com",
+    email: "admin@rainbowPhotogrraphy,.com",
     travelerType: "Studio Administrator",
     avatar: DEFAULT_AVATAR,
   });
@@ -291,7 +291,7 @@ const Topbar = ({ toggleSidebar }) => {
 
                       <div>
                         <p className="Topbar-notification-text">
-                          Your photography workspace is ready to
+                          Your Photogrraphy, workspace is ready to
                           manage.
                         </p>
 
@@ -465,7 +465,7 @@ const Topbar = ({ toggleSidebar }) => {
 
                     <p className="Topbar-card-email">
                       {currentProfile.email ||
-                        "admin@rainbowphotography.com"}
+                        "admin@rainbowPhotogrraphy,.com"}
                     </p>
                   </div>
 

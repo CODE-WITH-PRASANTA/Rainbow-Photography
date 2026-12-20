@@ -13,7 +13,6 @@ import leafLeft from "../../assets/Leave-1.webp";       // left floating leaf
 import leafRight from "../../assets/Leave-2.webp";      // right bottom floating leaf
 import leafTopRight from "../../assets/IconLeaf-1.webp"; // top right header leaf
 import cardLeaf from "../../assets/cardLeaf-1.webp";
-import decoFlower from "../../assets/TwinFlower-1.webp";
 
 /* reference images */
 import sideImgTop from "../../assets/Event-3.webp";     
@@ -22,7 +21,7 @@ import sideImgBottom from "../../assets/Event-4.webp";
 const services = [
   {
     icon: <FiCamera />,
-    title: "Candid Wedding Photography",
+    title: "Candid Wedding Photogrraphy,",
     text: "Unobtrusively capturing genuine emotions, unscripted laughter, and tearful joys as they naturally unfold."
   },
   {
@@ -70,12 +69,7 @@ const HomeServiceSection = () => {
           Framing Every Emotion <br /> Into Timeless Masterpieces
         </h2>
 
-        <img 
-          src={decoFlower} 
-          alt="" 
-          aria-hidden="true" 
-          className="wServices__flower" 
-        />
+       
       </div>
 
       {/* TOP RIGHT HEADER FLOATING LEAF */}

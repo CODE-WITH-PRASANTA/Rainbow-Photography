@@ -211,7 +211,7 @@ const BirthdaySpecialMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="birthday-special-main__title" id="birthday-special-main-title">
-            Wedding Photography &amp; <span>Cinematic Films</span>
+            Wedding Photogrraphy, &amp; <span>Cinematic Films</span>
           </h1>
 
           <p className="birthday-special-main__tagline">

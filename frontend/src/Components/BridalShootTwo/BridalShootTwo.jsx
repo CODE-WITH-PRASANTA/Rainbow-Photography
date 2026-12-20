@@ -93,14 +93,14 @@ const formatGalleryPhoto = (item) => {
 
   return {
     id: item._id || item.id,
-    title: item.title || item.name || "Bridal Photography",
+    title: item.title || item.name || "Bridal Photogrraphy,",
     image: getImageUrl(image),
     category: item.category || "",
     subCategory: item.subCategory || item.subcategory || "",
     alt:
       item.title ||
       item.name ||
-      "Bridal photography by Rainbow Photography",
+      "Bridal Photogrraphy, by Rainbow Photogrraphy,",
   };
 };
 
@@ -449,7 +449,7 @@ const BridalShootTwo = () => {
         {/* Header */}
         <header className="BridalShootTwo__header">
           <span className="BridalShootTwo__eyebrow">
-            Rainbow Photography • Bridal Gallery
+            Rainbow Photogrraphy, • Bridal Gallery
           </span>
 
           <h2

@@ -1,15 +1,17 @@
 
 /* =====================================================
-   WRAPPER
+   WRAPPER - LUXURY BLACK & GOLD
 ===================================================== */
 
 .gallery-wrapper {
   width: 100%;
   padding: 80px 10%;
-  background: #fdfdfd;
+  background: linear-gradient(135deg, #100b08, #1b100a, #0c0907);
   text-align: center;
   overflow: hidden;
   box-sizing: border-box;
+  position: relative;
+  color: #f7eddb;
 }
 
 .gallery-wrapper * {
@@ -23,23 +25,26 @@
 .gallery-header {
   max-width: 900px;
   margin: 0 auto;
+  position: relative;
 }
 
 .gallery-title {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-family: "Playfair Display", serif;
   font-size: 42px;
   font-weight: 400;
   line-height: 1.25;
-  color: #1a1a1a;
+  color: #e5c18a;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 15px rgba(212, 175, 55, 0.15);
 }
 
 .gallery-subtitle {
   margin: 0 0 60px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: #999;
-  letter-spacing: 2px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #c6b69e;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
 }
 
@@ -68,37 +73,75 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #f5f5f5;
-  border-radius: 3px;
+
+  background: #1b120d;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 5px;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.35),
+    inset 0 0 15px rgba(212, 175, 55, 0.04);
 
   transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
+    transform 0.5s ease,
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
 }
 
 .gallery-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+
+  border-color: #e4bd79;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(212, 175, 55, 0.15);
 }
 
 .image-container {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: #110c09;
 }
 
 .gallery-item img {
   display: block;
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   object-position: center;
 
-  transition: transform 0.6s ease;
+  transition: transform 0.7s ease;
 }
 
 .gallery-item:hover img {
-  transform: scale(1.06);
+  transform: scale(1.07);
+}
+
+/* =====================================================
+   SUBTLE GOLD IMAGE OVERLAY
+===================================================== */
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(12, 7, 4, 0.25)
+  );
+
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover::after {
+  opacity: 0.35;
 }
 
 /* =====================================================
@@ -133,21 +176,28 @@
   justify-content: center;
   gap: 14px;
 
-  color: #777;
+  color: #c6b69e;
   font-size: 15px;
   line-height: 1.7;
   text-align: center;
+
+  background: rgba(212, 175, 55, 0.025);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 5px;
 }
 
 .photo-gallery-status p {
   margin: 0;
 }
 
+/* Loading spinner */
+
 .photo-gallery-spinner {
-  width: 34px;
-  height: 34px;
-  border: 3px solid #e9e9e9;
-  border-top-color: #c97446;
+  width: 36px;
+  height: 36px;
+
+  border: 3px solid rgba(212, 175, 55, 0.15);
+  border-top-color: #d4af37;
   border-radius: 50%;
 
   animation: photoGallerySpin 0.8s linear infinite;
@@ -159,29 +209,38 @@
   }
 }
 
+/* Retry button */
+
 .photo-gallery-retry {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  padding: 11px 20px;
-  border: 1px solid #c97446;
-  border-radius: 3px;
+  padding: 12px 24px;
 
-  background: #c97446;
-  color: #fff;
+  border: 1px solid #d4af37;
+  border-radius: 30px;
+
+  background: linear-gradient(135deg, #e6c58e, #a77c35);
+  color: #1a1009;
+
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 
   transition:
     background 0.3s ease,
-    color 0.3s ease;
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .photo-gallery-retry:hover {
-  background: #fff;
-  color: #c97446;
+  background: transparent;
+  color: #e5c18a;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
 }
 
 /* =====================================================
@@ -215,6 +274,8 @@
   gap: 8px;
 }
 
+/* Pagination buttons */
+
 .photo-pagination-btn,
 .photo-pagination-number {
   height: 42px;
@@ -226,11 +287,12 @@
   justify-content: center;
   gap: 7px;
 
-  border: 1px solid #e1d5ce;
-  border-radius: 3px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 4px;
 
-  background: #fff;
-  color: #333;
+  background: #1b120d;
+  color: #e4d2b5;
+
   font-family: inherit;
   font-size: 14px;
 
@@ -240,24 +302,36 @@
     background 0.3s ease,
     border-color 0.3s ease,
     color 0.3s ease,
-    transform 0.3s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+/* Hover */
 
 .photo-pagination-btn:hover:not(:disabled),
 .photo-pagination-number:hover:not(.active) {
-  background: #f8eee8;
-  border-color: #c97446;
-  color: #a75d39;
+  background: #342215;
+  border-color: #d4af37;
+  color: #f1d99d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.12);
 }
+
+/* Active page */
 
 .photo-pagination-number.active {
-  background: #c97446;
-  border-color: #c97446;
-  color: #fff;
+  background: linear-gradient(135deg, #e6c58e, #a77c35);
+  border-color: #e6c58e;
+  color: #1a1009;
+  font-weight: 700;
+
+  box-shadow: 0 3px 12px rgba(212, 175, 55, 0.2);
 }
 
+/* Disabled */
+
 .photo-pagination-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
@@ -266,11 +340,14 @@
   height: 17px;
 }
 
+/* Gallery count */
+
 .photo-gallery-count {
   margin: 18px 0 0;
-  color: #999;
+
+  color: #aa987d;
   font-size: 13px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
 }
 
 /* =====================================================
@@ -278,6 +355,7 @@
 ===================================================== */
 
 @media (max-width: 1024px) {
+
   .gallery-wrapper {
     padding: 70px 5%;
   }
@@ -289,7 +367,7 @@
   .gallery-subtitle {
     margin-bottom: 40px;
     font-size: 12px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.8px;
   }
 
   .gallery-grid {
@@ -319,6 +397,7 @@
 ===================================================== */
 
 @media (max-width: 600px) {
+
   .gallery-wrapper {
     padding: 55px 0 45px;
     overflow: hidden;
@@ -337,13 +416,14 @@
     margin-bottom: 30px;
     font-size: 11px;
     line-height: 1.8;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.3px;
   }
 
   /* Horizontal image slider */
 
   .gallery-grid {
     display: flex;
+
     width: 100%;
     max-width: none;
     gap: 0;
@@ -403,14 +483,16 @@
 
   .pagination-dots .dot {
     display: block;
+
     width: 8px;
     height: 8px;
     flex: 0 0 auto;
     padding: 0;
 
-    border: none;
+    border: 1px solid rgba(212, 175, 55, 0.3);
     border-radius: 20px;
-    background: #d6d6d6;
+
+    background: #49351e;
 
     cursor: pointer;
 
@@ -421,7 +503,8 @@
 
   .pagination-dots .dot.active {
     width: 23px;
-    background: #111;
+    background: #d4af37;
+    border-color: #e6c58e;
   }
 
   /* Page controls */
@@ -464,6 +547,7 @@
 ===================================================== */
 
 @media (max-width: 380px) {
+
   .gallery-title {
     font-size: 26px;
   }
@@ -493,6 +577,7 @@
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .gallery-item,
   .gallery-item img,
   .photo-pagination-btn,

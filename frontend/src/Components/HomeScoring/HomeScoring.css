@@ -1,104 +1,309 @@
-/* ===== ROOT ===== */
 
-.HomeScoring{
-  padding:110px 5%;
-  background:#f6f6f6;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* =========================================
+   HOME SCORING - LUXURY ROOT
+========================================= */
+
+.HomeScoring {
+  --scoring-gold: #d6b477;
+  --scoring-light-gold: #f0dcb5;
+  --scoring-text: #e8dfd0;
+  --scoring-muted: #b8aa98;
+  --scoring-bg: #100d0a;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(75px, 9vw, 125px) 5%;
+  overflow: hidden;
+  background: var(--scoring-bg);
+  font-family: 'Inter', sans-serif;
 }
 
-/* ===== CONTAINER ===== */
+/* Background glow */
 
-.HomeScoring__container{
-  max-width:1200px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:40px;
-  align-items:center;
+.HomeScoring::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 450px;
+  height: 450px;
+  top: -250px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(190, 143, 75, 0.12);
+  filter: blur(100px);
+  pointer-events: none;
 }
 
-/* ===== ITEM ===== */
-
-.HomeScoring__item{
-  position:relative;
-  text-align:center;
+.HomeScoring::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(214, 180, 119, 0.08) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 22px 22px;
+  opacity: 0.35;
+  pointer-events: none;
 }
 
-/* flower background */
+/* =========================================
+   CONTAINER
+========================================= */
 
-.HomeScoring__flower{
-  position:absolute;
-  width:120px;
-  top:-30px;
-  left:50%;
-  transform:translateX(-50%);
-  
-  pointer-events:none;
+.HomeScoring__container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 30px;
 }
 
-/* ===== NUMBER ===== */
+/* =========================================
+   ITEM
+========================================= */
 
-.HomeScoring__number{
-  font-family:"Cormorant Garamond",serif;
-  font-size: clamp(46px,5vw,88px);
-  color:#d07c4a;
-  font-weight:400;
-  transition:.35s;
+.HomeScoring__item {
+  position: relative;
+  min-width: 0;
+  padding: 25px 12px;
+  text-align: center;
+  transition: transform 0.4s ease;
 }
 
-/* hover effect */
-
-.HomeScoring__item:hover .HomeScoring__number{
-  transform:translateY(-4px) scale(1.05);
-  color: rgb(141, 115, 85);
+@media (hover: hover) {
+  .HomeScoring__item:hover {
+    transform: translateY(-7px);
+  }
 }
 
-/* ===== TEXT ===== */
+/* =========================================
+   FLOWER DECORATION
+========================================= */
 
-.HomeScoring__text{
-  margin-top:14px;
-  line-height:1.6;
-  max-width:240px;
-  margin-left:auto;
-  margin-right:auto;
+.HomeScoring__flower {
+  position: absolute;
+  width: clamp(85px, 9vw, 125px);
+  height: auto;
+
+  top: -12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+  opacity: 0.17;
+
+  pointer-events: none;
+  object-fit: contain;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
 }
 
-/* ===== DIVIDER ===== */
-
-.HomeScoring__divider{
-  position:absolute;
-  right:-25px;
-  top:50%;
-  transform:translateY(-50%);
-  height:90px;
-  opacity:.8;
+@media (hover: hover) {
+  .HomeScoring__item:hover .HomeScoring__flower {
+    opacity: 0.32;
+    transform: translateX(-50%) rotate(12deg) scale(1.1);
+  }
 }
 
-/* ===== RESPONSIVE ===== */
+/* =========================================
+   NUMBER
+========================================= */
 
-@media(max-width:1024px){
+.HomeScoring__number {
+  position: relative;
+  z-index: 1;
 
-  .HomeScoring__container{
-    grid-template-columns:repeat(2,1fr);
-    gap:60px 40px;
+  display: block;
+  margin: 0;
+
+  color: var(--scoring-gold);
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 5.5vw, 82px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 1px;
+
+  text-shadow: 0 4px 25px rgba(214, 180, 119, 0.12);
+
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease;
+}
+
+@media (hover: hover) {
+  .HomeScoring__item:hover .HomeScoring__number {
+    color: var(--scoring-light-gold);
+    text-shadow: 0 0 25px rgba(214, 180, 119, 0.3);
+  }
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+.HomeScoring__text {
+  position: relative;
+  z-index: 1;
+
+  max-width: 240px;
+  margin: 13px auto 0;
+
+  color: var(--scoring-muted);
+
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 400;
+
+  line-height: 1.9;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  transition: color 0.35s ease;
+}
+
+@media (hover: hover) {
+  .HomeScoring__item:hover .HomeScoring__text {
+    color: var(--scoring-text);
+  }
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.HomeScoring__divider {
+  position: absolute;
+
+  right: -17px;
+  top: 50%;
+
+  width: 1px;
+  height: 85px;
+
+  transform: translateY(-50%);
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(214, 180, 119, 0.65),
+    transparent
+  );
+
+  opacity: 0.75;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .HomeScoring {
+    padding: 85px 4%;
   }
 
-  .HomeScoring__divider{
-    display:none;
+  .HomeScoring__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 30px;
   }
+
+  .HomeScoring__divider {
+    display: none;
+  }
+
+  .HomeScoring__number {
+    font-size: clamp(55px, 7vw, 75px);
+  }
+
 }
 
-@media(max-width:600px){
+/* =========================================
+   MOBILE
+========================================= */
 
-  .HomeScoring{
-    padding:80px 5%;
+@media (max-width: 600px) {
+
+  .HomeScoring {
+    padding: 70px 20px;
   }
 
-  .HomeScoring__container{
-    grid-template-columns:1fr;
-    gap:50px;
+  .HomeScoring__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 15px;
   }
 
-  .HomeScoring__flower{
-    width:90px;
+  .HomeScoring__item {
+    padding: 20px 5px;
   }
+
+  .HomeScoring__flower {
+    width: 85px;
+    top: 0;
+  }
+
+  .HomeScoring__number {
+    font-size: clamp(45px, 12vw, 65px);
+  }
+
+  .HomeScoring__text {
+    max-width: 170px;
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    line-height: 1.7;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .HomeScoring {
+    padding: 60px 14px;
+  }
+
+  .HomeScoring__container {
+    gap: 25px 8px;
+  }
+
+  .HomeScoring__number {
+    font-size: 43px;
+  }
+
+  .HomeScoring__text {
+    font-size: 9px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .HomeScoring__item,
+  .HomeScoring__flower,
+  .HomeScoring__number,
+  .HomeScoring__text {
+    transition: none !important;
+  }
+
 }

@@ -1,8 +1,10 @@
+
 /* ===== ROOT ===== */
 
 .HomePricing{
   padding:50px 5%;
-  background:#f6f6f6;
+  background:#080808;
+  color:#d4af37;
 }
 
 /* ================= HEADING ================= */
@@ -16,7 +18,7 @@
   font-family:"Cormorant Garamond",serif;
   letter-spacing:3px;
   font-size:14px;
-  color:#d07c4a;
+  color:#d4af37;
 }
 
 .HomePricing__mainTitle{
@@ -24,36 +26,43 @@
   font-size:clamp(38px,5vw,68px);
   font-weight:400;
   margin-top:10px;
+  color:#f5d77a;
 }
 
 .HomePricing__headingFlower{
   margin-top:15px;
   width:240px;
-  opacity:.6;
+  opacity:.7;
+  filter:sepia(1) saturate(2) brightness(1.1);
 }
 
 /* ================= CONTAINER ================= */
 
 .HomePricing__container{
-  max-width:1300px; /* little wider like reference */
+  max-width:1300px;
   margin:auto;
   display:grid;
   grid-template-columns:repeat(2,1fr);
-
-  gap:140px; /* ⭐ main fix — more center spacing */
+  gap:140px;
 }
 
 /* ================= CARD ================= */
 
 .HomePricing__card{
   position:relative;
-  background:#27314b;
+  background:linear-gradient(145deg,#191919,#080808);
+  border:1px solid rgba(212,175,55,.45);
   padding:70px 60px;
   min-height:460px;
-
   overflow:visible;
+  margin-left:40px;
+  box-shadow:0 15px 40px rgba(0,0,0,.5);
+  transition:all .4s ease;
+}
 
-  margin-left:40px; /* ⭐ creates visual gap because image is outside */
+.HomePricing__card:hover{
+  border-color:#d4af37;
+  box-shadow:0 20px 45px rgba(212,175,55,.12);
 }
 
 /* flower bg */
@@ -65,9 +74,10 @@
   width:320px;
   opacity:.12;
   pointer-events:none;
+  filter:sepia(1) saturate(2);
 }
 
-/* ================= IMAGE OVERLAP (BOTH LEFT) ================= */
+/* ================= IMAGE OVERLAP ================= */
 
 .HomePricing__imageWrap{
   position:absolute;
@@ -81,26 +91,29 @@
 .HomePricing__imageWrap img{
   width:100%;
   display:block;
-  transition:transform .5s ease, box-shadow .5s ease;
+  border:2px solid rgba(212,175,55,.6);
+  transition:transform .5s ease,box-shadow .5s ease;
 }
 
-/* couple hover */
+/* image hover */
+
 .HomePricing__card:hover .HomePricing__imageWrap img{
   transform:scale(1.05);
-  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  box-shadow:0 25px 50px rgba(212,175,55,.2);
 }
 
 /* ================= CONTENT ================= */
 
 .HomePricing__content{
   padding-left:190px;
-  color:#fff;
+  color:#f5f5f5;
 }
 
 .HomePricing__title{
   font-family:"Cormorant Garamond",serif;
   font-size:32px;
   margin-bottom:20px;
+  color:#e4c568;
 }
 
 .HomePricing__list{
@@ -114,42 +127,49 @@
   gap:10px;
   margin-bottom:12px;
   align-items:center;
+  color:#e5e5e5;
 }
 
 .HomePricing__list svg{
-  color:#f39a62;
+  color:#d4af37;
+  flex-shrink:0;
 }
 
 .HomePricing__price{
   margin-bottom:20px;
+  color:#f5d77a;
 }
 
 .HomePricing__price strong{
   font-size:34px;
+  color:#d4af37;
 }
 
 .HomePricing__price span{
   opacity:.85;
   margin-left:6px;
+  color:#ddd;
 }
 
 /* ================= BUTTON ================= */
 
 .HomePricing__btn{
-  border:none;
+  border:1px solid #d4af37;
   padding:15px 36px;
   border-radius:40px;
-  color:#fff;
+  color:#080808;
+  font-weight:600;
   cursor:pointer;
-
-  background:linear-gradient(90deg,#f39a62,#8a4b28,#f39a62);
+  background:linear-gradient(90deg,#f5d77a,#d4af37,#b8860b);
   background-size:200% 100%;
   transition:.5s;
 }
 
 .HomePricing__btn:hover{
   background-position:right;
-  transform:translateY(-2px);
+  color:#000;
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(212,175,55,.25);
 }
 
 /* ================= RESPONSIVE ================= */
@@ -158,7 +178,7 @@
 
   .HomePricing__container{
     grid-template-columns:1fr;
-    gap:80px; /* bigger vertical spacing */
+    gap:80px;
   }
 
   .HomePricing__imageWrap{
@@ -174,7 +194,7 @@
 @media(max-width:600px){
 
   .HomePricing{
-    padding:80px 5%;
+    padding:60px 5%;
   }
 
   .HomePricing__headingFlower{
@@ -183,6 +203,8 @@
 
   .HomePricing__card{
     padding:40px 25px;
+    margin-left:0;
+    min-height:auto;
   }
 
   .HomePricing__imageWrap{
@@ -192,10 +214,22 @@
     transform:none;
     width:100%;
     max-width:320px;
-    margin-bottom:20px;
+    margin:0 auto 25px;
   }
 
   .HomePricing__content{
     padding:0;
+  }
+
+  .HomePricing__title{
+    font-size:28px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .HomePricing__card,
+  .HomePricing__imageWrap img,
+  .HomePricing__btn{
+    transition:none;
   }
 }

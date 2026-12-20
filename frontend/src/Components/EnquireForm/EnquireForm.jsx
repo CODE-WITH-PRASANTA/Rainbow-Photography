@@ -32,9 +32,9 @@ const CALL_NUMBER = "+917375971966";
 const PHONE_DISPLAY = "+91 73759 71966";
 
 const SERVICES = [
-  "Wedding Photography & Cinematography",
+  "Wedding Photogrraphy, & Cinematography",
   "Pre-Wedding & Post-Wedding Shoots",
-  "Candid Photography & Drone Coverage",
+  "Candid Photogrraphy, & Drone Coverage",
   "Engagement & Ring Ceremony",
   "Reception & Sangeet Nights",
   "Maternity & Baby Portfolio",
@@ -240,7 +240,7 @@ const EnquireForm = ({
     }
 
     if (!formData.service) {
-      next.service = "Please select a photography service.";
+      next.service = "Please select a Photogrraphy, service.";
     }
 
     if (formData.captchaInput.trim() !== captchaRaw) {
@@ -536,7 +536,7 @@ const EnquireForm = ({
                   </div>
 
                   <p className="enquire-form-success-subtext">
-                    Our photography team will review date
+                    Our Photogrraphy, team will review date
                     availability and call you shortly at{" "}
                     <strong>
                       +91 {submittedData?.mobile}
@@ -720,7 +720,7 @@ const EnquireForm = ({
                         htmlFor={FIELD_IDS.service}
                         className="enquire-form-label"
                       >
-                        Photography Service
+                        Photogrraphy, Service
                       </label>
 
                       <div className="enquire-form-input-wrap">

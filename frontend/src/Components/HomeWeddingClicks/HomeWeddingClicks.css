@@ -1,18 +1,46 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
 /* =====================================================
    ROOT SECTION
 ===================================================== */
 
 .HomeWedingClicks {
+  --wc-black: #090604;
+  --wc-dark: #120b07;
+  --wc-brown: #21140d;
+  --wc-gold: #b98a5a;
+  --wc-gold-light: #e8cfa8;
+  --wc-gold-deep: #79512f;
+  --wc-cream: #f4e6d0;
+  --wc-muted: #c7b8a5;
+
   position: relative;
   isolation: isolate;
   padding: clamp(70px, 8vw, 110px) 5%;
   overflow: hidden;
-  background: transparent;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(185, 138, 90, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #120b07 0%,
+      #090604 100%
+    );
+}
+
+.HomeWedingClicks *,
+.HomeWedingClicks *::before,
+.HomeWedingClicks *::after {
+  box-sizing: border-box;
 }
 
 /* =====================================================
-   BACKGROUND SPLIT
-   70% ORANGE + 30% WHITE
+   BACKGROUND
 ===================================================== */
 
 .HomeWedingClicks__bg {
@@ -21,13 +49,18 @@
   z-index: -2;
   pointer-events: none;
 
-  background: linear-gradient(
-    to bottom,
-    #c97446 0%,
-    #c97446 70%,
-    #ffffff 70%,
-    #ffffff 100%
-  );
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(232, 207, 168, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      #21140d 0%,
+      #100a07 65%,
+      #090604 100%
+    );
 }
 
 /* =====================================================
@@ -44,17 +77,16 @@
   object-fit: contain;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.20;
+  filter: sepia(0.8) brightness(1.1);
 
-  animation: HomeWedingClicksFloat 6s ease-in-out infinite;
+  animation: HomeWedingClicksFloat 7s ease-in-out infinite;
 }
 
 @keyframes HomeWedingClicksFloat {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-18px);
   }
@@ -73,37 +105,52 @@
 }
 
 /* =====================================================
-   SECTION HEADER
+   HEADER
 ===================================================== */
 
 .HomeWedingClicks__header {
-  margin-bottom: 45px;
+  margin-bottom: 48px;
   text-align: left;
 }
 
 .HomeWedingClicks__label {
   display: inline-block;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 
-  font-family: "Cormorant Garamond", serif;
-  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   line-height: 1.5;
   text-transform: uppercase;
-  color: #ffe9d9;
+
+  color: var(--wc-gold);
 }
 
 .HomeWedingClicks__title {
   margin: 0;
 
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(40px, 5vw, 70px);
+  font-size: clamp(44px, 5.5vw, 76px);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 2px;
+  line-height: 1.08;
+  letter-spacing: 1px;
   text-transform: capitalize;
-  color: #ffffff;
+
+  background: linear-gradient(
+    180deg,
+    #fff8e9 0%,
+    #e8cfa8 45%,
+    #b98a5a 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(
+    0 5px 15px rgba(185, 138, 90, 0.12)
+  );
 }
 
 /* =====================================================
@@ -113,67 +160,94 @@
 .HomeWedingClicks__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 26px;
   width: 100%;
   align-items: stretch;
 }
-
-/* All gallery images use the same width */
 
 .HomeWedingClicks__wide {
   grid-column: span 1;
 }
 
 /* =====================================================
-   GALLERY IMAGE ITEM
+   GALLERY IMAGE
 ===================================================== */
 
 .HomeWedingClicks__item {
   position: relative;
   width: 100%;
-  height: 230px;
+  height: 250px;
   overflow: hidden;
-  border-radius: 6px;
-  background: #f1e5dd;
   isolation: isolate;
-  box-shadow: 0 8px 24px rgba(64, 35, 22, 0.1);
+
+  border-radius: 10px;
+  padding: 3px;
+
+  background: linear-gradient(
+    135deg,
+    #e8cfa8,
+    #79512f,
+    #b98a5a,
+    #3b2719
+  );
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 15px rgba(185, 138, 90, 0.10);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
 .HomeWedingClicks__item img {
   display: block;
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   object-position: center;
 
+  border-radius: 7px;
+
   transition:
-    transform 0.6s ease,
-    filter 0.6s ease;
+    transform 0.7s ease,
+    filter 0.7s ease;
 }
 
-/* Optional subtle image overlay */
+/* Image overlay */
 
 .HomeWedingClicks__item::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 3px;
   z-index: 1;
   pointer-events: none;
 
+  border-radius: 7px;
+
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.16),
-    transparent 45%
+    rgba(9, 6, 4, 0.45),
+    transparent 55%
   );
 
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
-/* Image hover effects */
+/* Hover */
+
+.HomeWedingClicks__item:hover {
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(185, 138, 90, 0.25);
+}
 
 .HomeWedingClicks__item:hover img {
-  transform: scale(1.08);
+  transform: scale(1.07);
 }
 
 .HomeWedingClicks__item:hover::after {
@@ -186,14 +260,15 @@
 
 .HomeWedingClicks__status {
   min-height: 180px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
 
-  color: #ffffff;
+  color: var(--wc-gold-light);
   font-family: "Cormorant Garamond", serif;
-  font-size: 20px;
+  font-size: 22px;
   text-align: center;
 }
 
@@ -202,11 +277,12 @@
 }
 
 .HomeWedingClicks__loader {
-  width: 25px;
-  height: 25px;
+  width: 27px;
+  height: 27px;
   flex-shrink: 0;
-  border: 3px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
+
+  border: 2px solid rgba(232, 207, 168, 0.25);
+  border-top-color: var(--wc-gold-light);
   border-radius: 50%;
 
   animation: HomeWedingClicksSpin 0.8s linear infinite;
@@ -227,19 +303,26 @@
   width: 100%;
   min-height: 130px;
   padding: 28px 20px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
 
-  border: 1px solid rgba(201, 116, 70, 0.2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(185, 138, 90, 0.4);
+  border-radius: 10px;
 
-  color: #6b4634;
-  font-size: 15px;
-  line-height: 1.6;
+  background: linear-gradient(
+    145deg,
+    #21150e,
+    #100a07
+  );
+
+  color: var(--wc-cream);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
   text-align: center;
 }
 
@@ -249,34 +332,41 @@
   justify-content: center;
   gap: 8px;
 
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
+  padding: 11px 24px;
 
-  background: #c97446;
-  color: #ffffff;
+  border: 1px solid var(--wc-gold);
+  border-radius: 30px;
 
-  font: inherit;
-  font-size: 14px;
+  background: linear-gradient(
+    135deg,
+    #e8cfa8,
+    #b98a5a,
+    #79512f
+  );
+
+  color: #160d07;
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
   cursor: pointer;
 
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .HomeWedingClicks__retry:hover {
-  background: #a85c35;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(185, 138, 90, 0.3);
 }
 
 /* =====================================================
-   PAGINATION  (centered, premium buttons)
+   PAGINATION
 ===================================================== */
 
 .HomeWedingClicks__pagination {
   width: 100%;
-  margin-top: 44px;
+  margin-top: 48px;
 
   display: flex;
   align-items: center;
@@ -285,12 +375,13 @@
   gap: 12px;
 }
 
-/* Reset + base button style */
+/* Pagination buttons */
 
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber) {
-  -webkit-appearance: none;
+:is(
+  .HomeWedingClicks__pageArrow,
+  .HomeWedingClicks__pageNumber
+) {
   appearance: none;
-  position: relative;
 
   min-width: 46px;
   height: 46px;
@@ -302,35 +393,32 @@
   justify-content: center;
   gap: 8px;
 
-  border: 1.5px solid rgba(201, 116, 70, 0.4);
+  border: 1px solid rgba(185, 138, 90, 0.55);
   border-radius: 50px;
 
-  background: #ffffff;
-  color: #a85c35;
+  background: linear-gradient(
+    145deg,
+    #21150e,
+    #100a07
+  );
+
+  color: var(--wc-gold-light);
 
   font-family: "Cormorant Garamond", serif;
   font-size: 19px;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.3px;
 
   cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
 
-  box-shadow: 0 6px 16px rgba(168, 92, 53, 0.12);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 
-  transition:
-    color 0.3s ease,
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+  transition: all 0.3s ease;
 }
 
-/* Arrow icons inside prev / next buttons */
-
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber) svg {
+:is(
+  .HomeWedingClicks__pageArrow,
+  .HomeWedingClicks__pageNumber
+) svg {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -339,87 +427,90 @@
 
 /* Hover */
 
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber):hover:not(:disabled) {
-  background: #c97446;
-  border-color: #c97446;
-  color: #ffffff;
+:is(
+  .HomeWedingClicks__pageArrow,
+  .HomeWedingClicks__pageNumber
+):hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #e8cfa8,
+    #b98a5a
+  );
+
+  border-color: var(--wc-gold-light);
+  color: #160d07;
+
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(201, 116, 70, 0.4);
+
+  box-shadow:
+    0 10px 25px rgba(185, 138, 90, 0.25);
 }
 
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber):hover:not(:disabled) svg:first-child:not(:only-child) {
-  transform: translateX(-2px);
-}
-
-/* Pressed */
-
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber):active:not(:disabled) {
-  transform: translateY(-1px) scale(0.96);
-}
-
-/* Keyboard focus */
-
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber):focus-visible {
-  outline: 3px solid rgba(201, 116, 70, 0.45);
-  outline-offset: 3px;
-}
-
-/* Active (current) page */
+/* Active page */
 
 .HomeWedingClicks__pageNumber.HomeWedingClicks__pageNumber--active,
 .HomeWedingClicks__pageNumber[aria-current="page"] {
-  background: linear-gradient(135deg, #d98a5c 0%, #c97446 55%, #a85c35 100%);
-  border-color: #c97446;
-  color: #ffffff;
-  box-shadow: 0 12px 26px rgba(201, 116, 70, 0.45);
-  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    #f2dfbd,
+    #c49a68,
+    #8c5c35
+  );
+
+  border-color: var(--wc-gold-light);
+  color: #160d07;
+
+  box-shadow:
+    0 8px 25px rgba(185, 138, 90, 0.3);
+
   cursor: default;
 }
 
-/* Disabled (prev on first page / next on last page) */
+/* Disabled */
 
-:is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber):disabled {
-  opacity: 0.4;
+:is(
+  .HomeWedingClicks__pageArrow,
+  .HomeWedingClicks__pageNumber
+):disabled {
+  opacity: 0.35;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
-  background: #f6efea;
-  border-color: rgba(201, 116, 70, 0.2);
-  color: #a85c35;
 }
 
-/* Optional "..." between page numbers */
+/* Dots */
 
 .HomeWedingClicks__pageDots {
   min-width: 26px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  color: #a85c35;
+  color: var(--wc-gold);
   font-family: "Cormorant Garamond", serif;
-  font-size: 22px;
-  letter-spacing: 2px;
+  font-size: 23px;
 }
 
-/* "Showing 6 of 7 photographs" */
+/* Count */
 
 .HomeWedingClicks__count {
   width: 100%;
   display: block;
   margin: 22px 0 0;
 
-  color: #6b4634;
+  color: var(--wc-muted);
+
   font-family: "Cormorant Garamond", serif;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
   line-height: 1.5;
   text-align: center;
 }
 
 /* =====================================================
-   TABLET RESPONSIVE
+   TABLET
 ===================================================== */
 
 @media (max-width: 1024px) {
@@ -431,17 +522,9 @@
     max-width: 900px;
   }
 
-  .HomeWedingClicks__header {
-    margin-bottom: 35px;
-  }
-
   .HomeWedingClicks__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .HomeWedingClicks__wide {
-    grid-column: span 1;
+    gap: 22px;
   }
 
   .HomeWedingClicks__item {
@@ -455,7 +538,7 @@
 }
 
 /* =====================================================
-   MOBILE RESPONSIVE
+   MOBILE
 ===================================================== */
 
 @media (max-width: 600px) {
@@ -463,46 +546,28 @@
     padding: 60px 5% 55px;
   }
 
-  .HomeWedingClicks__bg {
-    background: linear-gradient(
-      to bottom,
-      #c97446 0%,
-      #c97446 58%,
-      #ffffff 58%,
-      #ffffff 100%
-    );
-  }
-
   .HomeWedingClicks__header {
-    margin-bottom: 28px;
-    text-align: left;
+    margin-bottom: 32px;
   }
 
   .HomeWedingClicks__label {
-    margin-bottom: 10px;
-    font-size: 12px;
-    letter-spacing: 2.5px;
+    font-size: 11px;
+    letter-spacing: 3px;
   }
 
   .HomeWedingClicks__title {
-    font-size: clamp(36px, 10vw, 48px);
+    font-size: clamp(38px, 10vw, 50px);
     line-height: 1.12;
-    letter-spacing: 1px;
-    color: #ffffff;
   }
 
   .HomeWedingClicks__grid {
     grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .HomeWedingClicks__wide {
-    grid-column: span 1;
+    gap: 20px;
   }
 
   .HomeWedingClicks__item {
-    height: clamp(210px, 65vw, 300px);
-    border-radius: 5px;
+    height: clamp(220px, 68vw, 320px);
+    border-radius: 9px;
   }
 
   .HomeWedingClicks__decor {
@@ -510,20 +575,23 @@
     left: -55px;
     width: 175px;
     max-width: 45%;
-    opacity: 0.7;
+    opacity: 0.13;
   }
 
   .HomeWedingClicks__pagination {
-    margin-top: 32px;
+    margin-top: 34px;
     gap: 8px;
   }
 
   .HomeWedingClicks__count {
-    margin-top: 14px;
-    font-size: 16px;
+    margin-top: 16px;
+    font-size: 17px;
   }
 
-  :is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber) {
+  :is(
+    .HomeWedingClicks__pageArrow,
+    .HomeWedingClicks__pageNumber
+  ) {
     min-width: 42px;
     height: 42px;
     padding: 0 13px;
@@ -531,7 +599,7 @@
   }
 
   .HomeWedingClicks__status {
-    font-size: 18px;
+    font-size: 19px;
   }
 }
 
@@ -546,7 +614,7 @@
   }
 
   .HomeWedingClicks__title {
-    font-size: 34px;
+    font-size: 35px;
   }
 
   .HomeWedingClicks__item {
@@ -557,7 +625,10 @@
     gap: 6px;
   }
 
-  :is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber) {
+  :is(
+    .HomeWedingClicks__pageArrow,
+    .HomeWedingClicks__pageNumber
+  ) {
     min-width: 38px;
     height: 38px;
     padding: 0 10px;
@@ -566,34 +637,40 @@
 }
 
 /* =====================================================
-   TOUCH DEVICES (no sticky hover lift)
+   TOUCH DEVICES
 ===================================================== */
 
 @media (hover: none) {
-  :is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber):hover:not(:disabled):not(.HomeWedingClicks__pageNumber--active) {
-    background: #ffffff;
-    border-color: rgba(201, 116, 70, 0.4);
-    color: #a85c35;
+  .HomeWedingClicks__item:hover {
     transform: none;
-    box-shadow: 0 6px 16px rgba(168, 92, 53, 0.12);
+  }
+
+  .HomeWedingClicks__item:hover img {
+    transform: none;
   }
 }
 
 /* =====================================================
-   REDUCED MOTION ACCESSIBILITY
+   ACCESSIBILITY
 ===================================================== */
+
+:is(
+  .HomeWedingClicks__pageArrow,
+  .HomeWedingClicks__pageNumber,
+  .HomeWedingClicks__retry
+):focus-visible {
+  outline: 2px solid var(--wc-gold-light);
+  outline-offset: 4px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .HomeWedingClicks__decor,
   .HomeWedingClicks__loader {
-    animation: none;
+    animation: none !important;
   }
 
-  .HomeWedingClicks__item img,
-  .HomeWedingClicks__item::after,
-  :is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber),
-  :is(.HomeWedingClicks__pageArrow, .HomeWedingClicks__pageNumber) svg,
-  .HomeWedingClicks__retry {
-    transition: none;
+  .HomeWedingClicks * {
+    scroll-behavior: auto;
+    transition: none !important;
   }
 }

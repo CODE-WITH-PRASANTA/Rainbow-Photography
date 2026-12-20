@@ -98,7 +98,7 @@ const MoreImage = () => {
       if (navigator.share) {
         await navigator.share({
           title: "Rainbow Photogrraphy",
-          text: "Explore this beautiful photography gallery.",
+          text: "Explore this beautiful Photogrraphy, gallery.",
           url: imageUrl,
         });
       } else if (navigator.clipboard?.writeText) {

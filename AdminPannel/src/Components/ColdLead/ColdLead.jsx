@@ -11,14 +11,14 @@ const STATUSES = [
 ];
 
 const SERVICES = [
-  "Wedding Photography & Cinematography",
+  "Wedding Photogrraphy, & Cinematography",
   "Pre-Wedding & Post-Wedding Shoots",
-  "Candid Photography & Drone Coverage",
+  "Candid Photogrraphy, & Drone Coverage",
   "Engagement & Ring Ceremony",
   "Reception & Sangeet Nights",
   "Maternity & Baby Portfolio",
   "Birthday & Private Event Coverage",
-  "Wedding Photography",
+  "Wedding Photogrraphy,",
   "Pre-Wedding Shoot",
   "Maternity Shoot",
   "Birthday Event",
@@ -427,7 +427,7 @@ const ColdLead = () => {
     }
 
     if (!service) {
-      setFormError("Please select a photography service.");
+      setFormError("Please select a Photogrraphy, service.");
       return;
     }
 
@@ -785,7 +785,7 @@ const ColdLead = () => {
                   <th className="ColdLead-details-column">Lead Details</th>
                   <th className="ColdLead-contact-column">Contact</th>
                   <th className="ColdLead-service-column">
-                    Photography Service
+                    Photogrraphy, Service
                   </th>
                   <th className="ColdLead-event-column">Event Date</th>
                   <th className="ColdLead-source-column">Lead Source</th>
@@ -1115,7 +1115,7 @@ const ColdLead = () => {
                 <strong>{activeLead.phone}</strong>
               </div>
               <div className="ColdLead-detail-item">
-                <span>Photography Service</span>
+                <span>Photogrraphy, Service</span>
                 <strong>{activeLead.service}</strong>
               </div>
               <div className="ColdLead-detail-item">
@@ -1233,7 +1233,7 @@ const ColdLead = () => {
               </label>
 
               <label className="ColdLead-form-field">
-                Photography Service *
+                Photogrraphy, Service *
                 <select
                   required
                   value={editForm.service}

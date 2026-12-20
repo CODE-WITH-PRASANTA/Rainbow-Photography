@@ -216,7 +216,7 @@ const AdvertiseShootMain = ({ onSubmit }) => {
           </span>
 
           <h1 className="advertise-shoot-main__title" id="advertise-shoot-main-title">
-            Wedding Reception <span>Photography &amp; Films</span>
+            Wedding Reception <span>Photogrraphy, &amp; Films</span>
           </h1>
 
           <p className="advertise-shoot-main__tagline">

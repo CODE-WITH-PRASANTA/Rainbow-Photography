@@ -604,7 +604,7 @@ const Gallary = () => {
           <div>
             <h1 className="Gallary-title">Gallery Management</h1>
             <p className="Gallary-subtitle">
-              Organise your photography portfolio by category and sub category.
+              Organise your Photogrraphy, portfolio by category and sub category.
             </p>
           </div>
         </div>
@@ -997,7 +997,7 @@ const Gallary = () => {
                         <p>
                           {search
                             ? "Try another search term."
-                            : "Add your first photography image using the form."}
+                            : "Add your first Photogrraphy, image using the form."}
                         </p>
                         {!search && (
                           <button

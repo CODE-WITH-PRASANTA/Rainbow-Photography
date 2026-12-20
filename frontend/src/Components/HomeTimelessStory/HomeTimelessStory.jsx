@@ -2,11 +2,11 @@ import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import "./HomeTimelessStory.css";
 
-import couple1 from "../../assets/Copule1.webp";
-import couple2 from "../../assets/Copule2.webp";
+import couple1 from "../../assets/bridal-1.webp";
+import couple2 from "../../assets/bridal-7.webp";
 
 /* =========================================
-   REUSABLE GOLD LEAF DECORATION
+   REUSABLE BRONZE LEAF DECORATION
 ========================================= */
 
 const GoldLeaf = memo(function GoldLeaf() {
@@ -17,55 +17,62 @@ const GoldLeaf = memo(function GoldLeaf() {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
+      <defs>
+        <linearGradient id="htsLeafGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e8cfa8" />
+          <stop offset="0.45" stopColor="#b98a5a" />
+          <stop offset="1" stopColor="#6e4a2a" />
+        </linearGradient>
+      </defs>
+
       <path
         d="M20 205 Q65 120 125 15"
-        stroke="#B98235"
-        strokeWidth="1.5"
+        stroke="url(#htsLeafGold)"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
 
       <path
         d="M47 160 Q5 145 8 110 Q40 117 47 160Z"
-        fill="#D6AD6B"
-        fillOpacity=".65"
-      />
-
-      <path
-        d="M47 160 Q22 130 8 110"
-        stroke="#B98235"
+        fill="url(#htsLeafGold)"
       />
 
       <path
         d="M63 135 Q106 127 116 88 Q77 95 63 135Z"
-        fill="#E6C992"
-        fillOpacity=".8"
-      />
-
-      <path
-        d="M63 135 Q91 105 116 88"
-        stroke="#B98235"
+        fill="url(#htsLeafGold)"
       />
 
       <path
         d="M82 96 Q40 85 40 51 Q75 59 82 96Z"
-        fill="#B98A47"
-        fillOpacity=".6"
-      />
-
-      <path
-        d="M82 96 Q61 70 40 51"
-        stroke="#B98235"
+        fill="url(#htsLeafGold)"
       />
 
       <path
         d="M101 65 Q130 60 136 29 Q110 35 101 65Z"
-        fill="#E6C992"
-      />
-
-      <path
-        d="M101 65 Q120 42 136 29"
-        stroke="#B98235"
+        fill="url(#htsLeafGold)"
       />
     </svg>
+  );
+});
+
+/* =========================================
+   REUSABLE ORNAMENT DIVIDER
+========================================= */
+
+const Ornament = memo(function Ornament() {
+  return (
+    <div className="HomeTimelessStory__ornament" aria-hidden="true">
+      <span />
+      <svg viewBox="0 0 40 24" fill="none">
+        <path
+          d="M20 19C16 15 3 10 5 5C7 0 14 5 20 12C26 5 33 0 35 5C37 10 24 15 20 19Z"
+          stroke="currentColor"
+          strokeWidth="1.4"
+        />
+        <circle cx="20" cy="12" r="1.6" fill="currentColor" />
+      </svg>
+      <span />
+    </div>
   );
 });
 
@@ -76,43 +83,21 @@ const GoldLeaf = memo(function GoldLeaf() {
 const HomeTimelessStory = () => {
   return (
     <section className="HomeTimelessStory" id="our-story">
-      {/* Background */}
+      {/* Background glow + sparkles */}
       <div
         className="HomeTimelessStory__background"
         aria-hidden="true"
       />
 
-      {/* Decorative gold leaves */}
-      <div
-        className="HomeTimelessStory__leaf HomeTimelessStory__leaf--left-top"
-        aria-hidden="true"
-      >
-        <GoldLeaf />
-      </div>
-
-      <div
-        className="HomeTimelessStory__leaf HomeTimelessStory__leaf--right-top"
-        aria-hidden="true"
-      >
-        <GoldLeaf />
-      </div>
-
-      <div
-        className="HomeTimelessStory__leaf HomeTimelessStory__leaf--left-bottom"
-        aria-hidden="true"
-      >
-        <GoldLeaf />
-      </div>
-
-      <div
-        className="HomeTimelessStory__leaf HomeTimelessStory__leaf--right-bottom"
-        aria-hidden="true"
-      >
-        <GoldLeaf />
-      </div>
+      {/* Bottom bronze wave */}
+      <div className="HomeTimelessStory__wave" aria-hidden="true" />
 
       {/* Left wedding photograph */}
       <div className="HomeTimelessStory__photo HomeTimelessStory__photo--left">
+        <div className="HomeTimelessStory__leaf HomeTimelessStory__leaf--top" aria-hidden="true">
+          <GoldLeaf />
+        </div>
+
         <div className="HomeTimelessStory__photo-frame">
           <img
             src={couple1}
@@ -124,37 +109,28 @@ const HomeTimelessStory = () => {
             decoding="async"
           />
         </div>
+
+        <div className="HomeTimelessStory__leaf HomeTimelessStory__leaf--bottom" aria-hidden="true">
+          <GoldLeaf />
+        </div>
       </div>
 
       {/* Center content */}
       <div className="HomeTimelessStory__content">
-        <p className="HomeTimelessStory__eyebrow">
-          Rainbow Photogrraphy
-        </p>
+        <p className="HomeTimelessStory__eyebrow">Rainbow Photogrraphy</p>
 
         {/* Camera divider */}
-        <div className="HomeTimelessStory__camera-divider">
+        <div className="HomeTimelessStory__camera-divider" aria-hidden="true">
           <span />
 
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" fill="none">
             <path
               d="M4 8H8L10 5H15L17 8H20V19H4V8Z"
               stroke="currentColor"
               strokeWidth="1.5"
               strokeLinejoin="round"
             />
-
-            <circle
-              cx="12"
-              cy="13"
-              r="3.2"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
+            <circle cx="12" cy="13" r="3.2" stroke="currentColor" strokeWidth="1.5" />
           </svg>
 
           <span />
@@ -166,6 +142,8 @@ const HomeTimelessStory = () => {
           A <span>Timeless</span> Story
         </h2>
 
+        <Ornament />
+
         <p className="HomeTimelessStory__description">
           We capture the love, emotions and unforgettable
           celebrations that make your story unique. From candid
@@ -173,41 +151,21 @@ const HomeTimelessStory = () => {
           into memories for a lifetime.
         </p>
 
-        {/* Decorative ornament */}
-        <div
-          className="HomeTimelessStory__ornament"
-          aria-hidden="true"
-        >
-          <span />
-
-          <svg viewBox="0 0 40 24" fill="none">
-            <path
-              d="M20 19C16 15 3 10 5 5C7 0 14 5 20 12C26 5 33 0 35 5C37 10 24 15 20 19Z"
-              stroke="currentColor"
-              strokeWidth="1.3"
-            />
-          </svg>
-
-          <span />
-        </div>
+        <Ornament />
 
         {/* Booking button */}
         <Link
           to="/contact"
           className="HomeTimelessStory__button"
-          aria-label="Book your photography session"
+          aria-label="Book your photogrraphy session"
         >
           <span>Book Your Session</span>
 
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M4 12H19M13 6L19 12L13 18"
               stroke="currentColor"
-              strokeWidth="1.7"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -217,6 +175,10 @@ const HomeTimelessStory = () => {
 
       {/* Right wedding photograph */}
       <div className="HomeTimelessStory__photo HomeTimelessStory__photo--right">
+        <div className="HomeTimelessStory__leaf HomeTimelessStory__leaf--top" aria-hidden="true">
+          <GoldLeaf />
+        </div>
+
         <div className="HomeTimelessStory__photo-frame">
           <img
             src={couple2}
@@ -228,23 +190,16 @@ const HomeTimelessStory = () => {
             decoding="async"
           />
         </div>
+
+        <div className="HomeTimelessStory__leaf HomeTimelessStory__leaf--bottom" aria-hidden="true">
+          <GoldLeaf />
+        </div>
       </div>
 
-      {/* Floating gold particles */}
-      <div
-        className="HomeTimelessStory__gold-particle HomeTimelessStory__gold-particle--one"
-        aria-hidden="true"
-      />
-
-      <div
-        className="HomeTimelessStory__gold-particle HomeTimelessStory__gold-particle--two"
-        aria-hidden="true"
-      />
-
-      <div
-        className="HomeTimelessStory__gold-particle HomeTimelessStory__gold-particle--three"
-        aria-hidden="true"
-      />
+      {/* Floating bronze particles */}
+      <div className="HomeTimelessStory__gold-particle HomeTimelessStory__gold-particle--one" aria-hidden="true" />
+      <div className="HomeTimelessStory__gold-particle HomeTimelessStory__gold-particle--two" aria-hidden="true" />
+      <div className="HomeTimelessStory__gold-particle HomeTimelessStory__gold-particle--three" aria-hidden="true" />
     </section>
   );
 };

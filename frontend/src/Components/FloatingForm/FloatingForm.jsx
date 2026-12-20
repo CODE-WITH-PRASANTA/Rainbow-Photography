@@ -356,7 +356,7 @@ export default function FloatingForm() {
        * Call closeExperience() only after a successful API response.
        */
 
-      console.log("Photography enquiry (demo only):", payload);
+      console.log("Photogrraphy, enquiry (demo only):", payload);
 
       closeExperience();
     } catch {
@@ -379,7 +379,7 @@ export default function FloatingForm() {
       <header className="photo-intro-brand">
         <span className="photo-brand-mark">✦</span>
         <span className="photo-brand-name">MOMENTS STUDIO</span>
-        <span className="photo-brand-subtitle">PHOTOGRAPHY &amp; FILMS</span>
+        <span className="photo-brand-subtitle">Photogrraphy, &amp; FILMS</span>
       </header>
 
       <main className="photo-camera-stage">
@@ -472,7 +472,7 @@ export default function FloatingForm() {
 
                 <div>
                   <strong>MOMENTS STUDIO</strong>
-                  <small>PHOTOGRAPHY &amp; FILMS</small>
+                  <small>Photogrraphy, &amp; FILMS</small>
                 </div>
               </div>
 
@@ -582,7 +582,7 @@ export default function FloatingForm() {
                       <option value="Portrait">Portrait</option>
                       <option value="Birthday">Birthday &amp; Events</option>
                       <option value="Fashion">Fashion</option>
-                      <option value="Product">Product Photography</option>
+                      <option value="Product">Product Photogrraphy,</option>
                       <option value="Family">Family Photoshoot</option>
                       <option value="Other">Other</option>
                     </select>

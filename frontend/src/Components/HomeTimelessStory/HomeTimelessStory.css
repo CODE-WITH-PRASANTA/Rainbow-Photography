@@ -1,13 +1,26 @@
 /* =========================================
-   Rainbow Photogrraphy
-   TIMELESS STORY SECTION
+   Rainbow Photogrraphy,
+   TIMELESS STORY SECTION  (Dark Brown-Black + Bronze)
 ========================================= */
 
 .HomeTimelessStory {
-  --HomeTimelessStory-gold: #bd772c;
-  --HomeTimelessStory-gold-light: #e6c992;
-  --HomeTimelessStory-ink: #24211f;
-  --HomeTimelessStory-cream: #fbf7ef;
+  --hts-gold: #b98a5a;            /* main bronze */
+  --hts-gold-light: #e6d3b8;      /* soft cream */
+  --hts-gold-deep: #7a5430;       /* deep copper */
+  --hts-silver: #f2f2f2;          /* headline silver-white */
+  --hts-gold-gradient: linear-gradient(
+    180deg,
+    #e8cfa8 0%,
+    #b98a5a 50%,
+    #8a6238 100%
+  );
+  --hts-silver-gradient: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d8d8d8 50%,
+    #9d9d9d 100%
+  );
+  --hts-black: #0a0706;
 
   position: relative;
   isolation: isolate;
@@ -15,21 +28,21 @@
   display: grid;
   grid-template-columns:
     minmax(0, 1fr)
-    minmax(320px, 1.08fr)
+    minmax(320px, 1.1fr)
     minmax(0, 1fr);
 
   align-items: center;
-  gap: clamp(24px, 3.1vw, 58px);
+  gap: clamp(28px, 4vw, 76px);
 
   width: 100%;
-  min-height: 720px;
-  padding: 72px clamp(28px, 4.1vw, 84px);
+  min-height: 760px;
+  padding: 90px clamp(28px, 4.2vw, 84px) 110px;
 
   overflow: hidden;
   box-sizing: border-box;
 
-  color: var(--HomeTimelessStory-ink);
-  background: var(--HomeTimelessStory-cream);
+  color: var(--hts-gold-light);
+  background: var(--hts-black);
 }
 
 .HomeTimelessStory *,
@@ -39,38 +52,55 @@
 }
 
 /* =========================================
-   BACKGROUND
+   BACKGROUND (soft warm glow + tiny sparkles)
 ========================================= */
 
 .HomeTimelessStory__background {
   position: absolute;
-  z-index: -2;
+  z-index: -3;
   inset: 0;
-
   pointer-events: none;
 
   background:
-    radial-gradient(
-      ellipse at 50% 46%,
-      rgba(255, 255, 255, 0.98),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse at 0% 50%,
-      rgba(226, 190, 130, 0.17),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 100% 60%,
-      rgba(226, 190, 130, 0.16),
-      transparent 38%
-    ),
-    linear-gradient(
-      115deg,
-      #faf5eb,
-      #fffdf8 48%,
-      #f8f0e3
-    );
+    radial-gradient(circle at 3% 22%, rgba(214, 170, 120, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 6% 38%, rgba(214, 170, 120, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 2% 62%, rgba(214, 170, 120, 0.7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 97% 20%, rgba(214, 170, 120, 0.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 94% 45%, rgba(214, 170, 120, 0.6) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 98% 70%, rgba(214, 170, 120, 0.7) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 45%, rgba(120, 80, 45, 0.16), transparent 55%),
+    radial-gradient(ellipse at 0% 0%, rgba(90, 58, 32, 0.22), transparent 45%),
+    radial-gradient(ellipse at 100% 0%, rgba(90, 58, 32, 0.22), transparent 45%),
+    linear-gradient(180deg, #120c09 0%, #0a0706 100%);
+}
+
+/* =========================================
+   BOTTOM BRONZE WAVE
+========================================= */
+
+.HomeTimelessStory__wave {
+  position: absolute;
+  z-index: -2;
+  left: -15%;
+  bottom: -150px;
+
+  width: 130%;
+  height: 210px;
+
+  pointer-events: none;
+
+  border-top: 2px solid var(--hts-gold);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(185, 138, 90, 0.2),
+    transparent 65%
+  );
+
+  box-shadow:
+    0 -6px 26px rgba(185, 138, 90, 0.3),
+    0 -1px 0 rgba(230, 211, 184, 0.5);
 }
 
 /* =========================================
@@ -83,7 +113,7 @@
 
   width: 100%;
   min-width: 0;
-  max-width: 440px;
+  max-width: 480px;
   justify-self: center;
 
   opacity: 0;
@@ -100,48 +130,33 @@
   animation-delay: 0.28s;
 }
 
-/* Image frame */
+/* Bronze frame */
 
 .HomeTimelessStory__photo-frame {
   position: relative;
 
   width: 100%;
-  aspect-ratio: 0.78;
+  aspect-ratio: 0.8;
 
-  padding: 5px;
-  overflow: visible;
+  padding: 3px;
 
-  border: 1px solid rgba(190, 127, 46, 0.5);
-  border-radius: 10px;
+  border-radius: 18px;
 
-  background: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(
+    145deg,
+    #e8cfa8 0%,
+    #b98a5a 30%,
+    #6e4a2a 60%,
+    #b98a5a 100%
+  );
 
   box-shadow:
-    0 20px 48px rgba(92, 64, 29, 0.12),
-    0 4px 12px rgba(92, 64, 29, 0.05);
+    0 0 20px rgba(185, 138, 90, 0.3),
+    0 0 50px rgba(185, 138, 90, 0.12),
+    0 20px 50px rgba(0, 0, 0, 0.75);
 
-  transition: box-shadow 0.35s ease;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
 }
-
-/* Decorative outer frame */
-
-.HomeTimelessStory__photo-frame::before {
-  position: absolute;
-  z-index: -1;
-  inset: -12px;
-
-  border: 1px solid rgba(195, 139, 61, 0.5);
-  border-radius: 7px;
-
-  content: "";
-  pointer-events: none;
-
-  transition:
-    inset 0.35s ease,
-    border-color 0.35s ease;
-}
-
-/* Actual image */
 
 .HomeTimelessStory__image {
   display: block;
@@ -149,29 +164,20 @@
   width: 100%;
   height: 100%;
 
-  border-radius: 6px;
+  border-radius: 14px;
+  background: #0d0908;
 
   object-fit: cover;
   object-position: center;
-
-  transition: transform 0.55s ease;
 }
-
-/* Hover effects */
 
 @media (hover: hover) and (pointer: fine) {
   .HomeTimelessStory__photo:hover .HomeTimelessStory__photo-frame {
-    box-shadow: 0 25px 55px rgba(92, 64, 29, 0.2);
-  }
-
-  .HomeTimelessStory__photo:hover
-    .HomeTimelessStory__photo-frame::before {
-    inset: -8px;
-    border-color: var(--HomeTimelessStory-gold);
-  }
-
-  .HomeTimelessStory__photo:hover .HomeTimelessStory__image {
-    transform: scale(1.025);
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 28px rgba(185, 138, 90, 0.5),
+      0 0 70px rgba(185, 138, 90, 0.22),
+      0 26px 60px rgba(0, 0, 0, 0.8);
   }
 }
 
@@ -184,30 +190,31 @@
   z-index: 3;
 
   width: 100%;
-  max-width: 600px;
+  max-width: 620px;
   justify-self: center;
 
   text-align: center;
 
   opacity: 0;
 
-  animation: HomeTimelessStory-content-rise 0.8s 0.2s
-    ease-out forwards;
+  animation: HomeTimelessStory-content-rise 0.8s 0.2s ease-out forwards;
 }
 
 /* Brand eyebrow */
 
 .HomeTimelessStory__eyebrow {
-  margin: 0 0 20px;
+  margin: 0 0 14px;
 
-  color: var(--HomeTimelessStory-gold);
+  color: var(--hts-gold);
 
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(12px, 1vw, 17px);
-  font-weight: 400;
+  font-size: clamp(14px, 1.35vw, 24px);
+  font-weight: 700;
 
-  letter-spacing: 0.27em;
-  line-height: 1.8;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+
+  text-shadow: 0 0 12px rgba(185, 138, 90, 0.25);
 }
 
 /* =========================================
@@ -218,24 +225,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
+  gap: 14px;
 
-  margin-bottom: 18px;
+  margin-bottom: 26px;
 
-  color: var(--HomeTimelessStory-gold);
+  color: var(--hts-gold);
 }
 
 .HomeTimelessStory__camera-divider span {
   display: block;
 
-  width: 54px;
-  height: 1px;
+  width: clamp(60px, 8vw, 130px);
+  height: 1.5px;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--HomeTimelessStory-gold)
-  );
+  background: linear-gradient(90deg, transparent, var(--hts-gold));
 }
 
 .HomeTimelessStory__camera-divider span:last-child {
@@ -245,58 +248,53 @@
 .HomeTimelessStory__camera-divider svg {
   display: block;
 
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
 
   flex-shrink: 0;
 }
 
 /* =========================================
-   MAIN HEADING
+   MAIN HEADING (silver-white + bronze accent word)
 ========================================= */
 
 .HomeTimelessStory__title {
   margin: 0;
 
-  color: #201e1d;
+  color: var(--hts-silver);
 
-  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
-  font-size: clamp(36px, 3.45vw, 68px);
-  font-weight: 400;
+  background: var(--hts-silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 
-  letter-spacing: -0.045em;
-  line-height: 1.12;
+  font-family: "Bodoni MT", Didot, "Playfair Display", "Times New Roman", serif;
+  font-size: clamp(38px, 4.1vw, 76px);
+  font-weight: 500;
+
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+
+  filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.08));
 }
 
 .HomeTimelessStory__title span {
   display: inline-block;
 
-  color: var(--HomeTimelessStory-gold);
+  padding: 0 0.08em;
 
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: 1.08em;
+  background: var(--hts-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+  font-size: 1.12em;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
 
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-}
-
-/* =========================================
-   DESCRIPTION
-========================================= */
-
-.HomeTimelessStory__description {
-  max-width: 470px;
-  margin: 24px auto 0;
-
-  color: #68625c;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(14px, 1.05vw, 18px);
-  font-weight: 400;
-
-  line-height: 1.75;
 }
 
 /* =========================================
@@ -307,23 +305,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 
-  width: 76%;
-  margin: 24px auto 28px;
+  width: 66%;
+  margin: 22px auto;
 
-  color: var(--HomeTimelessStory-gold);
+  color: var(--hts-gold);
 }
 
 .HomeTimelessStory__ornament span {
   flex: 1;
-
-  height: 1px;
+  height: 1.5px;
 
   background: linear-gradient(
     90deg,
     transparent,
-    #c9944c,
+    var(--hts-gold),
     transparent
   );
 }
@@ -331,40 +328,61 @@
 .HomeTimelessStory__ornament svg {
   display: block;
 
-  width: 32px;
-  height: 22px;
+  width: 36px;
+  height: 24px;
 
   flex-shrink: 0;
 }
 
 /* =========================================
-   BOOKING BUTTON
+   DESCRIPTION
+========================================= */
+
+.HomeTimelessStory__description {
+  max-width: 540px;
+  margin: 0 auto;
+
+  color: #e9ddcb;
+
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-weight: 400;
+
+  line-height: 1.65;
+}
+
+/* =========================================
+   BOOKING BUTTON (bronze, like "View Portfolio")
 ========================================= */
 
 .HomeTimelessStory__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 19px;
+  gap: 16px;
 
-  min-height: 59px;
-  padding: 16px 34px;
+  min-height: 64px;
+  padding: 16px 40px;
 
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(232, 207, 168, 0.5);
   border-radius: 50px;
 
   background: linear-gradient(
-    120deg,
-    #c87922,
-    #b96616
+    180deg,
+    #c9a074 0%,
+    #a67a4b 50%,
+    #85602f 100%
   );
 
-  box-shadow: 0 8px 22px rgba(165, 93, 25, 0.14);
+  box-shadow:
+    0 0 18px rgba(185, 138, 90, 0.28),
+    0 8px 22px rgba(0, 0, 0, 0.55);
 
-  color: #fffaf0;
+  color: #fff6e8;
 
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(14px, 1.05vw, 18px);
+  font-size: clamp(15px, 1.25vw, 21px);
+  font-weight: 700;
   line-height: 1.4;
 
   text-decoration: none;
@@ -372,14 +390,14 @@
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
-    background 0.25s ease;
+    filter 0.25s ease;
 }
 
 .HomeTimelessStory__button svg {
   display: block;
 
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
 
   flex-shrink: 0;
 
@@ -388,42 +406,37 @@
 
 .HomeTimelessStory__button:hover {
   transform: translateY(-3px);
+  filter: brightness(1.1);
 
-  background: linear-gradient(
-    120deg,
-    #d58a34,
-    #aa5811
-  );
-
-  box-shadow: 0 13px 28px rgba(165, 93, 25, 0.24);
+  box-shadow:
+    0 0 28px rgba(185, 138, 90, 0.5),
+    0 12px 28px rgba(0, 0, 0, 0.6);
 }
 
 .HomeTimelessStory__button:hover svg {
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 .HomeTimelessStory__button:focus-visible {
-  outline: 3px solid #8d571f;
+  outline: 3px solid #e8cfa8;
   outline-offset: 5px;
 }
 
 /* =========================================
-   GOLD BOTANICAL LEAVES
+   BRONZE LEAVES (attached to photo corners)
 ========================================= */
 
 .HomeTimelessStory__leaf {
   position: absolute;
-  z-index: -1;
+  z-index: 3;
 
-  width: clamp(85px, 10vw, 150px);
+  width: clamp(80px, 9vw, 130px);
 
   pointer-events: none;
 
-  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(185, 138, 90, 0.3));
 
-  animation:
-    HomeTimelessStory-leaf-enter 0.9s ease-out forwards,
-    HomeTimelessStory-leaf-float 7s 0.9s ease-in-out infinite;
+  animation: HomeTimelessStory-leaf-float 7s ease-in-out infinite;
 }
 
 .HomeTimelessStory__leaf svg {
@@ -435,50 +448,39 @@
   overflow: visible;
 }
 
-/* Top-left leaf */
+/* Left photo: leaves on the right side */
 
-.HomeTimelessStory__leaf--left-top {
-  top: 1%;
-  left: 26%;
-
-  animation-delay: 0.3s, 1.2s;
+.HomeTimelessStory__photo--left .HomeTimelessStory__leaf--top {
+  top: -52px;
+  right: -62px;
 }
 
-/* Top-right leaf */
+.HomeTimelessStory__photo--left .HomeTimelessStory__leaf--bottom {
+  bottom: -38px;
+  right: -70px;
+  transform: rotate(-12deg) scaleY(0.9);
+}
 
-.HomeTimelessStory__leaf--right-top {
-  top: 1%;
-  right: 26%;
+/* Right photo: mirrored, leaves on the left side */
 
+.HomeTimelessStory__photo--right .HomeTimelessStory__leaf--top {
+  top: -52px;
+  left: -62px;
   transform: scaleX(-1);
-
-  animation-delay: 0.4s, 1.3s;
 }
 
-/* Bottom-left leaf */
-
-.HomeTimelessStory__leaf--left-bottom {
-  bottom: -3%;
-  left: 28%;
-
-  transform: rotate(28deg);
-
-  animation-delay: 0.5s, 1.4s;
+.HomeTimelessStory__photo--right .HomeTimelessStory__leaf--bottom {
+  bottom: -38px;
+  left: -70px;
+  transform: scaleX(-1) rotate(-12deg) scaleY(0.9);
 }
 
-/* Bottom-right leaf */
-
-.HomeTimelessStory__leaf--right-bottom {
-  right: 28%;
-  bottom: -3%;
-
-  transform: scaleX(-1) rotate(28deg);
-
-  animation-delay: 0.6s, 1.5s;
+.HomeTimelessStory__leaf--bottom {
+  animation-delay: 1.2s;
 }
 
 /* =========================================
-   FLOATING GOLD PARTICLES
+   FLOATING BRONZE PARTICLES
 ========================================= */
 
 .HomeTimelessStory__gold-particle {
@@ -490,8 +492,8 @@
 
   border-radius: 50%;
 
-  background: #c68a37;
-  box-shadow: 0 0 10px rgba(198, 138, 55, 0.3);
+  background: #c9a074;
+  box-shadow: 0 0 10px rgba(185, 138, 90, 0.7);
 
   pointer-events: none;
 
@@ -500,19 +502,18 @@
 
 .HomeTimelessStory__gold-particle--one {
   top: 12%;
-  left: 46%;
+  left: 47%;
 }
 
 .HomeTimelessStory__gold-particle--two {
   right: 46%;
-  bottom: 17%;
-
+  bottom: 14%;
   animation-delay: 1s;
 }
 
 .HomeTimelessStory__gold-particle--three {
-  top: 29%;
-  right: 30%;
+  top: 30%;
+  right: 34%;
 
   width: 3px;
   height: 3px;
@@ -548,16 +549,6 @@
   }
 }
 
-@keyframes HomeTimelessStory-leaf-enter {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 0.82;
-  }
-}
-
 @keyframes HomeTimelessStory-leaf-float {
   0%,
   100% {
@@ -577,8 +568,24 @@
   }
 
   50% {
-    opacity: 0.85;
-    transform: translate3d(0, -10px, 0) scale(1.1);
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.2);
+  }
+}
+
+/* =========================================
+   LARGE SCREENS
+========================================= */
+
+@media (min-width: 1700px) {
+  .HomeTimelessStory {
+    min-height: 840px;
+    padding-top: 110px;
+    padding-bottom: 130px;
+  }
+
+  .HomeTimelessStory__content {
+    max-width: 700px;
   }
 }
 
@@ -589,42 +596,49 @@
 @media (max-width: 1200px) {
   .HomeTimelessStory {
     grid-template-columns:
-      minmax(0, 0.9fr)
+      minmax(0, 0.95fr)
       minmax(290px, 1.15fr)
-      minmax(0, 0.9fr);
+      minmax(0, 0.95fr);
 
-    gap: 25px;
+    gap: 40px;
 
-    min-height: 650px;
-    padding: 65px 32px;
-  }
-
-  .HomeTimelessStory__photo-frame {
-    aspect-ratio: 0.76;
+    min-height: 680px;
+    padding: 80px 40px 100px;
   }
 
   .HomeTimelessStory__title {
-    font-size: clamp(35px, 4vw, 53px);
+    font-size: clamp(34px, 4.2vw, 54px);
   }
 
   .HomeTimelessStory__description {
     font-size: 15px;
   }
 
-  .HomeTimelessStory__leaf--left-top {
-    left: 23%;
+  .HomeTimelessStory__button {
+    min-height: 56px;
+    padding: 14px 32px;
   }
 
-  .HomeTimelessStory__leaf--right-top {
-    right: 23%;
+  .HomeTimelessStory__leaf {
+    width: 90px;
   }
 
-  .HomeTimelessStory__leaf--left-bottom {
-    left: 24%;
+  .HomeTimelessStory__photo--left .HomeTimelessStory__leaf--top {
+    top: -40px;
+    right: -46px;
   }
 
-  .HomeTimelessStory__leaf--right-bottom {
-    right: 24%;
+  .HomeTimelessStory__photo--right .HomeTimelessStory__leaf--top {
+    top: -40px;
+    left: -46px;
+  }
+
+  .HomeTimelessStory__photo--left .HomeTimelessStory__leaf--bottom {
+    right: -52px;
+  }
+
+  .HomeTimelessStory__photo--right .HomeTimelessStory__leaf--bottom {
+    left: -52px;
   }
 }
 
@@ -636,10 +650,10 @@
   .HomeTimelessStory {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
-    gap: 34px 28px;
+    gap: 44px 34px;
 
     min-height: auto;
-    padding: 65px 35px 75px;
+    padding: 70px 36px 100px;
   }
 
   .HomeTimelessStory__content {
@@ -660,41 +674,37 @@
     grid-row: 2;
   }
 
-  .HomeTimelessStory__photo-frame {
-    aspect-ratio: 0.78;
-  }
-
   .HomeTimelessStory__title {
-    font-size: clamp(42px, 6vw, 60px);
+    font-size: clamp(42px, 7vw, 62px);
   }
 
   .HomeTimelessStory__description {
     max-width: 520px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .HomeTimelessStory__leaf {
-    width: 90px;
+    width: 72px;
   }
 
-  .HomeTimelessStory__leaf--left-top {
-    top: 2%;
-    left: 3%;
+  .HomeTimelessStory__photo--left .HomeTimelessStory__leaf--top {
+    top: -32px;
+    right: -26px;
   }
 
-  .HomeTimelessStory__leaf--right-top {
-    top: 2%;
-    right: 3%;
+  .HomeTimelessStory__photo--right .HomeTimelessStory__leaf--top {
+    top: -32px;
+    left: -26px;
   }
 
-  .HomeTimelessStory__leaf--left-bottom {
-    bottom: 1%;
-    left: 2%;
+  .HomeTimelessStory__photo--left .HomeTimelessStory__leaf--bottom {
+    bottom: -28px;
+    right: -26px;
   }
 
-  .HomeTimelessStory__leaf--right-bottom {
-    right: 2%;
-    bottom: 1%;
+  .HomeTimelessStory__photo--right .HomeTimelessStory__leaf--bottom {
+    bottom: -28px;
+    left: -26px;
   }
 }
 
@@ -706,22 +716,19 @@
   .HomeTimelessStory {
     grid-template-columns: minmax(0, 1fr);
 
-    gap: 30px;
+    gap: 46px;
 
-    min-height: auto;
-    padding: 52px 24px 48px;
+    padding: 56px 28px 80px;
   }
 
   .HomeTimelessStory__content {
     grid-column: 1;
     grid-row: 1;
-
-    width: 100%;
   }
 
   .HomeTimelessStory__photo {
-    width: min(100%, 350px);
-    max-width: 350px;
+    width: min(100%, 340px);
+    max-width: 340px;
   }
 
   .HomeTimelessStory__photo--left {
@@ -734,56 +741,49 @@
     grid-row: 3;
   }
 
-  .HomeTimelessStory__photo-frame {
-    aspect-ratio: 0.82;
-  }
-
   .HomeTimelessStory__eyebrow {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 
-    font-size: 10px;
-    letter-spacing: 0.2em;
+    font-size: 13px;
+    letter-spacing: 0.18em;
   }
 
   .HomeTimelessStory__camera-divider {
     gap: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
   }
 
   .HomeTimelessStory__camera-divider span {
-    width: 40px;
+    width: 50px;
   }
 
   .HomeTimelessStory__camera-divider svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
 
   .HomeTimelessStory__title {
-    font-size: clamp(34px, 8.5vw, 46px);
+    font-size: clamp(34px, 9.5vw, 46px);
     line-height: 1.15;
-    letter-spacing: -0.04em;
-  }
-
-  .HomeTimelessStory__description {
-    margin-top: 18px;
-
-    font-size: 14px;
-    line-height: 1.8;
   }
 
   .HomeTimelessStory__ornament {
-    width: 85%;
-    margin: 20px auto 23px;
+    width: 82%;
+    margin: 18px auto;
+  }
+
+  .HomeTimelessStory__description {
+    font-size: 14px;
+    line-height: 1.7;
   }
 
   .HomeTimelessStory__button {
-    gap: 13px;
+    gap: 12px;
 
-    min-height: 52px;
-    padding: 14px 24px;
+    min-height: 54px;
+    padding: 14px 28px;
 
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .HomeTimelessStory__button svg {
@@ -792,42 +792,32 @@
   }
 
   .HomeTimelessStory__leaf {
-    width: 65px;
+    width: 58px;
   }
 
-  .HomeTimelessStory__leaf--left-top {
-    top: 0;
-    left: -10px;
+  .HomeTimelessStory__photo--left .HomeTimelessStory__leaf--top {
+    top: -26px;
+    right: -20px;
   }
 
-  .HomeTimelessStory__leaf--right-top {
-    top: 0;
-    right: -10px;
+  .HomeTimelessStory__photo--right .HomeTimelessStory__leaf--top {
+    top: -26px;
+    left: -20px;
   }
 
-  .HomeTimelessStory__leaf--left-bottom {
-    bottom: 1%;
-    left: -12px;
+  .HomeTimelessStory__photo--left .HomeTimelessStory__leaf--bottom {
+    bottom: -22px;
+    right: -20px;
   }
 
-  .HomeTimelessStory__leaf--right-bottom {
-    right: -12px;
-    bottom: 1%;
+  .HomeTimelessStory__photo--right .HomeTimelessStory__leaf--bottom {
+    bottom: -22px;
+    left: -20px;
   }
 
-  .HomeTimelessStory__gold-particle--one {
-    top: 8%;
-    left: 15%;
-  }
-
-  .HomeTimelessStory__gold-particle--two {
-    right: 15%;
-    bottom: 12%;
-  }
-
-  .HomeTimelessStory__gold-particle--three {
-    top: 32%;
-    right: 12%;
+  .HomeTimelessStory__wave {
+    bottom: -170px;
+    height: 200px;
   }
 }
 
@@ -837,17 +827,17 @@
 
 @media (max-width: 360px) {
   .HomeTimelessStory {
-    padding: 45px 17px 40px;
-    gap: 26px;
+    padding: 46px 22px 70px;
+    gap: 40px;
   }
 
   .HomeTimelessStory__title {
-    font-size: 32px;
+    font-size: 31px;
   }
 
   .HomeTimelessStory__eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.17em;
+    font-size: 11px;
+    letter-spacing: 0.14em;
   }
 
   .HomeTimelessStory__description {
@@ -856,12 +846,12 @@
 
   .HomeTimelessStory__button {
     gap: 10px;
-    padding: 13px 19px;
-    font-size: 13px;
+    padding: 12px 22px;
+    font-size: 14px;
   }
 
   .HomeTimelessStory__leaf {
-    width: 48px;
+    width: 46px;
   }
 }
 
@@ -880,8 +870,6 @@
   }
 
   .HomeTimelessStory__photo-frame,
-  .HomeTimelessStory__photo-frame::before,
-  .HomeTimelessStory__image,
   .HomeTimelessStory__button,
   .HomeTimelessStory__button svg {
     transition: none !important;

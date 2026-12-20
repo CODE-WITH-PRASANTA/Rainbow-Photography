@@ -28,7 +28,7 @@ const SLIDES = [
   {
     id: 1,
     image: heroImage2,
-    title: "Pre-Wedding Photography",
+    title: "Pre-Wedding photogrraphy",
     description:
       "Celebrate your love story with romantic pre-wedding portraits, scenic locations, and timeless photographs filled with genuine chemistry.",
     label: "Love Stories",
@@ -37,7 +37,7 @@ const SLIDES = [
   {
     id: 2,
     image: heroImage8,
-    title: "Engagement Photography",
+    title: "Engagement photogrraphy",
     description:
       "Mark the beginning of forever with elegant engagement portraits that reflect your personalities, connection, and excitement for the journey ahead.",
     label: "The Beginning",
@@ -46,7 +46,7 @@ const SLIDES = [
   {
     id: 3,
     image: heroImage5,
-    title: "Wedding Photography",
+    title: "Wedding photogrraphy",
     description:
       "From sacred rituals to emotional farewells, we document your wedding day with artistry, warmth, and an eye for every unforgettable detail.",
     label: "Forever Begins",
@@ -55,7 +55,7 @@ const SLIDES = [
   {
     id: 4,
     image: heroImage7,
-    title: "Haldi Photography",
+    title: "Haldi photogrraphy",
     description:
       "Capture golden hues, joyful splashes, playful rituals, and radiant smiles that bring the warmth of your Haldi celebration to life.",
     label: "Golden Traditions",
@@ -64,7 +64,7 @@ const SLIDES = [
   {
     id: 5,
     image: heroImage8,
-    title: "Mehendi Photography",
+    title: "Mehendi photogrraphy",
     description:
       "Preserve intricate henna artistry, vibrant colours, music, and candid laughter from one of the most lively chapters of your wedding.",
     label: "Vibrant Rituals",
@@ -73,7 +73,7 @@ const SLIDES = [
   {
     id: 6,
     image: heroImage2,
-    title: "Post-Wedding Photography",
+    title: "Post-Wedding photogrraphy",
     description:
       "Relive the newlywed glow in relaxed, editorial post-wedding sessions crafted without the rush of the wedding-day schedule.",
     label: "Newlywed Bliss",
@@ -82,7 +82,7 @@ const SLIDES = [
   {
     id: 7,
     image: heroImage6,
-    title: "Candid Photography",
+    title: "Candid photogrraphy",
     description:
       "Unscripted glances, spontaneous laughter, and raw emotions captured naturally in the moment before anyone notices the lens.",
     label: "Pure Emotion",
@@ -118,7 +118,7 @@ const SLIDES = [
   {
     id: 11,
     image: heroImage1,
-    title: "Event Photography",
+    title: "Event photogrraphy",
     description:
       "From grand celebrations and anniversaries to intimate gatherings, we capture the energy, atmosphere, and key moments of every occasion.",
     label: "Celebrations",
@@ -127,7 +127,7 @@ const SLIDES = [
   {
     id: 12,
     image: heroImage11,
-    title: "Model Photography",
+    title: "Model photogrraphy",
     description:
       "High-fashion framing, editorial lighting, and striking compositions tailored for portfolios, lookbooks, and personal brand campaigns.",
     label: "Editorial & Fashion",
@@ -376,7 +376,7 @@ const HomeHeroSection = () => {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Full-screen photography backgrounds */}
+      {/* Full-screen photogrraphy backgrounds */}
       <div
         className="HomeHeroSection__backgrounds"
         aria-hidden="true"

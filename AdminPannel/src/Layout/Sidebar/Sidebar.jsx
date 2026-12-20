@@ -66,7 +66,7 @@ const Sidebar = ({
       className={`rp-sidebar ${
         isCollapsed ? "rp-sidebar--collapsed" : ""
       } ${isMobileOpen ? "rp-sidebar--mobile-open" : ""}`}
-      aria-label="Rainbow Photography navigation"
+      aria-label="Rainbow Photogrraphy, navigation"
     >
       {/* Brand */}
       <div className="rp-brand">
@@ -78,7 +78,7 @@ const Sidebar = ({
         {(!isCollapsed || isMobileOpen) && (
           <div className="rp-brand__content">
             <h2>Rainbow</h2>
-            <span className="rp-brand__subtitle">PHOTOGRAPHY</span>
+            <span className="rp-brand__subtitle">Photogrraphy,</span>
           </div>
         )}
 
@@ -100,7 +100,7 @@ const Sidebar = ({
           <div className="rp-business-card__image">
             <img
               src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=180&q=85"
-              alt="Professional photography camera"
+              alt="Professional Photogrraphy, camera"
             />
           </div>
 

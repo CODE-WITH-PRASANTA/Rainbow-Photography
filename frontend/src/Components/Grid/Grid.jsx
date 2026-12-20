@@ -63,7 +63,7 @@ const Grid = () => {
 
           <div className="content-box">
             <h2>
-              Photography is the important part of wedding.
+              Photogrraphy, is the important part of wedding.
             </h2>
             <p>
               I’m filled with joy and excitement to be marrying the love of my life.
