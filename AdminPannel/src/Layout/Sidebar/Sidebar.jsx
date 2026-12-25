@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import {
   FiGrid,
   FiImage,
+  FiBookOpen,
   FiUsers,
   FiClipboard,
   FiX,
@@ -25,6 +26,12 @@ const menuItems = [
     path: "/gallary",
     icon: FiImage,
     description: "Photo collection",
+  },
+  {
+    text: "Blog",
+    path: "/blog",
+    icon: FiBookOpen,
+    description: "Stories & articles",
   },
   {
     text: "Team Member",

@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BirthdayPackage.css';
 
-/* Background image: src/assets/packagebg.webp
-   Adjust the path if your component lives in a different folder. */
-import packageBg from '../../assets/packagebg.webp';
+const PACKAGE_BG =
+  'https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/packagebg.webp';
 
 const BRAND = 'rainbow photogrraphy';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
@@ -128,7 +127,7 @@ const BirthdayPackage = () => {
   return (
     <section
       className="BirthdayPackage"
-      style={{ '--package-bg': `url(${packageBg})` }}
+      style={{ '--package-bg': `url(${PACKAGE_BG})` }}
       aria-labelledby="BirthdayPackage-title"
     >
       <div className="BirthdayPackage__background" aria-hidden="true" />

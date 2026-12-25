@@ -1,16 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./BirthdaySpecialMain.css";
 
-import birthday1 from "../../assets/wedding-1.webp";
-import birthday2 from "../../assets/wedding-2.webp";
-import birthday3 from "../../assets/wedding-3.webp";
-import birthday4 from "../../assets/wedding-4.webp";
-import birthday5 from "../../assets/wedding-5.webp";
-import birthday6 from "../../assets/wedding-6.webp";
-import birthday7 from "../../assets/wedding-7.webp";
-import birthday8 from "../../assets/wedding-8.webp";
-import birthday9 from "../../assets/wedding-9.webp";
-import birthday10 from "../../assets/wedding-10.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -19,16 +10,16 @@ const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [
-  { id: "slide-1", src: birthday1 },
-  { id: "slide-2", src: birthday2 },
-  { id: "slide-3", src: birthday3 },
-  { id: "slide-4", src: birthday4 },
-  { id: "slide-5", src: birthday5 },
-  { id: "slide-6", src: birthday6 },
-  { id: "slide-7", src: birthday7 },
-  { id: "slide-8", src: birthday8 },
-  { id: "slide-9", src: birthday9 },
-  { id: "slide-10", src: birthday10 },
+  { id: "slide-1", src: `${R2_BASE}/wedding-1.webp` },
+  { id: "slide-2", src: `${R2_BASE}/wedding-2.webp` },
+  { id: "slide-3", src: `${R2_BASE}/wedding-3.webp` },
+  { id: "slide-4", src: `${R2_BASE}/wedding-4.webp` },
+  { id: "slide-5", src: `${R2_BASE}/wedding-5.webp` },
+  { id: "slide-6", src: `${R2_BASE}/wedding-6.webp` },
+  { id: "slide-7", src: `${R2_BASE}/wedding-7.webp` },
+  { id: "slide-8", src: `${R2_BASE}/wedding-8.webp` },
+  { id: "slide-9", src: `${R2_BASE}/wedding-9.webp` },
+  { id: "slide-10", src: `${R2_BASE}/wedding-10.webp` },
 ];
 
 const highlights = [

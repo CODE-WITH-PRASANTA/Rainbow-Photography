@@ -8,10 +8,12 @@ import React, {
 import "./HomeNews.css";
 import API from "../../api/axios";
 
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
 /* Images */
-import bgFlower from "../../assets/LeftFlower-2.webp";
-import headingFlower from "../../assets/TwinFlower-1.webp";
-import cardFlower from "../../assets/Flower-33.webp";
+const BG_FLOWER = `${R2_BASE}/LeftFlower-2.webp`;
+const HEADING_FLOWER = `${R2_BASE}/TwinFlower-1.webp`;
+const CARD_FLOWER = `${R2_BASE}/Flower-33.webp`;
 
 /* Constants */
 const MAX_REVIEW = 500;
@@ -500,13 +502,13 @@ const HomeNews = () => {
       {/* Background flowers */}
 
       <img
-        src={bgFlower}
+        src={BG_FLOWER}
         className="HomeNews__bg HomeNews__bg--bottom"
         alt=""
       />
 
       <img
-        src={bgFlower}
+        src={BG_FLOWER}
         className="HomeNews__bg HomeNews__bg--top"
         alt=""
       />
@@ -523,7 +525,7 @@ const HomeNews = () => {
         </h2>
 
         <img
-          src={headingFlower}
+          src={HEADING_FLOWER}
           className="HomeNews__headingFlower"
           alt=""
         />
@@ -802,7 +804,7 @@ const HomeNews = () => {
                   >
 
                     <img
-                      src={cardFlower}
+                      src={CARD_FLOWER}
                       className="HomeNews__cardFlower"
                       alt=""
                     />

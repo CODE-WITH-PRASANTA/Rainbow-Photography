@@ -1,16 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./AdvertiseShootMain.css";
 
-import recep1 from "../../assets/recep-1.webp";
-import recep2 from "../../assets/recep-2.webp";
-import recep3 from "../../assets/recep-3.webp";
-import recep4 from "../../assets/recep-4.webp";
-import recep5 from "../../assets/recep-5.webp";
-import recep6 from "../../assets/recep-6.webp";
-import recep7 from "../../assets/recep-7.webp";
-import recep8 from "../../assets/recep-8.webp";
-import recep9 from "../../assets/recep-9.webp";
-import recep10 from "../../assets/recep-10.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -19,16 +10,16 @@ const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [
-  { id: "recep-slide-1", src: recep1 },
-  { id: "recep-slide-2", src: recep2 },
-  { id: "recep-slide-3", src: recep3 },
-  { id: "recep-slide-4", src: recep4 },
-  { id: "recep-slide-5", src: recep5 },
-  { id: "recep-slide-6", src: recep6 },
-  { id: "recep-slide-7", src: recep7 },
-  { id: "recep-slide-8", src: recep8 },
-  { id: "recep-slide-9", src: recep9 },
-  { id: "recep-slide-10", src: recep10 },
+  { id: "recep-slide-1", src: `${R2_BASE}/recep-1.webp` },
+  { id: "recep-slide-2", src: `${R2_BASE}/recep-2.webp` },
+  { id: "recep-slide-3", src: `${R2_BASE}/recep-3.webp` },
+  { id: "recep-slide-4", src: `${R2_BASE}/recep-4.webp` },
+  { id: "recep-slide-5", src: `${R2_BASE}/recep-5.webp` },
+  { id: "recep-slide-6", src: `${R2_BASE}/recep-6.webp` },
+  { id: "recep-slide-7", src: `${R2_BASE}/recep-7.webp` },
+  { id: "recep-slide-8", src: `${R2_BASE}/recep-8.webp` },
+  { id: "recep-slide-9", src: `${R2_BASE}/recep-9.webp` },
+  { id: "recep-slide-10", src: `${R2_BASE}/recep-10.webp` },
 ];
 
 const highlights = [

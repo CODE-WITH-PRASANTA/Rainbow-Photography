@@ -25,7 +25,9 @@ import {
 
 import "./EnquireForm.css";
 import API from "../../api/axios";
-import enquireImage from "../../assets/images.webp";
+
+const ENQUIRE_IMAGE =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/images.webp";
 
 const BRAND_NAME = "Rainbow Photogrraphy";
 const CALL_NUMBER = "+917375971966";
@@ -414,7 +416,7 @@ const EnquireForm = ({
             <div
               className="enquire-form-promo"
               style={{
-                backgroundImage: `url(${enquireImage})`,
+                backgroundImage: `url(${ENQUIRE_IMAGE})`,
               }}
             >
               <div className="enquire-form-promo-overlay" />

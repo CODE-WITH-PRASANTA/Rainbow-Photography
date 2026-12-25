@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import "./Faq.css";
 
-import heroBg from "../../assets/Bg-1.webp";
-import flowerLeftBig from "../../assets/MainF-2.webp";
-import flowerRightFade from "../../assets/MainF-1.webp";
-import twinFlower from "../../assets/TwinFlower-1.webp";
-import yellowFlower from "../../assets/yellow-1.webp";
-import dividerImg from "../../assets/Devider.webp";
-
 import { FiPlus, FiMinus } from "react-icons/fi";
+
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
+const HERO_BG = `${R2_BASE}/Bg-1.webp`;
+const FLOWER_LEFT_BIG = `${R2_BASE}/MainF-2.webp`;
+const FLOWER_RIGHT_FADE = `${R2_BASE}/MainF-1.webp`;
+const TWIN_FLOWER = `${R2_BASE}/TwinFlower-1.webp`;
+const YELLOW_FLOWER = `${R2_BASE}/yellow-1.webp`;
+const DIVIDER_IMG = `${R2_BASE}/Devider.webp`;
 
 const faqData = [
   {
@@ -65,33 +67,33 @@ const Faq = () => {
       <section className="faqHero">
         <div
           className="faqHero__bg"
-          style={{ backgroundImage: `url(${heroBg})` }}
+          style={{ backgroundImage: `url(${HERO_BG})` }}
           aria-hidden="true"
         />
 
         <img
-          src={flowerLeftBig}
+          src={FLOWER_LEFT_BIG}
           className="faqHero__flower faqHero__flower--left"
           alt=""
           aria-hidden="true"
         />
 
         <img
-          src={flowerRightFade}
+          src={FLOWER_RIGHT_FADE}
           className="faqHero__flower faqHero__flower--right"
           alt=""
           aria-hidden="true"
         />
 
         <img
-          src={yellowFlower}
+          src={YELLOW_FLOWER}
           className="faqHero__flower faqHero__flower--yellowLeft"
           alt=""
           aria-hidden="true"
         />
 
         <img
-          src={yellowFlower}
+          src={YELLOW_FLOWER}
           className="faqHero__flower faqHero__flower--yellowRight"
           alt=""
           aria-hidden="true"
@@ -103,7 +105,7 @@ const Faq = () => {
           </span>
 
           <img
-            src={dividerImg}
+            src={DIVIDER_IMG}
             className="faqHero__divider"
             alt=""
             aria-hidden="true"
@@ -117,7 +119,7 @@ const Faq = () => {
           </p>
 
           <img
-            src={twinFlower}
+            src={TWIN_FLOWER}
             className="faqHero__twinFlower"
             alt=""
             aria-hidden="true"
@@ -177,7 +179,7 @@ const Faq = () => {
         </div>
 
         <div className="faqQuestions__contact">
-          <img src={dividerImg} alt="" aria-hidden="true" />
+          <img src={DIVIDER_IMG} alt="" aria-hidden="true" />
           <h3>Still Have Questions?</h3>
           <p>
             Every love story is unique. We would love to hear about yours.

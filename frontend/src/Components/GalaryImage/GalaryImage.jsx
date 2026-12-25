@@ -7,7 +7,6 @@ import React, {
 import { createPortal } from "react-dom";
 import "./GalaryImage.css";
 
-import leaf from "../../assets/Leaf-1.webp";
 import API, { IMG_URL } from "../../api/axios";
 
 import {
@@ -17,6 +16,9 @@ import {
   FiChevronRight,
   FiRefreshCw,
 } from "react-icons/fi";
+
+const LEAF_IMG =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/Leaf-1.webp";
 
 const IMAGES_PER_PAGE = 6;
 const DEFAULT_IMAGE_BASE = IMG_URL || "";
@@ -266,14 +268,14 @@ const GalaryImage = () => {
     <section className="galaryimage--section">
       {/* Decorative leaves */}
       <img
-        src={leaf}
+        src={LEAF_IMG}
         alt=""
         aria-hidden="true"
         className="galaryimage--leaf galaryimage--leafLeft"
       />
 
       <img
-        src={leaf}
+        src={LEAF_IMG}
         alt=""
         aria-hidden="true"
         className="galaryimage--leaf galaryimage--leafRight"

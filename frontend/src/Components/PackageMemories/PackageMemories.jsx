@@ -1,8 +1,9 @@
 import React from "react";
 import "./PackageMemories.css";
 
-import couple1 from "../../assets/Copule1.webp";
-import couple2 from "../../assets/Copule2.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+const COUPLE_1 = `${R2_BASE}/Copule1.webp`;
+const COUPLE_2 = `${R2_BASE}/Copule2.webp`;
 
 const PackageMemories = () => {
   return (
@@ -44,7 +45,7 @@ const PackageMemories = () => {
         <div className="PackageMemories__photo-border">
           <div className="PackageMemories__photo-inner">
             <img
-              src={couple1}
+              src={COUPLE_1}
               alt="Wedding couple sharing a romantic moment"
               className="PackageMemories__image"
               loading="eager"
@@ -141,7 +142,7 @@ const PackageMemories = () => {
         <div className="PackageMemories__photo-border">
           <div className="PackageMemories__photo-inner">
             <img
-              src={couple2}
+              src={COUPLE_2}
               alt="Bride and groom celebrating their wedding"
               className="PackageMemories__image"
               loading="eager"

@@ -8,16 +8,17 @@ import React, {
 import { Link } from "react-router-dom";
 import "./HomeHeroSection.css";
 
-import heroImage1 from "../../assets/heroimage-1.webp";
-import heroImage2 from "../../assets/heroimage-2.webp";
-import heroImage3 from "../../assets/baby-5.jpeg";
-import heroImage4 from "../../assets/heroimage-4.webp";
-import heroImage5 from "../../assets/heroimage-5.webp";
-import heroImage6 from "../../assets/heroimage-6.webp";
-import heroImage7 from "../../assets/Haldi.jpeg";
-import heroImage8 from "../../assets/heroimage-8.webp";
-import heroImage11 from "../../assets/heroimage-11.webp";
-import heroImage12 from "../../assets/heroimage-12.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+const HERO_IMAGE_1 = `${R2_BASE}/heroimage-1.webp`;
+const HERO_IMAGE_2 = `${R2_BASE}/heroimage-2.webp`;
+const HERO_IMAGE_3 = `${R2_BASE}/baby-5.jpeg`;
+const HERO_IMAGE_4 = `${R2_BASE}/heroimage-4.webp`;
+const HERO_IMAGE_5 = `${R2_BASE}/heroimage-5.webp`;
+const HERO_IMAGE_6 = `${R2_BASE}/heroimage-6.webp`;
+const HERO_IMAGE_7 = `${R2_BASE}/haldi.jpeg`;
+const HERO_IMAGE_8 = `${R2_BASE}/heroimage-8.webp`;
+const HERO_IMAGE_11 = `${R2_BASE}/heroimage-11.webp`;
+const HERO_IMAGE_12 = `${R2_BASE}/heroimage-12.webp`;
 
 const AUTOPLAY_DELAY = 3000;
 const SLIDE_DURATION = 900;
@@ -27,7 +28,7 @@ const SWIPE_THRESHOLD = 40;
 const SLIDES = [
   {
     id: 1,
-    image: heroImage2,
+    image: HERO_IMAGE_2,
     title: "Pre-Wedding photogrraphy",
     description:
       "Celebrate your love story with romantic pre-wedding portraits, scenic locations, and timeless photographs filled with genuine chemistry.",
@@ -36,7 +37,7 @@ const SLIDES = [
   },
   {
     id: 2,
-    image: heroImage8,
+    image: HERO_IMAGE_8,
     title: "Engagement photogrraphy",
     description:
       "Mark the beginning of forever with elegant engagement portraits that reflect your personalities, connection, and excitement for the journey ahead.",
@@ -45,7 +46,7 @@ const SLIDES = [
   },
   {
     id: 3,
-    image: heroImage5,
+    image: HERO_IMAGE_5,
     title: "Wedding photogrraphy",
     description:
       "From sacred rituals to emotional farewells, we document your wedding day with artistry, warmth, and an eye for every unforgettable detail.",
@@ -54,7 +55,7 @@ const SLIDES = [
   },
   {
     id: 4,
-    image: heroImage7,
+    image: HERO_IMAGE_7,
     title: "Haldi photogrraphy",
     description:
       "Capture golden hues, joyful splashes, playful rituals, and radiant smiles that bring the warmth of your Haldi celebration to life.",
@@ -63,7 +64,7 @@ const SLIDES = [
   },
   {
     id: 5,
-    image: heroImage8,
+    image: HERO_IMAGE_8,
     title: "Mehendi photogrraphy",
     description:
       "Preserve intricate henna artistry, vibrant colours, music, and candid laughter from one of the most lively chapters of your wedding.",
@@ -72,7 +73,7 @@ const SLIDES = [
   },
   {
     id: 6,
-    image: heroImage2,
+    image: HERO_IMAGE_2,
     title: "Post-Wedding photogrraphy",
     description:
       "Relive the newlywed glow in relaxed, editorial post-wedding sessions crafted without the rush of the wedding-day schedule.",
@@ -81,7 +82,7 @@ const SLIDES = [
   },
   {
     id: 7,
-    image: heroImage6,
+    image: HERO_IMAGE_6,
     title: "Candid photogrraphy",
     description:
       "Unscripted glances, spontaneous laughter, and raw emotions captured naturally in the moment before anyone notices the lens.",
@@ -90,7 +91,7 @@ const SLIDES = [
   },
   {
     id: 8,
-    image: heroImage12,
+    image: HERO_IMAGE_12,
     title: "Portrait Shoot",
     description:
       "Discover the beauty of authentic expression through thoughtfully lit portraits that highlight your confidence, style, and individuality.",
@@ -99,7 +100,7 @@ const SLIDES = [
   },
   {
     id: 9,
-    image: heroImage3,
+    image: HERO_IMAGE_3,
     title: "Baby Photoshoot",
     description:
       "Every tiny smile, curious expression, and precious milestone deserves to be remembered as a gentle, heartwarming keepsake.",
@@ -108,7 +109,7 @@ const SLIDES = [
   },
   {
     id: 10,
-    image: heroImage4,
+    image: HERO_IMAGE_4,
     title: "Maternity Photoshoot",
     description:
       "Celebrate the graceful journey of motherhood with serene maternity portraits that preserve the love and anticipation of new life.",
@@ -117,7 +118,7 @@ const SLIDES = [
   },
   {
     id: 11,
-    image: heroImage1,
+    image: HERO_IMAGE_1,
     title: "Event photogrraphy",
     description:
       "From grand celebrations and anniversaries to intimate gatherings, we capture the energy, atmosphere, and key moments of every occasion.",
@@ -126,7 +127,7 @@ const SLIDES = [
   },
   {
     id: 12,
-    image: heroImage11,
+    image: HERO_IMAGE_11,
     title: "Model photogrraphy",
     description:
       "High-fashion framing, editorial lighting, and striking compositions tailored for portfolios, lookbooks, and personal brand campaigns.",

@@ -2,9 +2,11 @@ import React, { useEffect, useState } from "react";
 
 import "./GetInTouch.css";
 
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
 /* Images */
-import bgFlower from "../../assets/LeftFlower-2.webp";
-import headingFlower from "../../assets/TwinFlower-1.webp";
+const BG_FLOWER = `${R2_BASE}/LeftFlower-2.webp`;
+const HEADING_FLOWER = `${R2_BASE}/TwinFlower-1.webp`;
 
 /* ================= CONSTANTS ================= */
 
@@ -192,12 +194,12 @@ const GetInTouch = () => {
     <section className="GetInTouch" id="contact">
       {/* Background flowers */}
       <img
-        src={bgFlower}
+        src={BG_FLOWER}
         className="GetInTouch__bg GetInTouch__bg--left"
         alt=""
       />
       <img
-        src={bgFlower}
+        src={BG_FLOWER}
         className="GetInTouch__bg GetInTouch__bg--right"
         alt=""
       />
@@ -211,7 +213,7 @@ const GetInTouch = () => {
         <aside className="GetInTouch__info">
           <h2 className="GetInTouch__title">Contact Information</h2>
           <img
-            src={headingFlower}
+            src={HEADING_FLOWER}
             className="GetInTouch__flower"
             alt=""
           />

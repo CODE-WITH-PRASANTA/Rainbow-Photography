@@ -2,11 +2,6 @@ import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
-import logo from "../../assets/LOGO2-removebg-preview.webp";
-import bubbles from "../../assets/icon-bubbles.webp";
-import leafLeft from "../../assets/icon-leaves-12.webp";
-import leafRight from "../../assets/icon-leaves-13.webp";
-
 import {
   FiMail,
   FiPhone,
@@ -18,6 +13,13 @@ import {
   FiCamera,
 } from "react-icons/fi";
 import { FaFacebookF, FaGoogle, FaInstagram, FaXTwitter } from "react-icons/fa6";
+
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
+const LOGO_IMG = `${R2_BASE}/LOGO2-removebg-preview.webp`;
+const BUBBLES_IMG = `${R2_BASE}/icon-bubbles.webp`;
+const LEAF_LEFT = `${R2_BASE}/icon-leaves-12.webp`;
+const LEAF_RIGHT = `${R2_BASE}/icon-leaves-13.webp`;
 
 /* ---------- EDIT YOUR DETAILS HERE ---------- */
 const EMAIL = "Rainbowphotography555@gmail.com";
@@ -92,9 +94,9 @@ const Footer = () => {
   return (
     <footer className="premium-footer">
       {/* Decorative background */}
-      <img src={bubbles} alt="" aria-hidden="true" className="footer-bubbles" />
-      <img src={leafLeft} alt="" aria-hidden="true" className="footer-leaf-left" />
-      <img src={leafRight} alt="" aria-hidden="true" className="footer-leaf-right" />
+      <img src={BUBBLES_IMG} alt="" aria-hidden="true" className="footer-bubbles" />
+      <img src={LEAF_LEFT} alt="" aria-hidden="true" className="footer-leaf-left" />
+      <img src={LEAF_RIGHT} alt="" aria-hidden="true" className="footer-leaf-right" />
       <div className="footer-overlay" />
 
       {/* GOLD ORNAMENT — aperture badge on a glowing line */}
@@ -111,7 +113,7 @@ const Footer = () => {
         {/* BRAND */}
         <div className="footer-col footer-brand">
           <Link to="/" onClick={scrollTop} aria-label="Rainbow Photogrraphy home">
-            <img src={logo} alt="Rainbow Photogrraphy" className="footer-logo" />
+            <img src={LOGO_IMG} alt="Rainbow Photogrraphy" className="footer-logo" />
           </Link>
           <p>
             Capturing weddings, portraits and life's finest moments with a

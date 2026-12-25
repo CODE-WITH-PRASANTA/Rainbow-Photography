@@ -1,7 +1,9 @@
 import React from "react";
 import "./PricingBreadcrum.css";
-import pricingBg from "../../assets/recep-2.webp";
 
+const BLOG_BG =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/recep-2.webp";
+  
 const PricingBreadcrum = () => {
   return (
     <section

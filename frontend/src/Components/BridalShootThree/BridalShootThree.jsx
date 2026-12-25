@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BridalShootThree.css';
 
-/* Background image: src/assets/packagebg.webp
-   Adjust the path if your component lives in a different folder. */
-import packageBg from '../../assets/packagebg.webp';
+const PACKAGE_BG =
+  'https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/packagebg.webp';
 
 const BRAND = 'Rainbow Photogrraphy,';
 const WHATSAPP_NUMBER = '91XXXXXXXXXX'; // <-- put your WhatsApp number here (country code + number, no + or spaces)
@@ -166,7 +165,7 @@ const BridalShootThree = () => {
   return (
     <section
       className="BridalShootThree"
-      style={{ '--package-bg': `url(${packageBg})` }}
+      style={{ '--package-bg': `url(${PACKAGE_BG})` }}
       aria-labelledby="BridalShootThree-title"
     >
       <div className="BridalShootThree__background" aria-hidden="true" />

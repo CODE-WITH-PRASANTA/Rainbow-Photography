@@ -14,7 +14,9 @@ import {
 import { FaUser } from "react-icons/fa";
 
 import "./Login.css";
-import cultureImage from "../../assets/login.webp";
+
+const CULTURE_IMAGE =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/login.webp";
 
 const AUTH_KEY = "isAdminAuthenticated";
 
@@ -147,7 +149,7 @@ const Login = () => {
         <div
           className="Login-brand-section"
           style={{
-            backgroundImage: `linear-gradient(180deg, rgba(34, 22, 14, 0.7) 0%, rgba(42, 27, 17, 0.88) 100%), url(${cultureImage})`,
+            backgroundImage: `linear-gradient(180deg, rgba(34, 22, 14, 0.7) 0%, rgba(42, 27, 17, 0.88) 100%), url(${CULTURE_IMAGE})`,
           }}
         >
           <div className="Login-brand-header">

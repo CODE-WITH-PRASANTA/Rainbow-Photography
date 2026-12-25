@@ -1,16 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./BridalShootOne.css";
 
-import bridal1 from "../../assets/bridal-1.webp";
-import bridal2 from "../../assets/bridal-2.webp";
-import bridal3 from "../../assets/bridal-3.webp";
-import bridal4 from "../../assets/bridal-4.webp";
-import bridal5 from "../../assets/bridal-5.webp";
-import bridal6 from "../../assets/bridal-6.webp";
-import bridal7 from "../../assets/bridal-7.webp";
-import bridal8 from "../../assets/bridal-8.webp";
-import bridal9 from "../../assets/bridal-9.webp";
-import bridal10 from "../../assets/bridal-10.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
 
 const SLIDE_INTERVAL = 4000; // background image changes every 4 seconds
 const SUCCESS_DURATION = 7000; // thank-you panel stays 7 seconds, then the form returns
@@ -19,16 +10,16 @@ const GALLERY_LINK = "#gallery"; // change to your bridal gallery page or sectio
 const PACKAGES_LINK = "#pricing"; // change to your bridal packages section
 
 const slides = [
-  bridal1,
-  bridal2,
-  bridal3,
-  bridal4,
-  bridal5,
-  bridal6,
-  bridal7,
-  bridal8,
-  bridal9,
-  bridal10,
+  `${R2_BASE}/bridal-1.webp`,
+  `${R2_BASE}/bridal-2.webp`,
+  `${R2_BASE}/bridal-3.webp`,
+  `${R2_BASE}/bridal-4.webp`,
+  `${R2_BASE}/bridal-5.webp`,
+  `${R2_BASE}/bridal-6.webp`,
+  `${R2_BASE}/bridal-7.webp`,
+  `${R2_BASE}/bridal-8.webp`,
+  `${R2_BASE}/bridal-9.webp`,
+  `${R2_BASE}/bridal-10.webp`,
 ];
 
 const highlights = [

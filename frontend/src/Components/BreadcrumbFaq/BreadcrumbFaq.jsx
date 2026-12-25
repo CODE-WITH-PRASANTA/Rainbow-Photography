@@ -1,7 +1,9 @@
 import React from 'react';
 import './BreadcrumbFaq.css';
-import heroBg from '../../assets/recep-2.webp'; // Adjust the path/filename if needed
 
+const BLOG_BG =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/recep-2.webp";
+  
 const BreadcrumbFaq = () => {
   return (
     <section

@@ -1,16 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./BabyShootMain.css";
 
-import haldi1 from "../../assets/haladi-1.webp";
-import haldi2 from "../../assets/haladi-2.webp";
-import haldi3 from "../../assets/haladi-3.webp";
-import haldi4 from "../../assets/haladi-4.webp";
-import haldi5 from "../../assets/haladi-5.webp";
-import haldi6 from "../../assets/haladi-6.webp";
-import haldi7 from "../../assets/haladi-7.webp";
-import haldi8 from "../../assets/haladi-8.webp";
-import haldi9 from "../../assets/haladi-9.webp";
-import haldi10 from "../../assets/haladi-10.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -19,16 +10,16 @@ const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [
-  { id: "haldi-slide-1", src: haldi1 },
-  { id: "haldi-slide-2", src: haldi2 },
-  { id: "haldi-slide-3", src: haldi3 },
-  { id: "haldi-slide-4", src: haldi4 },
-  { id: "haldi-slide-5", src: haldi5 },
-  { id: "haldi-slide-6", src: haldi6 },
-  { id: "haldi-slide-7", src: haldi7 },
-  { id: "haldi-slide-8", src: haldi8 },
-  { id: "haldi-slide-9", src: haldi9 },
-  { id: "haldi-slide-10", src: haldi10 },
+  { id: "haldi-slide-1", src: `${R2_BASE}/haladi-1.webp` },
+  { id: "haldi-slide-2", src: `${R2_BASE}/haladi-2.webp` },
+  { id: "haldi-slide-3", src: `${R2_BASE}/haladi-3.webp` },
+  { id: "haldi-slide-4", src: `${R2_BASE}/haladi-4.webp` },
+  { id: "haldi-slide-5", src: `${R2_BASE}/haladi-5.webp` },
+  { id: "haldi-slide-6", src: `${R2_BASE}/haladi-6.webp` },
+  { id: "haldi-slide-7", src: `${R2_BASE}/haladi-7.webp` },
+  { id: "haldi-slide-8", src: `${R2_BASE}/haladi-8.webp` },
+  { id: "haldi-slide-9", src: `${R2_BASE}/haladi-9.webp` },
+  { id: "haldi-slide-10", src: `${R2_BASE}/haladi-10.webp` },
 ];
 
 const highlights = [

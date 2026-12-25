@@ -8,15 +8,17 @@ import {
   FiVideo
 } from "react-icons/fi";
 
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
 /* decorative */
-import leafLeft from "../../assets/Leave-1.webp";       // left floating leaf
-import leafRight from "../../assets/Leave-2.webp";      // right bottom floating leaf
-import leafTopRight from "../../assets/IconLeaf-1.webp"; // top right header leaf
-import cardLeaf from "../../assets/cardLeaf-1.webp";
+const LEAF_LEFT = `${R2_BASE}/Leave-1.webp`;         // left floating leaf
+const LEAF_RIGHT = `${R2_BASE}/Leave-2.webp`;        // right bottom floating leaf
+const LEAF_TOP_RIGHT = `${R2_BASE}/IconLeaf-1.webp`; // top right header leaf
+const CARD_LEAF = `${R2_BASE}/cardLeaf-1.webp`;
 
 /* reference images */
-import sideImgTop from "../../assets/Event-3.webp";     
-import sideImgBottom from "../../assets/Event-4.webp";
+const SIDE_IMG_TOP = `${R2_BASE}/Event-3.webp`;
+const SIDE_IMG_BOTTOM = `${R2_BASE}/Event-4.webp`;
 
 const services = [
   {
@@ -47,7 +49,7 @@ const HomeServiceSection = () => {
 
       {/* LEFT FLOATING LEAF */}
       <img
-        src={leafLeft}
+        src={LEAF_LEFT}
         alt=""
         aria-hidden="true"
         className="wServices__leaf wServices__leaf--left"
@@ -55,7 +57,7 @@ const HomeServiceSection = () => {
 
       {/* RIGHT BOTTOM FLOATING LEAF */}
       <img
-        src={leafRight}
+        src={LEAF_RIGHT}
         alt=""
         aria-hidden="true"
         className="wServices__leaf wServices__leaf--right"
@@ -74,7 +76,7 @@ const HomeServiceSection = () => {
 
       {/* TOP RIGHT HEADER FLOATING LEAF */}
       <img
-        src={leafTopRight}
+        src={LEAF_TOP_RIGHT}
         alt=""
         aria-hidden="true"
         className="wServices__leaf wServices__leaf--topRight"
@@ -86,7 +88,7 @@ const HomeServiceSection = () => {
         {/* LEFT TOP IMAGE */}
         <div className="wServices__img wServices__img--top">
           <img 
-            src={sideImgTop} 
+            src={SIDE_IMG_TOP} 
             alt="Bride getting ready - Rainbow Photogrraphy" 
             loading="lazy" 
           />
@@ -96,7 +98,7 @@ const HomeServiceSection = () => {
         {services.map((service, index) => (
           <article key={index} className="wServices__card">
             <img 
-              src={cardLeaf} 
+              src={CARD_LEAF} 
               alt="" 
               aria-hidden="true" 
               className="wServices__cardLeaf" 
@@ -114,7 +116,7 @@ const HomeServiceSection = () => {
         {/* RIGHT BOTTOM IMAGE */}
         <div className="wServices__img wServices__img--bottom">
           <img 
-            src={sideImgBottom} 
+            src={SIDE_IMG_BOTTOM} 
             alt="Wedding couple celebration moment" 
             loading="lazy" 
           />

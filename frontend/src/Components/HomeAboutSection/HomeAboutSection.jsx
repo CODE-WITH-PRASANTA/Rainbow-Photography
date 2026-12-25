@@ -1,12 +1,13 @@
-
 import React from "react";
 import "./HomeAboutSection.css";
 
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
 /* Images */
-import mainImg from "../../assets/event-2.webp";
-import peopleImg from "../../assets/event-1.webp";
-import leaf1 from "../../assets/Leave-1.webp";
-import leaf2 from "../../assets/Leave-2.webp";
+const MAIN_IMG = `${R2_BASE}/Event-2.webp`;
+const PEOPLE_IMG = `${R2_BASE}/Event-1.webp`;
+const LEAF_1 = `${R2_BASE}/Leave-1.webp`;
+const LEAF_2 = `${R2_BASE}/Leave-2.webp`;
 
 const HomeAboutSection = () => {
   const handleBooking = () => {
@@ -111,7 +112,7 @@ const HomeAboutSection = () => {
 
           {/* Decorative leaves */}
           <img
-            src={leaf1}
+            src={LEAF_1}
             className="aboutWedding__leaf aboutWedding__leaf--top"
             alt=""
             loading="lazy"
@@ -121,7 +122,7 @@ const HomeAboutSection = () => {
           <div className="aboutWedding__imgWrap aboutWedding__imgWrap--main">
 
             <img
-              src={mainImg}
+              src={MAIN_IMG}
               alt="Wedding Photogrraphy, by Rainbow Photogrraphy,"
               loading="lazy"
             />
@@ -136,7 +137,7 @@ const HomeAboutSection = () => {
           <div className="aboutWedding__imgWrap aboutWedding__imgWrap--people">
 
             <img
-              src={peopleImg}
+              src={PEOPLE_IMG}
               alt="Beautiful candid wedding Photogrraphy,"
               loading="lazy"
             />
@@ -162,7 +163,7 @@ const HomeAboutSection = () => {
 
           {/* Decorative leaves */}
           <img
-            src={leaf2}
+            src={LEAF_2}
             className="aboutWedding__leaf aboutWedding__leaf--side"
             alt=""
             loading="lazy"

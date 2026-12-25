@@ -1,13 +1,14 @@
-
 import React from 'react';
 import './AboutBreadcrumb.css';
-import breadcrumbImage from '../../assets/bridal-3.webp';
+
+const BREADCRUMB_IMAGE =
+  'https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/bridal-3.webp';
 
 const AboutBreadcrumb = () => {
   return (
     <section
       className="about-hero-section"
-      style={{ backgroundImage: `url(${breadcrumbImage})` }}
+      style={{ backgroundImage: `url(${BREADCRUMB_IMAGE})` }}
     >
       <div className="hero-overlay"></div>
 

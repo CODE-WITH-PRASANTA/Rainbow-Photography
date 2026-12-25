@@ -32,6 +32,9 @@ import BabyShoot from "./Pages/BabyShoot/BabyShoot";
 import AdvertiseShoot from "./Pages/AdvertiseShoot/AdvertiseShoot";
 import PreAndPostWeeding from "./Pages/PreAndPostWeeding/PreAndPostWeeding";
 import BridalShoot from "./Pages/BridalShoot/BridalShoot";
+import Blog from "./Pages/Blog/Blog";
+import BlogDetails from "./Pages/BlogDetails/BlogDetails";
+
 
 // ---------- Scroll To Top ----------
 const ScrollToTop = () => {
@@ -80,6 +83,8 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/showcase" element={<Galary />} />
         <Route path="/pricing" element={<Pricing />} />
+        <Route path="/blog" element={<Blog/>} />
+        <Route path="/blog-details" element={<BlogDetails/>} />
 
         <Route path="/faq" element={<MainFaq />} />
         <Route path="/contact" element={<Contact />} />

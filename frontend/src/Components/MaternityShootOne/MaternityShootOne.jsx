@@ -1,16 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./MaternityShootOne.css";
 
-import maternity1 from "../../assets/engagement-1.webp";
-import maternity2 from "../../assets/engagement-2.webp";
-import maternity3 from "../../assets/engagement-3.webp";
-import maternity4 from "../../assets/engagement-4.webp";
-import maternity5 from "../../assets/engagement-5.webp";
-import maternity6 from "../../assets/engagement-6.webp";
-import maternity7 from "../../assets/engagement-7.webp";
-import maternity8 from "../../assets/engagement-8.webp";
-import maternity9 from "../../assets/engagement-9.webp";
-import maternity10 from "../../assets/engagement-10.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
 
 const SLIDE_INTERVAL = 4000; // background image changes every 4 seconds
 const SUCCESS_DURATION = 7000; // thank-you panel stays 7 seconds, then the form returns
@@ -19,16 +10,16 @@ const GALLERY_LINK = "#gallery"; // change to your gallery page or section
 const PACKAGES_LINK = "#pricing"; // change to your pricing / packages section
 
 const slides = [
-  maternity1,
-  maternity2,
-  maternity3,
-  maternity4,
-  maternity5,
-  maternity6,
-  maternity7,
-  maternity8,
-  maternity9,
-  maternity10,
+  `${R2_BASE}/engagement-1.webp`,
+  `${R2_BASE}/engagement-2.webp`,
+  `${R2_BASE}/engagement-3.webp`,
+  `${R2_BASE}/engagement-4.webp`,
+  `${R2_BASE}/engagement-5.webp`,
+  `${R2_BASE}/engagement-6.webp`,
+  `${R2_BASE}/engagement-7.webp`,
+  `${R2_BASE}/engagement-8.webp`,
+  `${R2_BASE}/engagement-9.webp`,
+  `${R2_BASE}/engagement-10.webp`,
 ];
 
 const highlights = [

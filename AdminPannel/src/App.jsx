@@ -18,6 +18,7 @@ import Enquiry from "./Components/Enquiry/Enquiry";
 import Login from "./Components/Login/Login";
 import Myprofile from "./Components/Myprofile/Myprofile";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
+import Blog from "./Components/Blog/Blog";
 
 const App = () => {
   return (
@@ -32,6 +33,7 @@ const App = () => {
             <Route index element={<Navigate to="/gallary" replace />} />
 
             <Route path="gallary" element={<Gallary />} />
+            <Route path="blog" element={<Blog/>} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="testimonial" element={<Testimonial />} />
             <Route path="team-member" element={<TeamMember />} />

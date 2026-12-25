@@ -1,8 +1,8 @@
-
 import React from "react";
 import "./HomeHeading.css";
 
-import flower from "../../assets/Flower-33.webp";
+const FLOWER_IMG =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/Flower-33.webp";
 
 const words = ["WEDDING", "Photogrraphy,"];
 
@@ -23,7 +23,7 @@ const HomeHeading = () => {
               </h2>
 
               <img
-                src={flower}
+                src={FLOWER_IMG}
                 alt=""
                 aria-hidden="true"
                 className="HomeHeading__flower"
@@ -44,7 +44,7 @@ const HomeHeading = () => {
               </h2>
 
               <img
-                src={flower}
+                src={FLOWER_IMG}
                 alt=""
                 className="HomeHeading__flower"
               />

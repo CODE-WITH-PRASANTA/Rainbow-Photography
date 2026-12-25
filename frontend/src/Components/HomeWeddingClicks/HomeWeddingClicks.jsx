@@ -1,4 +1,3 @@
-
 import React, { useCallback, useEffect, useState } from "react";
 import "./HomeWeddingClicks.css";
 
@@ -6,7 +5,8 @@ import API, { IMG_URL } from "../../api/axios";
 
 import { FiChevronLeft, FiChevronRight, FiRefreshCw } from "react-icons/fi";
 
-import decorLeft from "../../assets/Flower-18.webp";
+const DECOR_LEFT =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/Flower-18.webp";
 
 const IMAGES_PER_PAGE = 6;
 
@@ -117,7 +117,7 @@ const HomeWedingClicks = () => {
 
       {/* Decorative floating image */}
       <img
-        src={decorLeft}
+        src={DECOR_LEFT}
         alt=""
         aria-hidden="true"
         className="HomeWedingClicks__decor"

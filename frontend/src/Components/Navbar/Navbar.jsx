@@ -1,8 +1,9 @@
-
 import React, { useEffect, useState, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../../assets/LOGO2-removebg-preview.webp";
+
+const LOGO_IMG =
+  "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/LOGO2-removebg-preview.webp";
 
 const serviceItems = [
   { name: "Bridal Photoshoot", path: "/service/bridal" },
@@ -16,6 +17,7 @@ const serviceItems = [
 const navItems = [
   { name: "Home", path: "/", end: true },
   { name: "About", path: "/about" },
+  { name: "Blog", path: "/blog" },
   { name: "Show Case", path: "/showcase" },
   { name: "Pricing", path: "/pricing" },
   {
@@ -102,7 +104,7 @@ const Navbar = () => {
             aria-label="Rainbow Photogrraphy, home"
             onClick={closeMobileMenu}
           >
-            <img src={logo} alt="Rainbow Photogrraphy," />
+            <img src={LOGO_IMG} alt="Rainbow Photogrraphy," />
           </NavLink>
 
           {/* DESKTOP NAVIGATION */}
@@ -243,7 +245,7 @@ const Navbar = () => {
             onClick={closeMobileMenu}
             className="rp-mobile-logo"
           >
-            <img src={logo} alt="Rainbow Photogrraphy," />
+            <img src={LOGO_IMG} alt="Rainbow Photogrraphy," />
           </NavLink>
 
           <button

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import './Loader.css'
-import logo from '../../assets/LOGO2.jpeg'
+
+const LOGO_IMG =
+  'https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets/LOGO2-removebg-preview.webp'
 
 const DURATION = 2450 // ms, total loader time
 
@@ -46,7 +48,7 @@ const Loader = ({ onComplete, duration = DURATION }) => {
           <span className="loader__ring" aria-hidden="true" />
 
           <div className="loader__disc">
-            <img src={logo} alt="rainbow photogrraphy" draggable="false" />
+            <img src={LOGO_IMG} alt="rainbow photogrraphy" draggable="false" />
             <span className="loader__shine" aria-hidden="true" />
           </div>
 

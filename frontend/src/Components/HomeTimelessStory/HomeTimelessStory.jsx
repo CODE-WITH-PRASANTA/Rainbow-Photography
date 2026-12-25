@@ -2,8 +2,9 @@ import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import "./HomeTimelessStory.css";
 
-import couple1 from "../../assets/bridal-1.webp";
-import couple2 from "../../assets/bridal-7.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+const COUPLE_1 = `${R2_BASE}/bridal-1.webp`;
+const COUPLE_2 = `${R2_BASE}/bridal-7.webp`;
 
 /* =========================================
    REUSABLE BRONZE LEAF DECORATION
@@ -100,7 +101,7 @@ const HomeTimelessStory = () => {
 
         <div className="HomeTimelessStory__photo-frame">
           <img
-            src={couple1}
+            src={COUPLE_1}
             alt="Bride and groom sharing a romantic wedding moment"
             className="HomeTimelessStory__image"
             width="600"
@@ -181,7 +182,7 @@ const HomeTimelessStory = () => {
 
         <div className="HomeTimelessStory__photo-frame">
           <img
-            src={couple2}
+            src={COUPLE_2}
             alt="Bride and groom in traditional wedding attire"
             className="HomeTimelessStory__image"
             width="600"

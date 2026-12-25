@@ -1,10 +1,11 @@
-
 import React, { useEffect } from "react";
 import "./WonderfullCopule.css";
 
-import event1 from "../../assets/Price-1.webp";
-import event2 from "../../assets/Price-2.webp";
-import floral from "../../assets/iconflowers-3.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
+const EVENT_1 = `${R2_BASE}/Price-1.webp`;
+const EVENT_2 = `${R2_BASE}/Price-2.webp`;
+const FLORAL = `${R2_BASE}/iconflowers-3.webp`;
 
 const WonderfullCopule = () => {
   const base = "wonderful-couple";
@@ -32,7 +33,7 @@ const WonderfullCopule = () => {
     <section className={base} aria-labelledby="featured-story-title">
 
       <img
-        src={floral}
+        src={FLORAL}
         alt=""
         aria-hidden="true"
         className={`${base}__floral`}
@@ -51,7 +52,7 @@ const WonderfullCopule = () => {
 
             <div className={`${base}__imgSmall`}>
               <img
-                src={event1}
+                src={EVENT_1}
                 alt="Romantic wedding couple photographed by Rainbow Photogrraphy,"
                 loading="lazy"
               />
@@ -139,7 +140,7 @@ const WonderfullCopule = () => {
 
             <div className={`${base}__imgLarge ${base}__animate`}>
               <img
-                src={event2}
+                src={EVENT_2}
                 alt="Cinematic outdoor wedding celebration captured by Rainbow Photogrraphy,"
                 loading="lazy"
               />

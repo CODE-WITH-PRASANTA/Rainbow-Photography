@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import "./HomeScoring.css";
 
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
+
 /* images */
-import divider from "../../assets/Devider-2.webp";
-import flower from "../../assets/Flower-33.webp";
+const DIVIDER_IMG = `${R2_BASE}/Devider-2.webp`;
+const FLOWER_IMG = `${R2_BASE}/Flower-33.webp`;
 
 const stats = [
   { number: 148, text: "Best wedding suppliers with quality products" },
@@ -45,7 +47,7 @@ const HomeScoring = () => {
           <div className="HomeScoring__item" key={i}>
 
             {/* flower background */}
-            <img src={flower} alt="" className="HomeScoring__flower" />
+            <img src={FLOWER_IMG} alt="" className="HomeScoring__flower" />
 
             <h3 className="HomeScoring__number">
               <Counter target={item.number} />
@@ -55,7 +57,7 @@ const HomeScoring = () => {
 
             {/* divider except last */}
             {i !== stats.length - 1 && (
-              <img src={divider} alt="" className="HomeScoring__divider" />
+              <img src={DIVIDER_IMG} alt="" className="HomeScoring__divider" />
             )}
 
           </div>

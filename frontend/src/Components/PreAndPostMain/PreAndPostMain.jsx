@@ -1,16 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./PreAndPostMain.css";
 
-import slide1 from "../../assets/pre-1.webp";
-import slide2 from "../../assets/pre-2.webp";
-import slide3 from "../../assets/pre-3.webp";
-import slide4 from "../../assets/pre-4.webp";
-import slide5 from "../../assets/pre-5.webp";
-import slide6 from "../../assets/pre-6.webp";
-import slide7 from "../../assets/pre-7.webp";
-import slide8 from "../../assets/pre-8.webp";
-import slide9 from "../../assets/pre-10.webp";
-import slide10 from "../../assets/pre-12.webp";
+const R2_BASE = "https://pub-8382ff802c54498292e372e9637656c3.r2.dev/assets";
 
 const SLIDE_INTERVAL = 4000;
 const SUCCESS_DURATION = 7000;
@@ -19,16 +10,16 @@ const GALLERY_LINK = "#gallery";
 const PACKAGES_LINK = "#pricing";
 
 const slides = [
-  slide1,
-  slide2,
-  slide3,
-  slide4,
-  slide5,
-  slide6,
-  slide7,
-  slide8,
-  slide9,
-  slide10,
+  `${R2_BASE}/pre-1.webp`,
+  `${R2_BASE}/pre-2.webp`,
+  `${R2_BASE}/pre-3.webp`,
+  `${R2_BASE}/pre-4.webp`,
+  `${R2_BASE}/pre-5.webp`,
+  `${R2_BASE}/pre-6.webp`,
+  `${R2_BASE}/pre-7.webp`,
+  `${R2_BASE}/pre-8.webp`,
+  `${R2_BASE}/pre-10.webp`,
+  `${R2_BASE}/pre-12.webp`,
 ];
 
 const highlights = [

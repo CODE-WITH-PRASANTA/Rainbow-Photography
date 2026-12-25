@@ -1,0 +1,120 @@
+/* =========================================
+   BLOG DETAILS BREADCRUMB
+========================================= */
+
+.blogDetailsBread-wrapper {
+  width: 100%;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* OVERLAY */
+
+.blogDetailsBread-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* TITLE */
+
+.blogDetailsBread-title {
+  color: #fff;
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  font-family: "Times New Roman", serif;
+
+  margin: 0 0 15px;
+  text-align: center;
+}
+
+/* BREADCRUMB */
+
+.blogDetailsBread-path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #fff;
+  font-size: 17px;
+}
+
+.blogDetailsBread-home {
+  cursor: pointer;
+  opacity: 0.9;
+  transition: color 0.3s ease;
+}
+
+.blogDetailsBread-home:hover {
+  color: #d9a85a;
+}
+
+.blogDetailsBread-arrow {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.blogDetailsBread-current {
+  opacity: 0.85;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 992px) {
+  .blogDetailsBread-wrapper {
+    height: 380px;
+  }
+
+  .blogDetailsBread-title {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .blogDetailsBread-wrapper {
+    height: 260px;
+  }
+
+  .blogDetailsBread-title {
+    font-size: 36px;
+  }
+
+  .blogDetailsBread-path {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blogDetailsBread-wrapper {
+    height: 220px;
+  }
+
+  .blogDetailsBread-title {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .blogDetailsBread-path {
+    font-size: 14px;
+    gap: 8px;
+  }
+}
